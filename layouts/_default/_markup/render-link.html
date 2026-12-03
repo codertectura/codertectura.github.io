@@ -1,0 +1,28 @@
+{{- /*
+Markdown link render hook (applies to every Markdown link in content).
+
+External links — any destination whose host differs from the site's own —
+open in a new tab. rel="noopener noreferrer" prevents the linked page from
+accessing window.opener (tab-nabbing) and suppresses the Referer header.
+
+Relative links (/posts/...), pure anchors (#...), mailto: and same-host
+absolute links keep the default same-tab behaviour.
+*/ -}}
+{{- $siteHost := (urls.Parse site.BaseURL).Host -}}
+{{- $destination := .Destination -}}
+{{- $destHost := (urls.Parse $destination).Host -}}
+{{- if in (slice "codertectura.com" "www.codertectura.com") (lower $destHost) -}}
+{{- $parsed := urls.Parse $destination -}}
+{{- $origin := printf "%s://%s" $parsed.Scheme $parsed.Host -}}
+{{- if not $parsed.Scheme }}{{ $origin = printf "//%s" $parsed.Host }}{{ end -}}
+{{- $destination = strings.TrimPrefix $origin $destination -}}
+{{- if not (strings.HasPrefix $destination "/") }}{{ $destination = printf "/%s" $destination }}{{ end -}}
+{{- $destHost = "" -}}
+{{- end -}}
+{{- if and (strings.HasPrefix $destination "/") (not (strings.HasPrefix $destination "//")) -}}
+{{- $destination = partial "site-url.html" $destination -}}
+{{- end -}}
+{{- $external := and $destHost (ne $destHost $siteHost) -}}
+<a href="{{ $destination | safeURL }}" {{ with .Title }} title="{{ . }}" {{ end }}{{ if $external }} target="_blank"
+  rel="noopener noreferrer" {{ end }}>{{ .Text }}</a>
+{{- /* chomp trailing newline */ -}}

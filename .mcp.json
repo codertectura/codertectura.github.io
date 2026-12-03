@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "mcp-github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "mcp-squad-state": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@bradygaster/squad-cli@0.10.0",
+        "state-mcp"
+      ],
+      "env": {},
+      "tools": [
+        "*"
+      ]
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}

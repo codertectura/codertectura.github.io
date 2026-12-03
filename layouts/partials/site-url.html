@@ -1,0 +1,8 @@
+{{- $url := . -}}
+{{- $basePath := (urls.Parse site.BaseURL).Path -}}
+{{- if and (strings.HasPrefix $url "/") (not (strings.HasPrefix $url "//")) (not (strings.HasPrefix $url $basePath)) -}}
+{{- $url = strings.TrimPrefix "/" $url | relURL -}}
+{{- else if not (strings.HasPrefix $url "/") -}}
+{{- $url = $url | relURL -}}
+{{- end -}}
+{{- return $url -}}

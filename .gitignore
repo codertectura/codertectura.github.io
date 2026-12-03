@@ -1,0 +1,44 @@
+node_modules
+
+# Python bytecode cache (automation scripts)
+__pycache__/
+*.py[cod]
+
+# Local project tooling and generated Hugo preview output
+.tools/
+public/
+public-hugo-preview/
+resources/
+.hugo_build.lock
+assets/css/*.tmp
+
+# Squad: ignore runtime state (logs, inbox, sessions)
+.squad/orchestration-log/
+.squad/log/
+.squad/decisions/inbox/
+.squad/sessions/
+.squad/.scratch/
+.squad/.cache/
+# Squad: SubSquad activation file (local to this machine)
+.squad-workstream
+
+# IDE local settings
+.vs/
+
+# Python tools cache
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+*.egg-info/
+dist/
+build/
+
+# Local environment files
+.env.local
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
