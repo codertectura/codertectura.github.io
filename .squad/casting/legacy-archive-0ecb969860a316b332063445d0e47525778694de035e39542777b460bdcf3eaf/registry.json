@@ -1,0 +1,76 @@
+{
+  "agents": {
+    "tony": {
+      "persistent_name": "Tony",
+      "role": "Lead / Architect",
+      "universe": "Marvel Cinematic Universe",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "wanda": {
+      "persistent_name": "Wanda",
+      "role": "Visual Design Analyst",
+      "universe": "Marvel Cinematic Universe",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "peter": {
+      "persistent_name": "Peter",
+      "role": "Frontend Dev",
+      "universe": "Marvel Cinematic Universe",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "bruce": {
+      "persistent_name": "Bruce",
+      "role": "Backend / Automation",
+      "universe": "Marvel Cinematic Universe",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "shuri": {
+      "persistent_name": "Shuri",
+      "role": "Content & Migration",
+      "universe": "Marvel Cinematic Universe",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "natasha": {
+      "persistent_name": "Natasha",
+      "role": "Tester / Reviewer",
+      "universe": "Marvel Cinematic Universe",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "scribe": {
+      "persistent_name": "Scribe",
+      "role": "Session Logger",
+      "universe": "Built-in",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "ralph": {
+      "persistent_name": "Ralph",
+      "role": "Work Monitor",
+      "universe": "Built-in",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "rai": {
+      "persistent_name": "Rai",
+      "role": "RAI Reviewer",
+      "universe": "Built-in",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00",
+      "legacy_named": false,
+      "status": "active"
+    }
+  }
+}

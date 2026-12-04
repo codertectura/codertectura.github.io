@@ -1,0 +1,26 @@
+{
+  "universe_usage_history": [
+    {
+      "universe": "Marvel Cinematic Universe",
+      "assigned_at": "2026-06-10T19:54:59.5570800+02:00",
+      "project": "CODERTECTURA-Blog"
+    }
+  ],
+  "assignment_cast_snapshots": {
+    "2026-06-10-codertectura-blog-modernization": {
+      "universe": "Marvel Cinematic Universe",
+      "assigned_at": "2026-06-10T19:54:59.5570800+02:00",
+      "agents": {
+        "tony": "Tony",
+        "wanda": "Wanda",
+        "peter": "Peter",
+        "bruce": "Bruce",
+        "shuri": "Shuri",
+        "natasha": "Natasha",
+        "scribe": "Scribe",
+        "ralph": "Ralph",
+        "rai": "Rai"
+      }
+    }
+  }
+}

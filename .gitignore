@@ -42,3 +42,4 @@ Thumbs.db
 
 # Log files
 *.log
+.squad/backend/

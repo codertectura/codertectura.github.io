@@ -1,0 +1,27 @@
+{
+  "assignment_cast_snapshots": {
+    "2026-06-10-codertectura-blog-modernization": {
+      "agents": [
+        "tony",
+        "wanda",
+        "peter",
+        "bruce",
+        "shuri",
+        "natasha",
+        "scribe",
+        "ralph",
+        "rai"
+      ],
+      "universe": "Marvel Cinematic Universe",
+      "created_at": "2026-06-10T19:54:59.5570800+02:00"
+    }
+  },
+  "universe_usage_history": [
+    {
+      "universe": "Marvel Cinematic Universe",
+      "used_at": "2026-06-10T19:54:59.5570800+02:00"
+    }
+  ],
+  "transaction_id": "ed2d7553-fa53-499a-a3b0-d6e9700c97d6",
+  "registry_revision": 1
+}
