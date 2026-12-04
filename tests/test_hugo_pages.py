@@ -17,6 +17,26 @@ OLD_PROJECT_PATH = "CODERTECTURA-Blog"
 HUGO = shutil.which("hugo") or str(ROOT / ".tools" / "hugo" / "hugo.exe")
 
 
+class ArticleImageTests(unittest.TestCase):
+    def test_article_image_folders_match_dated_posts(self):
+        posts = {post.stem for post in (ROOT / "content" / "posts").glob("*.md")}
+        for folder in (ROOT / "static" / "images").iterdir():
+            if folder.is_dir() and folder.name != "readme":
+                with self.subTest(folder=folder.name):
+                    self.assertRegex(folder.name, r"^\d{4}-\d{2}-\d{2}-.+")
+                    self.assertIn(folder.name, posts, "no Markdown file matches this image folder")
+
+    def test_local_article_assets_match_markdown_filename(self):
+        static = ROOT / "static"
+        assets = {path.relative_to(static).as_posix() for path in (static / "images").rglob("*") if path.is_file()}
+        for post in (ROOT / "content" / "posts").glob("*.md"):
+            text = post.read_text(encoding="utf-8")
+            for url in re.findall(r'''(?:^|[\s"'(=,])/(images/[^/\s"'<>]+/[^\s"'<>),|?#]+)''', text, re.MULTILINE):
+                with self.subTest(post=post.name, image=url):
+                    self.assertEqual(url.split("/")[1], post.stem)
+                    self.assertIn(unquote(url), assets)
+
+
 class UrlCollector(HTMLParser):
     def __init__(self):
         super().__init__()

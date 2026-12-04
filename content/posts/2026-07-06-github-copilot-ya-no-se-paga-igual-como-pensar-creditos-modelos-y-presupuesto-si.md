@@ -15,7 +15,7 @@ tags:
 - Gobierno de plataforma
 - Billing
 - Productividad
-image: /images/github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/cover.png
+image: /images/2026-07-06-github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/cover.png
 comments: true
 ai:
   assisted: true
@@ -62,7 +62,7 @@ Para mí, de aquí salen tres implicaciones muy prácticas:
 2. **El modelo importa más**, porque no todos consumen igual.
 3. **La experiencia del desarrollador y el presupuesto quedan conectados**.
 
-{{< figure src="/images/github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/body-1.png" alt="Diagrama del flujo de consumo de créditos de GitHub Copilot" caption="Cómo paso yo de una interacción en Copilot a una conversación de coste, política y observabilidad." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-06-github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/body-1.png" alt="Diagrama del flujo de consumo de créditos de GitHub Copilot" caption="Cómo paso yo de una interacción en Copilot a una conversación de coste, política y observabilidad." >}}{{< /figure >}}
 
 Dicho de forma más directa: si activas modelos muy potentes para todo el mundo, sin distinguir tareas ni contextos, puedes comprar comodidad a corto plazo… y llevarte una sorpresa bastante fea al cierre del mes.
 
@@ -76,7 +76,7 @@ A mí esto me invalida una idea bastante extendida: «elegimos un modelo estánd
 
 Y aquí hay un detalle importante para quien administre una empresa: además necesitas habilitar los modelos alternativos mediante políticas para que aparezcan en el selector de Copilot, tal y como indican esos anuncios [(fuente)](https://github.blog/changelog/2026-07-02-upcoming-deprecation-of-gemini-2-5-pro-and-gemini-3-flash).
 
-{{< figure src="/images/github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/source-2.jpg" alt="Selector de modelos en GitHub Copilot" caption="La elección de modelo ya no es un detalle visual: afecta a políticas, continuidad y coste operativo. Fuente: [github.blog](https://github.blog/changelog/2026-07-02-upcoming-deprecation-of-gemini-2-5-pro-and-gemini-3-flash)" >}}{{< /figure >}}
+{{< figure src="/images/2026-07-06-github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/source-2.jpg" alt="Selector de modelos en GitHub Copilot" caption="La elección de modelo ya no es un detalle visual: afecta a políticas, continuidad y coste operativo. Fuente: [github.blog](https://github.blog/changelog/2026-07-02-upcoming-deprecation-of-gemini-2-5-pro-and-gemini-3-flash)" >}}{{< /figure >}}
 
 Mi lectura es bastante clara: el selector de modelo no debería tratarse ni como barra libre para cada desarrollador ni como un bloqueo centralizado extremo. Yo lo trataría como una **capacidad gobernada**:
 
@@ -124,7 +124,7 @@ Aquí yo haría una matriz simple. Nada épico, nada de 14 dimensiones (que lueg
 
 La idea no es imponer un modelo universal. La idea es que tú no tengas que decidir a ciegas cuándo merece la pena gastar más.
 
-{{< figure src="/images/github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/body-3.png" alt="Matriz de selección de modelos por coste y valor" caption="Una matriz simple ayuda más que una lista infinita de modelos cuando quieres gobernar Copilot con criterio." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-06-github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/body-3.png" alt="Matriz de selección de modelos por coste y valor" caption="Una matriz simple ayuda más que una lista infinita de modelos cuando quieres gobernar Copilot con criterio." >}}{{< /figure >}}
 
 Y esto me parece importante: un buen *default* hace mucho más por el control de coste que una política larguísima que nadie entiende. Los *defaults* mandan. Siempre.
 
@@ -152,7 +152,7 @@ Para mí, la práctica sana sería mantener siempre:
 - Un modelo alternativo equivalente para contingencia o transición;
 - Una revisión mensual de catálogo y políticas.
 
-{{< figure src="/images/github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/source-4.jpg" alt="Anuncio de retirada de GitHub Models" caption="La retirada de GitHub Models refuerza la idea de separar productividad en GitHub de plataforma de IA generalista. Fuente: [github.blog](https://github.blog/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026)" >}}{{< /figure >}}
+{{< figure src="/images/2026-07-06-github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/source-4.jpg" alt="Anuncio de retirada de GitHub Models" caption="La retirada de GitHub Models refuerza la idea de separar productividad en GitHub de plataforma de IA generalista. Fuente: [github.blog](https://github.blog/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026)" >}}{{< /figure >}}
 
 No es burocracia. Es higiene operativa. Que suena menos emocionante, sí, pero suele evitar incendios.
 

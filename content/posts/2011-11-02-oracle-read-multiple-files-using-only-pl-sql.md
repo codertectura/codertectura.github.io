@@ -6,8 +6,8 @@ date: 2011-11-02 00:00:00 +0200
 lastmod: 2023-11-01 00:00:00 +0200
 url: "/posts/oracle-read-multiple-files-using-only-pl-sql/"
 image:
-    path: /images/2011-11-02-reading-multiple-files-from-oracle-using-pl-sql/header.jpg
-    thumbnail: /images/2011-11-02-reading-multiple-files-from-oracle-using-pl-sql/thumbnail.jpg
+    path: /images/2011-11-02-oracle-read-multiple-files-using-only-pl-sql/header.jpg
+    thumbnail: /images/2011-11-02-oracle-read-multiple-files-using-only-pl-sql/thumbnail.jpg
     caption: Imágen de <a href="https://www.pexels.com/photo/gray-steel-file-cabinet-1370294/" target="_blank" rel="noopener noreferrer">Pexels</a>
 categories:
     - Legacy
@@ -42,7 +42,7 @@ So, with this knowledge, We have new challenges:
 
 The following diagram depicts the design of this solution:
 
-{{< figure src="/images/2011-11-02-reading-multiple-files-from-oracle-using-pl-sql/1.png" alt="center-aligned-image" class="align-center" imageClass="image-border" >}}{{< /figure >}}
+{{< figure src="/images/2011-11-02-oracle-read-multiple-files-using-only-pl-sql/1.png" alt="center-aligned-image" class="align-center" imageClass="image-border" >}}{{< /figure >}}
 
 We can solve challenges 1 and 2 creating a stored procedure which We will call `ListFiles`, and storing it in a new package under the `SYS` schema. This stored procedure will be a proxy or gateway to invoke the `SearchFiles` procedure. The values of the `X$KRBMSFT` table will be returned as a cursor, so the consumers of this stored procedure will no require access privileges to it. The script is as follows:
 

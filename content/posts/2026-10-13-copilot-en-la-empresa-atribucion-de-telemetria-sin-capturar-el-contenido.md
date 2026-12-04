@@ -16,7 +16,7 @@ tags:
 - Telemetría
 - Privacidad
 - Plataformas de desarrollo
-image: /images/copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/cover.png
+image: /images/2026-10-13-copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/cover.png
 comments: true
 ai:
   assisted: true
@@ -86,7 +86,7 @@ Hay tres detalles que, para mí, son los que de verdad hacen que esto sea gobern
 
 Dicho de forma práctica, esto te permite responder preguntas que el portal no respondía: qué hizo esta sesión de agente, desde qué puesto, con qué herramientas y servidores MCP (por identificador, no por contenido), y bajo qué cuenta. Todo ello sin entrar en el terreno mucho más delicado de inspeccionar lo que una persona escribió o recibió. En mi experiencia, ese equilibrio es justo el que muchas empresas estaban esperando para pasar de pilotos aislados a una adopción más seria. Medir sin jusgar, pero con responsabilidad en caso de un uso inapropiado.
 
-{{< figure src="/images/copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/body-1.png" alt="Diagrama de flujo de telemetría de Copilot con atribución de usuario sin capturar contenido" caption="La clave del anuncio es separar la atribución de identidad de la captura de prompts, respuestas y contenido de herramientas." >}}{{< /figure >}}
+{{< figure src="/images/2026-10-13-copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/body-1.png" alt="Diagrama de flujo de telemetría de Copilot con atribución de usuario sin capturar contenido" caption="La clave del anuncio es separar la atribución de identidad de la captura de prompts, respuestas y contenido de herramientas." >}}{{< /figure >}}
 
 También me parece interesante leer esta novedad en el contexto de otros movimientos recientes de GitHub orientados a **mejorar la atribución y reducir la ambigüedad operacional**. Por ejemplo, en la vista previa de [push attribution para commits](https://github.blog/changelog/2026-10-12-push-attribution-public-preview), GitHub explica que ahora registra de forma duradera qué usuario autenticado hizo el *push* de cada commit, además de los campos clásicos de autor y *committer*. No es lo mismo que la telemetría de GHC, pero la dirección es parecida: distinguir mejor identidad, acción y contexto para que auditoría y trazabilidad no dependan de suposiciones ni de convenciones heredadas.
 
@@ -126,7 +126,7 @@ Aquí está el punto que más me interesa. En gobierno de plataformas siempre ha
 
 Ahora bien, hay un matiz que no quiero que se pierda: **«sin contenido» no significa «anónimo»**. El *login* de GitHub, la cuenta del sistema operativo y el nombre de la máquina son datos personales a todos los efectos, y combinados con trazas de sesión dibujan un patrón de actividad bastante preciso. Si trabajas en España o en la UE, esto entra de lleno en el RGPD (o GDPR si te gusta como a mi decirlo en inglés) y, en el ámbito laboral, en las garantías de la LOPDGDD sobre el uso de dispositivos digitales, que suelen implicar informar a la plantilla (y, según el caso, a su representación legal) de qué se registra y con qué criterios. No soy abogado, así que no te voy a decir qué te obliga exactamente; lo que sí te digo es que esa conversación con legal tiene que ocurrir **antes** de activar el ajuste, no después.
 
-{{< figure src="/images/copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/body-2.png" alt="Infografía de equilibrio entre auditoría y privacidad en la telemetría empresarial" caption="En gobierno de plataformas, el valor está en encontrar un punto de equilibrio entre trazabilidad suficiente y minimización de datos." >}}{{< /figure >}}
+{{< figure src="/images/2026-10-13-copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/body-2.png" alt="Infografía de equilibrio entre auditoría y privacidad en la telemetría empresarial" caption="En gobierno de plataformas, el valor está en encontrar un punto de equilibrio entre trazabilidad suficiente y minimización de datos." >}}{{< /figure >}}
 
 ### Qué haría yo como administrador o equipo de plataforma
 
@@ -208,7 +208,7 @@ Yo abriría una conversación transversal con tres actores: seguridad, legal (*c
  - Legal va a querer minimización y claridad sobre datos personales. Y seamos sinceros: que no haya una demanda.
  - *Developer experience* va a querer garantizar que GHC sigue siendo útil, no hay impacto en el trabajo y que la confianza del desarrollador no se rompe.
 
-{{< figure src="/images/copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/body-3.png" alt="Diagrama de actores implicados en la decisión de gobierno de Copilot" caption="Seguridad, legal/compliance y developer experience deberían participar juntos en la definición de esta política." >}}{{< /figure >}}
+{{< figure src="/images/2026-10-13-copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/body-3.png" alt="Diagrama de actores implicados en la decisión de gobierno de Copilot" caption="Seguridad, legal/compliance y developer experience deberían participar juntos en la definición de esta política." >}}{{< /figure >}}
 
 Mi recomendación sería muy concreta: presenta esta novedad no como «ahora podemos saber quién hizo qué con Copilot», sino como «ahora podemos mejorar la adopción sin acusar». Parece un matiz de comunicación, pero no lo es en absoluto. Define el marco mental con el que la organización va a aceptar o rechazar la medida. Y, de paso, sé honesto con algo: el «quién» a nivel de licencia ya lo veíamos en el portal. Lo que cambia es el detalle operativo y que el dato pasa a estar bajo tu custodia y responsabilidad.
 

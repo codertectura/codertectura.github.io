@@ -3,7 +3,7 @@
 
 Increment 2 of the AI article pipeline. Reads the image prompt produced by
 ``generate_article.py`` and calls the Foundry v1 image-generation API, writing a
-PNG to the path given by ``COVER_PATH`` (``static/images/<slug>/cover.png``).
+PNG to the path given by ``COVER_PATH`` (``static/images/<article-stem>/cover.png``).
 
 Design notes
 ------------
@@ -24,7 +24,7 @@ Inputs (environment variables only)
 AOAI_ENDPOINT           Foundry endpoint, e.g. https://asi-relv-blog.services.ai.azure.com/
 AOAI_IMAGE_DEPLOYMENT   Image deployment name, e.g. MAI-Image-2.5.
 AOAI_TOKEN              Required. Pre-acquired bearer token (env ONLY).
-COVER_PATH             Required. Output file path, e.g. static/images/<slug>/cover.png.
+COVER_PATH             Required. Output file path under the article's dated image folder.
 IMAGE_PROMPT_FILE      Path to a UTF-8 file holding the image prompt.
 IMAGE_PROMPT           Inline fallback prompt if IMAGE_PROMPT_FILE is absent/empty.
 AOAI_IMAGE_SIZE        Image size. Default: 1024x1024.

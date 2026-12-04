@@ -6,8 +6,8 @@ date: 2012-07-24 00:00:00 +0200
 lastmod: 2023-11-01 00:00:00 +0200
 url: "/posts/evitar-ventana-adjuntar-advertencia-de-seguridad/"
 image:
-    path: /images/2012-07-24-evitar-ventana-adjuntar-advertencia-seguridad/header.jpg
-    thumbnail: /images/2012-07-24-evitar-ventana-adjuntar-advertencia-seguridad/thumbnail.jpg
+    path: /images/2012-07-24-evitar-ventana-adjuntar-advertencia-de-seguridad/header.jpg
+    thumbnail: /images/2012-07-24-evitar-ventana-adjuntar-advertencia-de-seguridad/thumbnail.jpg
 categories:
     - Legacy
     - Visual Studio
@@ -16,7 +16,7 @@ Hoy día ya es casi asumible que todo sistema tendrá en su arquitectura uno o m
 
 Resulta que con el Windows 7 y el Visual Studio 2008/2010 cuando trabajamos con referencias a servicios web de WCF nos suele saltar la siguiente ventana al depurar la aplicación:
 
-{{< figure src="/images/2012-07-24-evitar-ventana-adjuntar-advertencia-seguridad/1.png" alt="center-aligned-image" class="align-center" >}}{{< /figure >}}
+{{< figure src="/images/2012-07-24-evitar-ventana-adjuntar-advertencia-de-seguridad/1.png" alt="center-aligned-image" class="align-center" >}}{{< /figure >}}
 
 Particularmente esta ventana no supone nada malo. Es una simple advertencia del sistema operativo en la que nos informa de que un usuario *X* trata de depurar un proceso *Y*.
 
@@ -31,7 +31,7 @@ La solución formal y correcta resulta ser bastante sencilla (más allá de esta
 5. En la ventana que aparece, buscamos el apartado de «Identidad» y hacemos click en el botón con los puntos suspensivos (‘…’).
 6. En la nueva ventana emergente, seleccionamos del desplegable de cuentas integradas la opción de «NetworkService».
 
-{{< figure src="/images/2012-07-24-evitar-ventana-adjuntar-advertencia-seguridad/2.webp" alt="center-aligned-image" class="align-center" >}}{{< /figure >}}
+{{< figure src="/images/2012-07-24-evitar-ventana-adjuntar-advertencia-de-seguridad/2.webp" alt="center-aligned-image" class="align-center" >}}{{< /figure >}}
 <ol start="7">
 7. Salimos de estas ventanas, y desde una línea de comando con derechos de administrador ejecutamos un reset del IIS (simplemente ejecutar el comando `iisreset`).
 </ol>

@@ -17,7 +17,7 @@ tags:
 - Azure AI
 - Arquitectura
 - Producción
-image: /images/gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/cover.png
+image: /images/2026-07-28-gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/cover.png
 comments: true
 ai:
   assisted: true
@@ -47,7 +47,7 @@ Hay anuncios de IA que hacen mucho ruido y, al cabo de unos días, se quedan en 
 
 Si tú trabajas con Azure AI, o te toca diseñar sistemas basados en LLMs, yo no me quedaría en el típico “ya está disponible”. Eso es solo la superficie. Lo interesante es que Foundry empieza a parecerse menos a un escaparate de modelos y más a un entorno en el que puedes decidir qué modelo usar, con qué herramientas, bajo qué controles y con qué capacidad de escalar cuando la carga deja de ser una demo vistosa y empieza a parecerse a un negocio real.
 
-{{< figure src="/images/gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/source-1.jpg" alt="Imagen promocional de las novedades recientes de Microsoft Foundry" caption="La disponibilidad de GPT-5.6 en Foundry se enmarca en una historia de plataforma más amplia, no solo de catálogo de modelos. Fuente: [azure.microsoft.com](https://azure.microsoft.com/en-us/blog/gpt-5-6-now-available-in-microsoft-foundry/)" >}}{{< /figure >}}
+{{< figure src="/images/2026-07-28-gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/source-1.jpg" alt="Imagen promocional de las novedades recientes de Microsoft Foundry" caption="La disponibilidad de GPT-5.6 en Foundry se enmarca en una historia de plataforma más amplia, no solo de catálogo de modelos. Fuente: [azure.microsoft.com](https://azure.microsoft.com/en-us/blog/gpt-5-6-now-available-in-microsoft-foundry/)" >}}{{< /figure >}}
 
 ### El cambio de fondo: del acceso al modelo al sistema que lo contiene
 
@@ -61,7 +61,7 @@ Y hay otra señal que me parece importante. Foundry no se está presentando como
 
 Aquí conviene poner un poco de orden, porque la palabra “agente” ya se usa para casi cualquier cosa. Yo no llamaría agente en producción a un chatbot con *function calling* y poco más. Para mí, un agente en producción es un sistema que puede razonar lo suficiente como para elegir pasos, invocar herramientas dentro de límites claros, mantener contexto útil entre interacciones y dejar la trazabilidad necesaria para que tú puedas operarlo cuando falle. Porque va a fallar. La cuestión no es evitarlo mágicamente; la cuestión es diseñarlo para que falle de una forma gobernable.
 
-{{< figure src="/images/gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/body-2.png" alt="Diagrama de capacidades de un agente en producción" caption="Capas mínimas que yo espero en un agente serio: modelo, herramientas, memoria y operación." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-28-gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/body-2.png" alt="Diagrama de capacidades de un agente en producción" caption="Capas mínimas que yo espero en un agente serio: modelo, herramientas, memoria y operación." >}}{{< /figure >}}
 
 El material público alrededor de Foundry y de su comunidad refuerza precisamente esa lectura. En [las Office Hours de Microsoft Foundry](https://github.com/orgs/microsoft-foundry/discussions/280) aparecen preguntas sobre arquitecturas *deep-agent*, despliegue en AKS, registro en Foundry y prácticas de observabilidad con marcos de agentes. Y eso, a mí, me dice dos cosas. La primera: la conversación ya ha salido claramente del laboratorio. La segunda: los problemas reales ya no son solo de *prompting*, sino de topología del sistema, despliegue, observabilidad y control operativo.
 
@@ -80,7 +80,7 @@ Si me preguntas cuál es la pieza más malentendida en muchos sistemas con agent
 
 No toda memoria es igual. Está la memoria de sesión, que mantiene el hilo de una tarea concreta. Está la memoria operativa, que recoge hechos o artefactos producidos por el flujo de trabajo. Y está la memoria de usuario o de dominio, que puede ser muy útil, sí, pero también delicada si empiezas a persistir demasiado contexto sin reglas claras. En cuanto un *frontier model* entra en ese juego, la pregunta importante ya no es “¿puede recordar?”, sino “¿qué está autorizado a recordar, durante cuánto tiempo y con qué propósito?”.
 
-{{< figure src="/images/gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/body-3.png" alt="Diagrama de tipos de memoria en un sistema de agentes" caption="Separar memoria de sesión, conocimiento recuperable y estado de proceso evita mezclar contexto útil con ruido persistente." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-28-gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/body-3.png" alt="Diagrama de tipos de memoria en un sistema de agentes" caption="Separar memoria de sesión, conocimiento recuperable y estado de proceso evita mezclar contexto útil con ruido persistente." >}}{{< /figure >}}
 
 Aquí es donde yo sí veo valor en que la historia de plataforma acompañe al modelo. Porque la memoria bien diseñada necesita límites. Necesita saber qué entra, qué se resume, qué caduca, qué se versiona y qué puede reutilizarse como contexto recuperable frente a lo que debería quedarse fuera. Si no haces ese trabajo, el agente empieza a mezclar recuerdos, instrucciones antiguas y contexto irrelevante. Y entonces no tienes inteligencia acumulada; tienes **entropía persistente**.
 

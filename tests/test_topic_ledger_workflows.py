@@ -25,6 +25,8 @@ def test_weekly_workflow_transports_one_complete_candidate() -> None:
     workflow = _workflow("ai-article-weekly.yml")
 
     assert "matrix: ${{ steps.discover.outputs.matrix }}" in workflow
+    assert "MAX_CANDIDATES: ${{ vars.MAX_CANDIDATES }}" in workflow
+    assert "MAX_ARTICLES_PER_RUN: ${{ vars.MAX_ARTICLES_PER_RUN || '3' }}" in workflow
     assert "count: ${{ steps.discover.outputs.count }}" in workflow
     assert "candidate_b64: ${{ matrix.candidate_b64 }}" in workflow
     assert "topic_file_b64" not in workflow
@@ -44,6 +46,11 @@ def test_build_workflow_derives_everything_from_the_candidate() -> None:
     assert "topic_file_b64:" not in workflow
     assert "sources_file_b64:" not in workflow
     assert "topic_ledger.py prepare-build" in workflow
+    assert workflow.count("${{ steps.generate.outputs.images_dir }}/") == 2
+    gate = workflow.index("python -m unittest discover -s tests -p test_hugo_pages.py -k ArticleImageTests")
+    assert workflow.index("python automation/scripts/resolve_body_images.py") < gate
+    assert gate < workflow.index("uses: actions/upload-artifact@")
+    assert gate < workflow.index("uses: peter-evans/create-pull-request@")
     assert "ARTICLE_TOPIC_FILE:" in workflow
     assert "SOURCES_FILE:" in workflow
     assert "--code-ideas-file" in workflow
@@ -67,6 +74,7 @@ def test_cover_refresh_workflow_updates_only_cover_png_in_place() -> None:
     assert 'python "${COVER_REFRESH_TOOL_DIR}/refresh_cover_prompt.py"' in workflow
     assert 'python "${COVER_REFRESH_TOOL_DIR}/generate_image.py"' in workflow
     assert 'static/images/*/cover.png' in workflow
+    assert 'DERIVED_COVER_PATH="static/images/${ARTICLE_FILE}/cover.png"' in workflow
     assert 'git add -- "${COVER_PATH}"' in workflow
     assert 'git diff --cached --quiet -- "${COVER_PATH}"' in workflow
     assert 'git push origin "HEAD:${PR_BRANCH}"' in workflow

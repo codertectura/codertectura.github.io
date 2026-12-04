@@ -379,7 +379,6 @@ def test_resolve_image_ai_success_writes_file():
         shortcode = rb.resolve_image(
             {"placeholder": "{{img:d}}", "type": "ai", "alt": "a", "caption": "c", "prompt_en": "robot"},
             1,
-            slug="post",
             images_dir=images_dir,
             image_client=client,
             downloader=_make_downloader(),
@@ -399,7 +398,6 @@ def test_resolve_image_ai_failure_returns_none():
         result = rb.resolve_image(
             {"placeholder": "{{img:d}}", "type": "ai", "alt": "a", "caption": "c", "prompt_en": "x"},
             1,
-            slug="post",
             images_dir=os.path.join(tmp, "post"),
             image_client=client,
             downloader=_make_downloader(),
@@ -413,7 +411,6 @@ def test_resolve_image_ai_failure_returns_none():
             rb.resolve_image(
                 {"placeholder": "{{img:d}}", "type": "ai", "alt": "a", "caption": "c", "prompt_en": "x"},
                 1,
-                slug="post",
                 images_dir=os.path.join(tmp, "post"),
                 image_client=None,
                 downloader=_make_downloader(),
@@ -438,7 +435,6 @@ def test_resolve_image_source_success_has_attribution():
                 "image_url": "https://learn.microsoft.com/img.png",
             },
             2,
-            slug="post",
             images_dir=images_dir,
             image_client=None,
             downloader=_make_downloader(result=(PNG, "png")),
@@ -467,7 +463,6 @@ def test_resolve_image_source_failure_and_offlist():
                     "image_url": "https://learn.microsoft.com/i.png",
                 },
                 1,
-                slug="post",
                 images_dir=images_dir,
                 image_client=None,
                 downloader=_make_downloader(error=FoundryError("blocked")),
@@ -489,7 +484,6 @@ def test_resolve_image_source_failure_and_offlist():
                     "image_url": "https://evil.example/i.png",
                 },
                 1,
-                slug="post",
                 images_dir=images_dir,
                 image_client=None,
                 downloader=_make_downloader(result=(PNG, "png")),
@@ -508,7 +502,7 @@ def test_resolve_image_source_failure_and_offlist():
 
 def test_process_rewrites_post_fail_open_per_image():
     with tempfile.TemporaryDirectory() as tmp:
-        post_path = os.path.join(tmp, "post.md")
+        post_path = os.path.join(tmp, "2026-06-24-post.md")
         body = (
             "---\ntitle: X\n---\n\nIntro.\n\n{{img:ai}}\n\nMedio.\n\n{{img:src}}\n\nFin.\n"
         )
@@ -532,7 +526,6 @@ def test_process_rewrites_post_fail_open_per_image():
         count = rb.process(
             spec,
             post_path=post_path,
-            slug="post",
             static_images_dir=os.path.join(tmp, "static", "images"),
             image_client=FakeImageClient(data=PNG),
             downloader=_make_downloader(error=FoundryError("blocked")),  # source fails
@@ -543,10 +536,10 @@ def test_process_rewrites_post_fail_open_per_image():
         assert count == 1  # only the AI image succeeded
         with open(post_path, "r", encoding="utf-8") as handle:
             out = handle.read()
-        assert 'src="/images/post/body-1.png"' in out  # AI figure placed
+        assert 'src="/images/2026-06-24-post/body-1.png"' in out
         assert "{{img:ai}}" not in out
         assert "{{img:src}}" not in out  # failed source -> placeholder removed
-        assert os.path.isfile(os.path.join(tmp, "static", "images", "post", "body-1.png"))
+        assert os.path.isfile(os.path.join(tmp, "static", "images", "2026-06-24-post", "body-1.png"))
 
 
 def test_load_spec_absent_empty_malformed():

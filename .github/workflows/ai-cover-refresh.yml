@@ -5,7 +5,7 @@
 #   Manual, PR-scoped entry point to replace ONLY the cover image of an existing
 #   AI-generated article pull request. It keeps the article Markdown and ledger
 #   untouched, rewrites the cover prompt from the current draft + a short review
-#   brief, regenerates static/images/<slug>/cover.png and pushes that single file
+#   brief, regenerates static/images/<article-stem>/cover.png and pushes that single file
 #   back to the same PR branch.
 # =============================================================================
 
@@ -131,15 +131,14 @@ jobs:
 
           ARTICLE_PATH="${ARTICLE_FILES[0]}"
           ARTICLE_FILE="$(basename "${ARTICLE_PATH}" .md)"
-          SLUG="${ARTICLE_FILE#????-??-??-}"
-          DERIVED_COVER_PATH="static/images/${SLUG}/cover.png"
+          DERIVED_COVER_PATH="static/images/${ARTICLE_FILE}/cover.png"
 
           if [ "${#COVER_FILES[@]}" -gt 1 ]; then
             echo "Expected at most one cover.png in the PR, found ${#COVER_FILES[@]}." >&2
             exit 1
           fi
           if [ "${#COVER_FILES[@]}" -eq 1 ] && [ "${COVER_FILES[0]}" != "${DERIVED_COVER_PATH}" ]; then
-            echo "The PR cover path does not match the article slug." >&2
+            echo "The PR cover path does not match the article filename." >&2
             exit 1
           fi
 

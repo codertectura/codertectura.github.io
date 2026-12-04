@@ -16,7 +16,7 @@ tags:
 - .NET
 - Azure
 - Arquitectura de datos
-image: /images/spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/cover.png
+image: /images/2026-09-21-spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/cover.png
 comments: true
 ai:
   assisted: true
@@ -55,7 +55,7 @@ La idea importante aquí no es *“usar IA”* simplemente por puro esnobismo. E
 
 A mí lo que me convence es esto: **la IA deja de improvisar y empieza a razonar sobre un contrato de diseño**. Eso no elimina la revisión humana (ni debería), pero sí mejora bastante la primera propuesta y, sobre todo, convierte las decisiones en algo discutible, documentado y auditable. Y en datos, eso vale oro.
 
-{{< figure src="/images/spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/body-1.png" alt="Diagrama del flujo spec-driven para Cosmos DB" caption="De la especificación al diseño y a la validación: el valor del enfoque está en cerrar el ciclo." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/body-1.png" alt="Diagrama del flujo spec-driven para Cosmos DB" caption="De la especificación al diseño y a la validación: el valor del enfoque está en cerrar el ciclo." >}}{{< /figure >}}
 
 ### Antes de empezar
 
@@ -156,7 +156,7 @@ No te centres en código todavía; céntrate en decisiones de modelado y coste.
 
 Lo esperable es una respuesta razonada sobre modelado, `partition key`, consultas y compromisos. Y eso cuadra bastante bien con lo que [Azure Cosmos DB Agent Kit dice cubrir](https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-kit): *data modeling*, diseño de particionado, optimización de consultas y buenas prácticas del SDK. 
 
-{{< figure src="/images/spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/body-2.png" alt="Comparativa de claves de partición candidatas" caption="La IA puede proponer opciones, pero la elección de partition key hay que contrastarla con patrones de acceso reales." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/body-2.png" alt="Comparativa de claves de partición candidatas" caption="La IA puede proponer opciones, pero la elección de partition key hay que contrastarla con patrones de acceso reales." >}}{{< /figure >}}
 
 ### Mi lectura de la propuesta: qué revisaría sí o sí
 
@@ -287,7 +287,7 @@ order-1002 | customer-42 | Processing
 
 Aquí estás comprobando algo bastante importante: una consulta alineada con `tenantId` como `partition key` fluye de manera natural cuando el patrón de acceso está bien restringido. Si en tu especificación hubieras dejado claro que la operación crítica era “buscar pedidos por `status` en todos los tenants”, este diseño empezaría a oler regular. Y cuanto antes detectes ese olor, mejor.
 
-{{< figure src="/images/spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/body-3.png" alt="Diagrama de validación con emulador y consultas .NET" caption="Validar el diseño con el emulador y consultas representativas es lo que convierte la propuesta en una decisión técnica defendible." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/body-3.png" alt="Diagrama de validación con emulador y consultas .NET" caption="Validar el diseño con el emulador y consultas representativas es lo que convierte la propuesta en una decisión técnica defendible." >}}{{< /figure >}}
 
 ### Qué me llevo de esta validación
 
@@ -299,7 +299,7 @@ También me parece importante recordar que [Azure Cosmos DB Agent Kit](https://l
 
 Si ya trabajas con GitHub Copilot en tu equipo, este enfoque puede entrar sin obligarte a cambiar media plataforma. La propia guía de [buenas prácticas para Visual Studio Code](https://learn.microsoft.com/en-us/azure/cosmos-db/github-copilot-visual-studio-code-best-practices) va exactamente en esa dirección: conectar el asistente al contexto de tu base de datos para que las sugerencias dejen de ser genéricas. Y el artículo sobre [GitHub Copilot CLI y Azure Cosmos DB Agent Kit](https://devblogs.microsoft.com/cosmosdb/github-copilot-cli-cosmos-db-agent-kit) refuerza una idea con la que yo estoy muy de acuerdo: la madurez aparece cuando pasas de generar artefactos sueltos a tener un flujo repetible y guiado.
 
-{{< figure src="/images/spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/body-4.png" alt="Mapa de beneficios del enfoque para equipos" caption="El mayor beneficio para el equipo no es generar más código, sino hacer explícitas y revisables las decisiones de datos." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/body-4.png" alt="Mapa de beneficios del enfoque para equipos" caption="El mayor beneficio para el equipo no es generar más código, sino hacer explícitas y revisables las decisiones de datos." >}}{{< /figure >}}
 
 Además, en equipos con varias personas, la especificación cumple otra función menos vistosa pero igual de útil: ordenar la conversación técnica. En vez de discutir sobre un esquema aislado, discutes sobre requisitos, operaciones, coste esperado y compensaciones. **Eso reduce bastante el riesgo de que el diseño de datos quede secuestrado por el primer prototipo que “funcionó”** (que ya sabes cómo acaba esa película).
 

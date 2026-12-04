@@ -6,7 +6,7 @@ date: 2012-11-21 00:00:00 +0200
 lastmod: 2023-10-27 00:00:00 +0200
 url: "/posts/validar-dni-ruc-peru/"
 image:
-    thumbnail: /images/2012-11-21-validar-dni-o-ruc-de-peru/thumbnail.webp
+    thumbnail: /images/2012-11-21-validar-dni-ruc-peru/thumbnail.webp
 categories:
     - Legacy
     - Tutorial
@@ -25,7 +25,7 @@ Parte de las reglas de negocio del proyecto exige, como también es común en ta
 
 Pero lamentablemente para Perú, uno de los países que tengo que gestionar, la cantidad y la calidad de la información disponible es decepcionante.
 
-{{<figure src="/images/2012-11-21-validar-dni-o-ruc-de-peru/dni.png" alt="center-aligned-image" class="align-center" lightbox="false">}}{{</figure>}}
+{{<figure src="/images/2012-11-21-validar-dni-ruc-peru/dni.png" alt="center-aligned-image" class="align-center" lightbox="false">}}{{</figure>}}
 
 Por otro lado, al hablar de documentos de identidad en Perú, debemos distinguir entre el <a href="http://es.wikipedia.org/wiki/Documento_de_identidad#Per.C3.BA" target="_blank" rel="noopener">DNI</a> (Documento Único de Identidad) y el <a href="http://es.wikipedia.org/wiki/RUC" target="_blank" rel="noopener">RUC</a> (Registro Único de Contribuyente). El primero aplica a los ciudadanos en general y cuenta con un identificador conocido como CUI (Cédula Única de Identidad), mientras que el segundo aplica a empresas y comercios.
 

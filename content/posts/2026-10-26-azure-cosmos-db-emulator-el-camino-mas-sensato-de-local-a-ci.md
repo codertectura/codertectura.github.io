@@ -15,7 +15,7 @@ tags:
 - Pruebas de integración
 - GitHub Actions
 - Docker
-image: /images/azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/cover.png
+image: /images/2026-10-26-azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/cover.png
 comments: true
 ai:
   assisted: true
@@ -60,7 +60,7 @@ También conviene tener claros los límites desde el principio, para no pedirle 
 
 Esto último simplifica muchísimo las pruebas locales, pero tiene una consecuencia importante: **que tus tests pasen en el emulador no significa que toda tu integración con Cosmos DB en Azure esté validada**. Es decir, te ofrece la capacidad de verificar el correcto funcionamiento de los aspectos de persistencia, particionado y comportamiento del SDK; pero no te garantiza la veracidad en la operatividad de la seguridad, identidad y ciertas capacidades avanzadas.
 
-{{< figure src="/images/azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/body-1.png" alt="Diagrama del flujo de desarrollo local a CI con Cosmos DB Emulator" caption="El mismo patrón de pruebas puede vivir en el portátil y en el pipeline con muy pocas diferencias." >}}{{< /figure >}}
+{{< figure src="/images/2026-10-26-azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/body-1.png" alt="Diagrama del flujo de desarrollo local a CI con Cosmos DB Emulator" caption="El mismo patrón de pruebas puede vivir en el portátil y en el pipeline con muy pocas diferencias." >}}{{< /figure >}}
 
 ### Por qué prefiero el emulador frente a una base compartida en Azure
 
@@ -156,7 +156,7 @@ public sealed class CosmosCollection : ICollectionFixture<CosmosFixture>
 
 Cuando esta inicialización funciona, la señal verificable es bastante sencilla: la prueba no falla al crear la base y el contenedor, y en Data Explorer verás `app-test-db` con el contenedor `orders`.
 
-{{< figure src="/images/azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/body-2.png" alt="Secuencia de arranque del emulador y creación de base de datos" caption="Yo siempre verifico primero la disponibilidad del emulador antes de crear base de datos y contenedor." >}}{{< /figure >}}
+{{< figure src="/images/2026-10-26-azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/body-2.png" alt="Secuencia de arranque del emulador y creación de base de datos" caption="Yo siempre verifico primero la disponibilidad del emulador antes de crear base de datos y contenedor." >}}{{< /figure >}}
 
 Como comentaba antes, la [documentación oficial del emulador Linux vNext](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux) deja claro que **no aplica autenticación actualmente**, así que el foco de estas pruebas está en la conectividad y en el comportamiento de datos. Si tú necesitas validar identidad, permisos o secretos, esa parte si te la tienes que llevar a un entorno real de Azure. El emulador no está para eso (por ahora).
 
@@ -266,7 +266,7 @@ Cuando esta prueba se comporta como debe, verás una ejecución verde y sabrás 
 Passed!  Total: 1, Failed: 0, Skipped: 0, Time: 1.5 s
 ```
 
-{{< figure src="/images/azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/body-3.png" alt="Diagrama de concurrencia optimista con ETag en Cosmos DB" caption="La prueba de ETag detecta sobrescrituras silenciosas antes de que lleguen a producción." >}}{{< /figure >}}
+{{< figure src="/images/2026-10-26-azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/body-3.png" alt="Diagrama de concurrencia optimista con ETag en Cosmos DB" caption="La prueba de ETag detecta sobrescrituras silenciosas antes de que lleguen a producción." >}}{{< /figure >}}
 
 ### Llevar exactamente el mismo enfoque a GitHub Actions
 
@@ -354,7 +354,7 @@ Si hoy tu equipo sigue usando mocks para todo lo que toca base de datos, yo no i
 
 Ese pequeño cambio ya te obliga a diseñar mejor el acceso a datos, a separar configuración de infraestructura y a pensar en datos de prueba reproducibles. Y, sobre todo, te da una señal que vale bastante más que un test unitario maquillado: que tu código habla de verdad con Cosmos DB a través del mismo SDK que vas a usar en producción.
 
-{{< figure src="/images/azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/body-4.png" alt="Comparativa visual entre pruebas frágiles y flujo determinista con emulador" caption="El valor real del emulador aparece cuando el mismo recorrido local también funciona en CI." >}}{{< /figure >}}
+{{< figure src="/images/2026-10-26-azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/body-4.png" alt="Comparativa visual entre pruebas frágiles y flujo determinista con emulador" caption="El valor real del emulador aparece cuando el mismo recorrido local también funciona en CI." >}}{{< /figure >}}
 
 Mi conclusión es clara: **Azure Cosmos DB Emulator no sustituye a Azure Cosmos DB, pero sí allana muchísimo el camino entre desarrollar y confiar**. Si puedo reproducir en mi portátil lo mismo que va a ejecutar el pipeline, reduzco sorpresas, acelero el *feedback* y convierto las pruebas de integración en una herramienta diaria, no en una ceremonia esporádica.
 

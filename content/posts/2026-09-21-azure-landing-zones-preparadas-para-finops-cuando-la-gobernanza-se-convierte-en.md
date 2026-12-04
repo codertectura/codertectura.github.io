@@ -17,7 +17,7 @@ tags:
 - Azure Policy
 - Cost Management
 - Bicep
-image: /images/azure-landing-zones-preparadas-para-finops-cuando-la-gobernanza-se-convierte-en/cover.png
+image: /images/2026-09-21-azure-landing-zones-preparadas-para-finops-cuando-la-gobernanza-se-convierte-en/cover.png
 comments: true
 ai:
   assisted: true
@@ -53,7 +53,7 @@ En mi experiencia, el salto de verdad ocurre cuando cada decisión de plataforma
 
 El artículo [«FinOps-Ready Azure Landing Zone - Part 2»](https://techcommunity.microsoft.com/t5/azure-infrastructure-blog/finops-ready-azure-landing-zone-part-2/ba-p/4555727) lo explica muy bien al separar la visibilidad a nivel de recurso de la visibilidad a nivel de aplicación. Azure te dice cuánto cuesta un recurso; el problema real en una empresa es saber qué aplicación representa, qué unidad de negocio la financia, qué equipo la opera y qué dependencias arrastra. Si eso no está modelado en la landing zone, FinOps llega tarde y, peor aún, llega a ciegas.
 
-{{< figure src="/images/azure-landing-zones-preparadas-para-finops-cuando-la-gobernanza-se-convierte-en/body-1.png" alt="Diagrama del modelo operativo FinOps en una landing zone" caption="La landing zone se vuelve FinOps-ready cuando jerarquía, políticas, visibilidad y automatización trabajan como un único sistema." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-azure-landing-zones-preparadas-para-finops-cuando-la-gobernanza-se-convierte-en/body-1.png" alt="Diagrama del modelo operativo FinOps en una landing zone" caption="La landing zone se vuelve FinOps-ready cuando jerarquía, políticas, visibilidad y automatización trabajan como un único sistema." >}}{{< /figure >}}
 
 Por eso yo suelo pensar una landing zone en cuatro planos conectados:
 
@@ -252,7 +252,7 @@ Lo esperable aquí es un error `RequestDisallowedByPolicy` o equivalente, indica
 
 **No quiero descubrir el coste huérfano al final de mes; quiero impedirlo en el momento de creación.** Esa es la diferencia entre vigilar gasto y diseñar una plataforma que ya incorpora disciplina económica.
 
-{{< figure src="/images/azure-landing-zones-preparadas-para-finops-cuando-la-gobernanza-se-convierte-en/body-2.png" alt="Flujo de denegación por Azure Policy al faltar etiquetas de coste" caption="Un guardrail útil no avisa tarde: bloquea la creación de recursos que nacerían sin contexto financiero." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-azure-landing-zones-preparadas-para-finops-cuando-la-gobernanza-se-convierte-en/body-2.png" alt="Flujo de denegación por Azure Policy al faltar etiquetas de coste" caption="Un guardrail útil no avisa tarde: bloquea la creación de recursos que nacerían sin contexto financiero." >}}{{< /figure >}}
 
 ### Paso 3: crear un recurso válido y comprobar que pasa el guardrail
 

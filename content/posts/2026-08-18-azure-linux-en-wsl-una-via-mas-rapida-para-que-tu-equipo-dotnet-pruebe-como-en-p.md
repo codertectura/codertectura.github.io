@@ -15,7 +15,7 @@ tags:
 - Contenedores Linux
 - Azure
 - Experiencia de desarrollo
-image: /images/azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/cover.png
+image: /images/2026-08-18-azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/cover.png
 comments: true
 ai:
   assisted: true
@@ -48,7 +48,7 @@ En Windows es facilísimo normalizar hábitos que luego en Linux no encajan igua
 
 La idea importante aquí es sencilla: **cuanto antes acerques tu entorno local al de destino, menos sorpresas acumulas al final del ciclo**. Para un equipo .NET eso no significa renunciar a Visual Studio, a Windows ni a las herramientas habituales. Significa, más bien, tener un camino Linux local más directo, más ligero y más coherente con el sitio donde tu software va a vivir de verdad, con una integración sencilla, flexible y fácil de entender.
 
-{{< figure src="/images/azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/body-1.png" alt="Diagrama del flujo de desarrollo local con Azure Linux en WSL" caption="Una forma simple de verlo: editar en Windows, ejecutar en Azure Linux sobre WSL y acercar la validación al destino Linux real." >}}{{< /figure >}}
+{{< figure src="/images/2026-08-18-azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/body-1.png" alt="Diagrama del flujo de desarrollo local con Azure Linux en WSL" caption="Una forma simple de verlo: editar en Windows, ejecutar en Azure Linux sobre WSL y acercar la validación al destino Linux real." >}}{{< /figure >}}
 
 ### No lo veo como “otro Linux más”, sino como alineación con Azure
 
@@ -70,7 +70,7 @@ La tercera tiene que ver con las incidencias esquivas. Microsoft destaca precisa
 
 La cuarta es más arquitectónica. Si estás construyendo una plataforma interna para varios equipos, tener una receta compartida de desarrollo local sobre Azure Linux en WSL puede ayudarte a estandarizar. Ya no es solo una mejora individual; puede convertirse en una forma común de acercar el puesto de desarrollo al contexto operativo real.
 
-{{< figure src="/images/azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/body-2.png" alt="Comparativa de incidencias que aparecen tarde frente a detección temprana en Linux local" caption="La ganancia real no es estética: es detectar antes diferencias de rutas, permisos, scripts o dependencias nativas." >}}{{< /figure >}}
+{{< figure src="/images/2026-08-18-azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/body-2.png" alt="Comparativa de incidencias que aparecen tarde frente a detección temprana en Linux local" caption="La ganancia real no es estética: es detectar antes diferencias de rutas, permisos, scripts o dependencias nativas." >}}{{< /figure >}}
 
 ### Mi lectura práctica: menos virtualización pesada, más ciclo corto
 
@@ -107,7 +107,7 @@ Por eso yo no vendería este movimiento como «ya no necesitas probar en Azure»
 
 Y esa capa sirve para capturar antes una categoría entera de errores: los que nacen de la diferencia de sistema operativo, de las convenciones de ejecución y de los recursos CLI que se asumen existen por defecto (sobre todo para scripts). Cuando eliminas ese ruido antes, las pruebas posteriores en Azure pueden centrarse en lo que de verdad importa: red, seguridad, escalabilidad, observabilidad, identidad gestionada, rendimiento y comportamiento distribuido (integraciones).
 
-{{< figure src="/images/azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/body-3.png" alt="Diagrama por capas del papel de WSL frente a CI y producción" caption="WSL con Azure Linux no sustituye Azure ni CI/CD: ocupa una capa intermedia muy útil para validar antes y depurar mejor." >}}{{< /figure >}}
+{{< figure src="/images/2026-08-18-azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/body-3.png" alt="Diagrama por capas del papel de WSL frente a CI y producción" caption="WSL con Azure Linux no sustituye Azure ni CI/CD: ocupa una capa intermedia muy útil para validar antes y depurar mejor." >}}{{< /figure >}}
 
 ### Cómo lo estoy incorporando yo en mis equipos
 

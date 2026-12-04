@@ -70,7 +70,7 @@ Un agente listo para producción necesita, como mínimo:
 
 Eso encaja muy bien con lo que Microsoft ha ido presentando alrededor de Agent Framework y de Microsoft Foundry: la idea de que el valor ya no está solo en el modelo, sino en la plataforma operativa que envuelve al agente ([Microsoft Agent Framework at BUILD 2026](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-at-build-2026-announce), [Build and run agents at scale with Microsoft Foundry at Build 2026](https://devblogs.microsoft.com/foundry/agent-service-build2026)).
 
-{{< figure src="/images/microsoft-agent-framework-en-build-2026-como-pasar-de-un-prototipo-a-un-agente-l/body-1.png" alt="Diagrama del Agent Harness como capa de control" caption="El Agent Harness actúa como perímetro operativo entre el modelo, las herramientas, la memoria y las aprobaciones." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-01-microsoft-agent-framework-en-build-2026-como-pasar-de-un-prototipo-a-un-agente-l/body-1.png" alt="Diagrama del Agent Harness como capa de control" caption="El Agent Harness actúa como perímetro operativo entre el modelo, las herramientas, la memoria y las aprobaciones." >}}{{< /figure >}}
 
 ### Qué aporta Agent Harness y por qué me parece la pieza clave
 

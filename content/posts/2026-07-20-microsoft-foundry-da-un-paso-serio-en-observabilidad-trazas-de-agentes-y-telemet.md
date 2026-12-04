@@ -15,7 +15,7 @@ tags:
 - GenAI
 - Telemetría
 - Azure Monitor
-image: /images/microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/cover.png
+image: /images/2026-07-20-microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/cover.png
 comments: true
 ai:
   assisted: true
@@ -52,7 +52,7 @@ Cuando trabajo con agentes, casi nunca me basta con saber que una petición ha t
 
 Lo interesante es que Microsoft no plantea esto como un visor aislado o como otro panel más que añadir a la colección. La base sigue siendo [Application Insights dentro del modelo de telemetría de Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/app/data-model-complete). Es decir, las trazas del agente no viven en un universo paralelo ni en una experiencia separada que luego nadie gobierna. Se apoyan en el *stack* de observabilidad que muchos equipos ya conocen, con sus consultas, sus permisos y sus hábitos operativos. Para mí, eso reduce mucho la fricción de adopción, porque no obliga a inventar una práctica nueva desde cero solo porque ahora haya un LLM por medio.
 
-{{< figure src="/images/microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/source-1.png" alt="Diagrama del modelo de datos y flujo de telemetría de Application Insights" caption="El valor de Foundry está en apoyarse sobre el flujo de telemetría de Application Insights, no en crear una observabilidad aislada. Fuente: [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/azure-monitor/app/data-model-complete)" >}}{{< /figure >}}
+{{< figure src="/images/2026-07-20-microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/source-1.png" alt="Diagrama del modelo de datos y flujo de telemetría de Application Insights" caption="El valor de Foundry está en apoyarse sobre el flujo de telemetría de Application Insights, no en crear una observabilidad aislada. Fuente: [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/azure-monitor/app/data-model-complete)" >}}{{< /figure >}}
 
 ### Cómo fluye la traza desde el agente hasta Application Insights
 
@@ -62,7 +62,7 @@ Ese detalle arquitectónico me parece más importante de lo que sugiere a primer
 
 Yo lo resumiría así: Foundry te da la experiencia centrada en el agente, mientras que Application Insights te da persistencia, consulta y explotación operativa. **Una interfaz sin telemetría gobernable se queda corta; una telemetría gobernable sin contexto de agente también.** La gracia está precisamente en la unión de ambas.
 
-{{< figure src="/images/microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/source-2.png" alt="Panel de Application Insights asociado a un proyecto de Foundry" caption="La experiencia visual de Foundry se apoya en un recurso de Application Insights conectado al proyecto. Fuente: [learn.microsoft.com](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/observability/telemetry-with-azure-ai-foundry-tracing)" >}}{{< /figure >}}
+{{< figure src="/images/2026-07-20-microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/source-2.png" alt="Panel de Application Insights asociado a un proyecto de Foundry" caption="La experiencia visual de Foundry se apoya en un recurso de Application Insights conectado al proyecto. Fuente: [learn.microsoft.com](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/observability/telemetry-with-azure-ai-foundry-tracing)" >}}{{< /figure >}}
 
 ### Qué significa de verdad que esté en *preview*
 
@@ -78,7 +78,7 @@ La novedad que a mí me parece más significativa no está solo en ver mejor la 
 
 Para mí, aquí está el verdadero cambio conceptual. Durante bastante tiempo, muchas conversaciones sobre observabilidad de LLMs se han quedado en algo así como “quiero ver prompts y respuestas para depurar”. Y sí, claro, eso es útil. Pero en cuanto metes usuarios reales, documentos internos, historiales de conversación o datos de negocio, esa visibilidad deja de ser un lujo inocente. Pasa a ser un riesgo. Separar ese contenido en una tabla específica implica reconocer, por fin, que no toda telemetría merece el mismo tratamiento ni debería heredarlo por inercia de las prácticas que ya tenías. Para que tengas una idea, imagina gobernar como antes respuestas de un agente que manipula información sensible, delicada o personal como datos financieros o médicos, ¿tratarías esa data generada por una IA de la misma forma que tratabas la data de una base de datos?
 
-{{< figure src="/images/microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/body-3.png" alt="Esquema de separación entre telemetría operativa y contenido GenAI sensible" caption="Separar métricas operativas del contenido GenAI sensible es la decisión de diseño clave en esta nueva historia de observabilidad." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-20-microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/body-3.png" alt="Esquema de separación entre telemetría operativa y contenido GenAI sensible" caption="Separar métricas operativas del contenido GenAI sensible es la decisión de diseño clave en esta nueva historia de observabilidad." >}}{{< /figure >}}
 
 Además, la referencia de [`AppGenAIContent` en Azure Monitor Logs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/appgenaicontent) ya deja ver columnas muy orientadas al dominio GenAI, como `AgentId` y `AgentName`. No parece una adaptación genérica hecha a posteriori para salir del paso. Se nota que Microsoft está modelando la telemetría con semántica de agente, y eso es una buena noticia porque facilita consultas más útiles y diagnósticos más precisos. Pero también te obliga a tomarte en serio la clasificación del dato que envías. Y ahí, como casi siempre, la tecnología ayuda, pero **la disciplina la pones tú**.
 
@@ -114,7 +114,7 @@ AppGenAIContent
 
 No tiene misterio. Y precisamente por eso me parece un buen ejemplo. La parte interesante no está en la sintaxis, sino en el cambio de hábito: ya no asumes que el contenido de IA está desperdigado entre tablas genéricas o mezclado con telemetría que no toca. Ahora puedes localizarlo en [la tabla `AppGenAIContent` documentada por Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/appgenaicontent) y decidir quién accede a ella, cuándo y para qué.
 
-{{< figure src="/images/microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/source-4.png" alt="Vista de consulta y exploración de telemetría en Application Insights" caption="Cuando la telemetría llega a Log Analytics, puedes consultarla y convertirla en alertas o diagnósticos útiles. Fuente: [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/foundry/observability/concepts/trace-agent-concept)" >}}{{< /figure >}}
+{{< figure src="/images/2026-07-20-microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/source-4.png" alt="Vista de consulta y exploración de telemetría en Application Insights" caption="Cuando la telemetría llega a Log Analytics, puedes consultarla y convertirla en alertas o diagnósticos útiles. Fuente: [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/foundry/observability/concepts/trace-agent-concept)" >}}{{< /figure >}}
 
 A partir de ahí, lo razonable es cruzar esta información con otras señales de Application Insights para responder preguntas de diagnóstico reales. 
 - ¿Qué agente falla más?

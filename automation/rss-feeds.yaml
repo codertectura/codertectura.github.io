@@ -1,0 +1,91 @@
+- area: microsoft-news
+  feeds:
+    - https://blogs.microsoft.com/feed
+    - https://devblogs.microsoft.com/landing
+
+- area: azure-platform
+  feeds:
+    - https://azure.microsoft.com/en-us/blog/feed/
+    - https://www.microsoft.com/releasecommunications/api/v2/azure/rss
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=Azure
+    - https://devblogs.microsoft.com/all-things-azure/feed/
+
+- area: azure-infrastructure
+  feeds:
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureInfrastructureBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureCompute
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureNetworkingBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureArcBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureMigrationBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=ITOpsTalkBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureStorageBlog
+
+- area: azure-applications
+  feeds:
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AppsonAzureBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzurePaaSBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureArchitectureBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureObservabilityBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureGovernanceandManagementBlog
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=FinOpsBlog
+    - https://devblogs.microsoft.com/aspire/feed/
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=IntegrationsonAzureBlog
+
+- area: azure-data
+  feeds:
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureDataBlog
+    - https://devblogs.microsoft.com/azure-sql/feed/
+    - https://devblogs.microsoft.com/cosmosdb/feed/
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=ADforPostgreSQL
+    - https://community.fabric.microsoft.com/t5/s/rss/board?board.id=fbc_fabricupdatesblogs
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=SQLServer
+
+- area: dotnet-and-tooling
+  feeds:
+    - https://devblogs.microsoft.com/dotnet/feed/
+    - https://devblogs.microsoft.com/visualstudio/feed/
+    - https://devblogs.microsoft.com/azure-sdk/feed/
+    - https://devblogs.microsoft.com/typescript/feed/
+    - https://devblogs.microsoft.com/powershell/feed/
+    - https://devblogs.microsoft.com/commandline/feed/
+    - https://devblogs.microsoft.com/cppblog/feed/
+    - https://devblogs.microsoft.com/java/feed/
+    - https://code.visualstudio.com/feed.xml
+
+- area: devops-and-github
+  feeds:
+    - https://devblogs.microsoft.com/devops/feed/
+    - https://blog.github.com/feed/
+    - https://blog.github.com/changelog/feed/
+
+- area: identity-and-security
+  feeds:
+    - https://www.microsoft.com/en-us/security/blog/feed/
+    - https://damienbod.com/feed/
+
+- area: windows-engineering
+  feeds:
+    - https://devblogs.microsoft.com/oldnewthing/feed/
+    - https://devblogs.microsoft.com/insidemsix/feed/
+
+- area: business-applications
+  feeds:
+    - https://devblogs.microsoft.com/microsoft365dev/feed/
+    - https://www.microsoft.com/en-us/power-platform/blog/feed/
+    - https://www.microsoft.com/en-us/dynamics-365/blog/feed/
+
+- area: ai-platform
+  feeds:
+    - https://devblogs.microsoft.com/foundry/feed/
+    - https://devblogs.microsoft.com/agent-framework/feed/
+
+- area: community-dotnet
+  feeds:
+    - https://andrewlock.net/rss.xml
+    - https://blog.maartenballiauw.be/feed.xml
+    - https://ardalis.com/rss.xml
+
+- area: community-azure
+  feeds:
+    - https://www.thomasmaurer.ch/feed/
+    - https://azureweekly.info/rss.xml

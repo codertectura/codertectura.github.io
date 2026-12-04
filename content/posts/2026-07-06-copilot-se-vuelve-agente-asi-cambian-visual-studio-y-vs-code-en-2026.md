@@ -15,7 +15,7 @@ tags:
 - Inteligencia Artificial
 - Productividad
 - Developer Experience
-image: /images/copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/cover.png
+image: /images/2026-07-06-copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/cover.png
 comments: true
 ai:
   assisted: true
@@ -62,7 +62,7 @@ Yo empiezo a ver tres niveles bastante claros:
 
 Eso encaja muy bien con los nuevos niveles de permisos en VS Code: **Default**, **Bypass Approvals** y **Autopilot** ([github.blog](https://github.blog/changelog/2026-04-08-github-copilot-in-visual-studio-code-march-releases)). Y no, no me parece un detalle cosmético. Me parece una declaración bastante seria sobre cómo vamos a interactuar con estas herramientas a partir de ahora: ya no gestionas solo respuestas, gestionas grados de delegación. Al fin y al cabo ese es el objetivo: poder delegar con confianza y rigurosidad a entidades de Inteligencia Artificial la realización de tareas tanto rutinarios como complejas.
 
-{{< figure src="/images/copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/body-1.png" alt="Diagrama del paso de asistente a agente en Copilot" caption="El cambio de 2026 no es solo funcional: Copilot pasa de sugerir a ejecutar flujos con distintos grados de autonomía." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-06-copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/body-1.png" alt="Diagrama del paso de asistente a agente en Copilot" caption="El cambio de 2026 no es solo funcional: Copilot pasa de sugerir a ejecutar flujos con distintos grados de autonomía." >}}{{< /figure >}}
 
 En mi experiencia, esto obliga a pensar bastante mejor qué tareas delego y cuáles no, y sobre todo a explicarlas con detalle y especificidad. No todo merece «Autopilot», sobre todo porque el consumo de créditos de IA (y los costes subyacentes) se pueden disparar. Refactorizar una batería de tests repetitivos o seguir una secuencia bien conocida puede encajar perfectamente. Tocar una migración delicada, un cambio de seguridad o una pieza de dominio especialmente sensible… ahí yo seguiría queriendo las manos en el volante.
 
@@ -97,7 +97,7 @@ Un ejemplo mínimo y concreto de `launch.json` sería este:
 
 No tiene mucha épica, la verdad, pero precisamente por eso me gusta: la línea importante es `"type": "editor-browser"`. Ahí está el cambio que acerca la depuración web al flujo agéntico dentro de VS Code.
 
-{{< figure src="/images/copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/body-2.png" alt="Diagrama del flujo de depuración con navegador integrado en VS Code" caption="La depuración en navegador dentro de VS Code acerca al agente al comportamiento real de la aplicación." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-06-copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/body-2.png" alt="Diagrama del flujo de depuración con navegador integrado en VS Code" caption="La depuración en navegador dentro de VS Code acerca al agente al comportamiento real de la aplicación." >}}{{< /figure >}}
 
 ### Visual Studio: el salto serio es llevar el agente al ciclo de resolución de incidencias
 
@@ -114,7 +114,7 @@ A mí esto me gusta porque resuelve un problema real: no siempre quiero que la p
 
 Otra cosa particularmente interesante es el **Debugger agent**. GitHub lo describe como un flujo que parte de una *issue* de GitHub o Azure DevOps (sip… este también) y permite reproducir, instrumentar, diagnosticar y sugerir una corrección basada en ejecución real ([github.blog](https://github.blog/changelog/2026-04-30-github-copilot-in-visual-studio-april-update)). Eso conecta muy bien con una idea que yo repito bastante: los bugs importantes no se resuelven con texto bonito, sino con evidencia. Si el agente participa en un circuito donde observa el sistema vivo, la conversación deja de ser puramente lingüística y se vuelve operativa.
 
-{{< figure src="/images/copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/body-3.png" alt="Diagrama del ciclo de resolución de incidencias con agente en Visual Studio" caption="En Visual Studio, el valor está en cerrar el ciclo desde la incidencia hasta la validación del fix con evidencia de ejecución." >}}{{< /figure >}}
+{{< figure src="/images/2026-07-06-copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/body-3.png" alt="Diagrama del ciclo de resolución de incidencias con agente en Visual Studio" caption="En Visual Studio, el valor está en cerrar el ciclo desde la incidencia hasta la validación del fix con evidencia de ejecución." >}}{{< /figure >}}
 
 ### Multimodalidad: cuando una captura vale más que diez *prompts*
 
@@ -135,7 +135,7 @@ Antes yo tenía que traducir una observación visual a un *prompt* suficientemen
 
 También cambia el peso del **model picker**. GitHub ha anunciado la disponibilidad general de **Kimi K2.7 Code** (por sugerencia de Borja Piris de Castro, he probado el Kimi 2.6 Code y la verdad que va muy bien) en Copilot como primer modelo *open-weight* seleccionable, precisamente para dar más elección y una opción de menor coste para determinadas tareas ([github.blog](https://github.blog/changelog/2026-07-01-kimi-k2-7-is-now-available-in-github-copilot)). Y, al mismo tiempo, ha comunicado la retirada futura de Gemini 2.5 Pro y Gemini 3 Flash en favor de Gemini 3.1 Pro y Gemini 3.5 Flash ([github.blog](https://github.blog/changelog/2026-07-02-upcoming-deprecation-of-gemini-2-5-pro-and-gemini-3-flash)).
 
-{{< figure src="/images/copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/source-4.png" alt="Selector de modelos de GitHub Copilot con Kimi K2.7 Code" caption="El selector de modelos gana importancia cuando Copilot actúa como agente y no solo como autocompletado. Fuente: [github.blog](https://github.blog/changelog/2026-07-01-kimi-k2-7-is-now-available-in-github-copilot)" >}}{{< /figure >}}
+{{< figure src="/images/2026-07-06-copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/source-4.png" alt="Selector de modelos de GitHub Copilot con Kimi K2.7 Code" caption="El selector de modelos gana importancia cuando Copilot actúa como agente y no solo como autocompletado. Fuente: [github.blog](https://github.blog/changelog/2026-07-01-kimi-k2-7-is-now-available-in-github-copilot)" >}}{{< /figure >}}
 
 Yo saco una conclusión muy práctica: si Copilot actúa cada vez más como agente, **elegir modelo deja de ser una preferencia anecdótica**. Afecta al coste, a la profundidad de razonamiento y a la idoneidad para cada tarea. De hecho, VS Code desde hace un tiempo permite ajustar el **thinking effort** de modelos de razonamiento desde el propio selector, y mantener esa preferencia entre conversaciones ([github.blog](https://github.blog/changelog/2026-04-08-github-copilot-in-visual-studio-code-march-releases)).
 

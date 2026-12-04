@@ -34,6 +34,7 @@ from urllib.parse import urlsplit
 ALLOWLIST_DOMAINS = (
     "learn.microsoft.com",
     "devblogs.microsoft.com",
+    "code.visualstudio.com",
     "techcommunity.microsoft.com",
     "azure.microsoft.com",
     "microsoft.com",

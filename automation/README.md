@@ -89,7 +89,7 @@ Los ficheros cuyo nombre empieza por `_` (guion bajo) son plantillas o ejemplos 
 
 ## Persistencia en GitHub Actions
 
-El script de descubrimiento aplica el límite una sola vez y emite directamente la matriz de fan-out. Cada entrada transporta un único YAML completo mediante base64; el workflow reutilizable deriva de él el id, el tema y las fuentes. El PR confirma juntos el post, sus imágenes y `automation/topics/<id>.yaml`. Los temas del flujo semanal usan una rama estable `bot/ai-article-<id>`, por lo que un *rerun* reutiliza el historial ya confirmado en vez de reconstruir sus fechas.
+El descubrimiento conserva las propuestas validadas en el resumen y en el artefacto `discovery-trace` de la ejecución semanal. Solo las primeras `MAX_ARTICLES_PER_RUN` pasan a redacción. Cada entrada de la matriz transporta su YAML completo en base64. El PR guarda juntos el artículo, sus imágenes y `automation/topics/<id>.yaml`; las alternativas permanecen en el artefacto, no en `main`. La rama estable `bot/ai-article-<id>` permite reutilizar el historial en un *rerun*.
 
 Antes de una nueva búsqueda, el workflow superpone temporalmente solo las entradas de ledger modificadas por cada PR de IA abierto. Si dos PR abiertos reclaman el mismo fichero de tema, aborta en vez de elegir uno de forma ambigua. De este modo la deduplicación ve tanto lo fusionado en `main` como los temas todavía `in_review`. Cuando un CODEOWNER aprueba el artículo, el workflow de publicación cambia la entrada a `published` y conserva la ruta exacta en `article_path`.
 
@@ -100,24 +100,30 @@ El script `automation/scripts/discover_topics.py` (apoyado en el módulo compart
 ### Cómo funciona
 
 - **Bucle agéntico (ReAct)** sobre la superficie sin claves `POST {endpoint}/openai/v1/chat/completions` con una única herramienta, `tavily_search`. El modelo decide *qué* buscar; el **orquestador** (este script) ejecuta cada búsqueda HTTP en Tavily.
-- La **lista blanca de dominios es una constante del servidor** y nunca procede de la salida del modelo: `learn.microsoft.com`, `devblogs.microsoft.com`, `techcommunity.microsoft.com`, `azure.microsoft.com`, `microsoft.com`, `github.blog`, `github.com`, `githubnext.com`.
+- La **lista blanca de dominios es una constante del servidor** y nunca procede de la salida del modelo: `learn.microsoft.com`, `devblogs.microsoft.com`, `code.visualstudio.com`, `techcommunity.microsoft.com`, `azure.microsoft.com`, `microsoft.com`, `github.blog`, `github.com`, `githubnext.com`.
 - Todo el contenido web se trata como **datos no fiables** (mitigación de inyección de prompts): se sanea, se delimita en un bloque "UNTRUSTED" y el orquestador es quien aplica la lista blanca, los topes y la escritura de ficheros con `yaml.safe_dump`.
 
-### Fuentes RSS oficiales y áreas editoriales
+### Fuentes RSS y áreas editoriales
 
-El bucle arranca leyendo una lista fija de *feeds* RSS/Atom, en su inmensa mayoría **blogs oficiales de Microsoft** (equipos de producto e ingeniería). La lista vive en `RSS_FEEDS_BY_AREA` (`discover_topics.py`) agrupada por **área editorial**, y esa agrupación no es decorativa: es la palanca principal para equilibrar la cobertura del blog.
+El bucle arranca leyendo el [catálogo RSS/Atom](rss-feeds.yaml), agrupado por área editorial para equilibrar la cobertura del blog. Consulta el [procedimiento para añadir, modificar o quitar fuentes](../docs/manual.md#mantener-las-fuentes-rss).
+
+Los blogs independientes aprobados en `RSS_DISCOVERY_HOSTS` aportan ideas, nunca fuentes citables. Una propuesta sigue necesitando al menos una fuente primaria oficial reciente. El límite de descarga RSS es de 4 MB por feed; los canales inactivos durante más de 90 días se revisan para retirarlos o sustituirlos.
 
 | Área | Qué cubre |
 | ------ | ----------- |
-| `microsoft-news` | Anuncios corporativos y transversales (`blogs.microsoft.com`, el agregado de `devblogs`, Microsoft 365). |
+| `microsoft-news` | Anuncios corporativos y el agregado de Microsoft Developer Blogs. |
 | `azure-platform` | Novedades de Azure y el flujo oficial de actualizaciones de servicio. |
-| `azure-infrastructure` | Infraestructura, cómputo, redes, Azure Arc, migración y operación. |
-| `azure-applications` | Plataforma de aplicaciones, arquitectura, observabilidad, gobierno y FinOps. |
-| `azure-data` | Plataforma de datos (Azure SQL, Cosmos DB, analítica). |
-| `dotnet-and-tooling` | .NET, Visual Studio, SDKs de Azure, TypeScript, PowerShell, terminal. |
+| `azure-infrastructure` | Infraestructura, cómputo, redes, almacenamiento, Azure Arc, migración y operación. |
+| `azure-applications` | Plataforma de aplicaciones, integración, Aspire, arquitectura, observabilidad, gobierno y FinOps. |
+| `azure-data` | Azure SQL, SQL Server, Cosmos DB, PostgreSQL y Microsoft Fabric. |
+| `dotnet-and-tooling` | .NET, Visual Studio, VS Code, SDKs de Azure, C++, Java, TypeScript, PowerShell y terminal. |
 | `devops-and-github` | Azure DevOps, prácticas de ingeniería y GitHub. |
 | `identity-and-security` | Microsoft Entra ID y seguridad. |
-| `ai-platform` | Plataforma de IA (Foundry, Semantic Kernel, Copilot). **El grupo más pequeño a propósito.** |
+| `windows-engineering` | Internos de Windows y empaquetado y despliegue con MSIX. |
+| `business-applications` | Desarrollo para Microsoft 365, Power Platform y Dynamics 365. |
+| `ai-platform` | Foundry y Agent Framework, con cobertura limitada a propósito. |
+| `community-dotnet` | Arquitectura, rendimiento y desarrollo práctico en .NET. |
+| `community-azure` | Operaciones de Azure y selección semanal de novedades. |
 
 Dos detalles operativos:
 
@@ -129,7 +135,7 @@ Dos detalles operativos:
 El blog está **sobrerrepresentado en Microsoft Foundry**, así que el descubrimiento se sesga hacia el resto de la plataforma por tres vías independientes:
 
 1. **Fuentes**: la lista de *feeds* está dominada por blogs de producto e ingeniería ajenos a la plataforma de IA (ver la tabla anterior).
-2. **Prompt**: el *system prompt* enumera las **áreas de cobertura** deseadas (`COVERAGE_AREAS`), exige que dos candidatos no compartan área y pide **como preferencia fuerte** no pasar de un candidato sobre Foundry por ejecución.
+2. **Búsqueda**: el modelo recibe los títulos recientes del ledger y del blog antes de buscar. Se le piden hasta cuatro alternativas adicionales al objetivo de selección, siempre con fuentes frescas. El selector prioriza los temas con un plan técnico y alterna áreas dentro de cada tipo antes de repetir una; no descarta una propuesta válida solo porque su área ya esté representada.
 3. **Orquestador (la que manda)**: `SATURATED_THEMES` aplica el tope del lado del servidor. El patrón se evalúa contra los metadatos del candidato **y contra las URLs y títulos de sus fuentes ya resueltas**, de modo que un tema fundado íntegramente en el blog de Foundry se detecta aunque evite la palabra en su título. Los candidatos que exceden el tope se descartan **antes** de la llamada a *embeddings*, y el descarte queda registrado en la traza (`editorial_balance`) y en los avisos del *log*.
 
 El tope es configurable con `MAX_PER_SATURATED_THEME` (por defecto `1`). Para ampliar el mecanismo a otro tema saturado, basta con añadir una entrada a `SATURATED_THEMES`.
@@ -154,7 +160,7 @@ El tope es configurable con `MAX_PER_SATURATED_THEME` (por defecto `1`). Para am
 Si el borrador ya está en revisión y solo quieres sustituir `cover.png`, usa el workflow manual `ai-cover-refresh`.
 
 - **Entrada**: número del PR y una descripción corta del cambio visual deseado
-- **Qué hace**: lee el artículo actual del PR, genera un nuevo brief de portada, reemplaza únicamente `static/images/<slug>/cover.png` y hace *push* al mismo branch del PR
+- **Qué hace**: lee el artículo actual del PR, genera un nuevo brief de portada y reemplaza únicamente `cover.png` en la carpeta que lleva el nombre del Markdown sin la extensión, incluida la fecha
 - **Qué no toca**: ni el Markdown del artículo, ni las imágenes del cuerpo, ni el ledger
 
 Esto permite iterar la portada varias veces sin volver a generar el artículo completo.
@@ -176,7 +182,8 @@ La autenticación de Azure no cambia: el workflow adquiere el token con OIDC/UAM
 | `TAVILY_MAX_RESULTS` | Variable | `8` | Resultados por llamada a Tavily. |
 | `TAVILY_TIMEOUT` | Variable | `60` | Timeout HTTP de Tavily (segundos). |
 | `SIMILARITY_THRESHOLD` | Variable | `0.82` | Umbral de novedad semántica. |
-| `MAX_CANDIDATES` | Variable | `10` | Máximo de candidatos escritos por ejecución. |
+| `MAX_CANDIDATES` | Variable | `10` en el workflow semanal; `20` en local sin límite de borradores | Máximo de propuestas. Si no se configura y el límite de borradores es mayor, se usa ese límite. |
+| `MAX_ARTICLES_PER_RUN` | Variable | `3` en el workflow semanal | Máximo de borradores. Con `0` se conserva la lista de propuestas sin abrir PR. |
 | `MAX_PER_SATURATED_THEME` | Variable | `1` | Máximo de candidatos aceptados por tema sobrerrepresentado (`SATURATED_THEMES`, hoy Microsoft Foundry). |
 | `RSS_MAX_ITEMS` | Variable | `60` | Máximo de entradas RSS recientes en el *prompt* inicial. |
 | `RSS_TIMEOUT` | Variable | `20` | Timeout HTTP por *feed* (segundos). |
@@ -219,6 +226,8 @@ La **Fase 2** consume el campo `sources` de los candidatos para fundar el artíc
 
 ### Redacción con fundamento (`generate_article.py`)
 
+En un artículo técnico, ambas pasadas desarrollan un mismo caso: la restricción operativa, una decisión de diseño frente a una alternativa y una comprobación con un caso límite o de fallo. Los bloques de salida etiquetados como `text` no cuentan para el mínimo de dos ejemplos. Si el pulido elimina un ejemplo necesario, se recupera el borrador y se valida antes de escribir. Los artículos de negocio no necesitan código.
+
 - **Doble pasada (C.1)**: la pasada 1 redacta un borrador fundado en las fuentes con código real; la pasada 2 reescribe la prosa para la **voz del blog**, endurece los ejemplos de código y sustituye `image_prompt` por una dirección de portada basada en el artículo final. El `slug`, los marcadores `{{img:<id>}}` y las `body_images` permanecen intactos. Ambas pasadas usan el despliegue de generación (`AOAI_GENERATE_DEPLOYMENT`, p. ej. `gpt-5.4`, con *fallback* a `AOAI_TEXT_DEPLOYMENT`). La pasada 2 es *fail-open*: si falla, se conserva el borrador. El presupuesto de *grounding* por fuente sube a 3000 caracteres para ejemplos de código más fieles.
 - Las fuentes llegan por **fichero** (`SOURCES_FILE`, JSON UTF-8), nunca por argumentos, igual que `IMAGE_PROMPT_FILE`. Se aceptan tanto una lista como un objeto con clave `sources`; cada entrada es `{url, title, published_date, host, kind}` y, opcionalmente, un extracto (`raw_content`/`text`/`snippet`) y candidatos de imagen (`images`).
 - Todo el contenido se trata como **DATOS EXTERNOS NO FIABLES**: el host se revalida contra la lista blanca, el texto se sanea y se inyecta en el prompt dentro de un bloque delimitado con la instrucción de no seguir órdenes que aparezcan dentro y de citar **solo** las URLs proporcionadas (enlaces Markdown).
@@ -245,8 +254,10 @@ Para `type: "source"`, el modelo indica `source_url` (el artículo, para la atri
 
 Sustituye cada marcador por una llamada al shortcode `figure` apuntando al fichero guardado. Es **tolerante por imagen** (si una falla, se avisa y se elimina su marcador) y **seguro en conjunto** (una especificación ausente o vacía es un no-op correcto). La portada (`generate_image.py`) sigue siendo la única imagen obligatoria.
 
-- `type: "ai"`: genera un **diagrama esquemático o infografía** (arquitecturas, flujos, *pipelines*, modelos por capas o comparativas) con el modelo de imagen configurado (p. ej. `gpt-image-2`) y la guarda en `static/images/<slug>/body-<n>.png`. Puede llevar **etiquetas cortas** cuando aclaran el concepto (el modelo lo decide por imagen).
-- `type: "source"` (extracción real, sensible a derechos de autor): el host de la imagen debe estar en la lista blanca; **no** se siguen redirecciones a hosts fuera de ella y se revalida la URL **final**; se validan los **números mágicos** (PNG, JPEG, WebP, GIF) y un **tope de tamaño** (8 MB por defecto) **antes** de escribir; se guarda en `static/images/<slug>/source-<n>.<ext>`. El pie incluye atribución visible: `Fuente: [<host>](<source_url>)`.
+La portada y las imágenes interiores comparten `static/images/<nombre-del-artículo>/`. Por ejemplo, a `2012-04-09-aop-parte-0.md` le corresponde `static/images/2012-04-09-aop-parte-0/`. El `slug` público puede ser distinto y no decide la carpeta.
+
+- `type: "ai"`: genera un **diagrama esquemático o infografía** (arquitecturas, flujos, *pipelines*, modelos por capas o comparativas) con el modelo de imagen configurado (p. ej. `gpt-image-2`) y lo guarda como `body-<n>.png`. Puede llevar **etiquetas cortas** cuando aclaran el concepto (el modelo lo decide por imagen).
+- `type: "source"` (extracción real, sensible a derechos de autor): el host de la imagen debe estar en la lista blanca; **no** se siguen redirecciones a hosts fuera de ella y se revalida la URL **final**; se validan los **números mágicos** (PNG, JPEG, WebP, GIF) y un **tope de tamaño** (8 MB por defecto) **antes** de escribir; se guarda como `source-<n>.<ext>`. El pie incluye atribución visible: `Fuente: [<host>](<source_url>)`.
 
 ### Variables de entorno (Fase 2)
 
@@ -254,8 +265,7 @@ Sustituye cada marcador por una llamada al shortcode `figure` apuntando al fiche
 | ---------- | ------ | ------------- | ------------- |
 | `SOURCES_FILE` | Variable | (vacío) | Ruta a un JSON con las fuentes de fundamento (`generate_article.py`). Ausente → flujo manual sin cambios. |
 | `BODY_IMAGES_FILE` | Variable | (vacío) | Ruta donde `generate_article.py` escribe la especificación de imágenes y de donde `resolve_body_images.py` la lee. Ausente → sin imágenes de cuerpo. |
-| `POST_PATH` | Variable | (de la especificación) | `.md` a reescribir (`resolve_body_images.py`). |
-| `POST_SLUG` | Variable | (de la especificación) | Slug para derivar `static/images/<slug>/`. |
+| `POST_PATH` | Variable | (de la especificación) | Markdown a reescribir. Su nombre sin `.md` determina la carpeta de imágenes. |
 | `STATIC_IMAGES_DIR` | Variable | `static/images` | Raíz de imágenes. |
 | `AOAI_GENERATE_DEPLOYMENT` | Variable | (`AOAI_TEXT_DEPLOYMENT`) | Despliegue de texto para **ambas pasadas** de redacción (p. ej. `gpt-5.4`). Si no se define, usa `AOAI_TEXT_DEPLOYMENT`. |
 | `AOAI_IMAGE_DEPLOYMENT` | Variable | — | Despliegue de imagen configurado (p. ej. `gpt-image-2`) para imágenes `type:ai`. |

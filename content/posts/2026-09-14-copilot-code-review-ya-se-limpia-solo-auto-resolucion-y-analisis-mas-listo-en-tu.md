@@ -17,7 +17,7 @@ tags:
 - Pull Requests
 - Automatización
 - GitHub
-image: /images/copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/cover.png
+image: /images/2026-09-14-copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/cover.png
 comments: true
 ai:
   assisted: true
@@ -53,7 +53,7 @@ Hasta ahora, una de las debilidades habituales de muchas automatizaciones de *co
 
 El cambio anunciado por GitHub va justo contra esa molestia. Si GitHub Copilot a través del *code review* abre una conversación en una PR y más tarde detecta que el nuevo *commit* ya aborda esa observación, la conversación puede resolverse automáticamente. Y si aplicas una sugerencia suya, el mensaje de *commit* deja de quedarse en algo genérico del estilo *«Apply suggestion»* para ser más descriptivo.
 
-{{< figure src="/images/copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/body-1.png" alt="Diagrama del flujo de revisión con auto-resolución de Copilot" caption="Así encaja la auto-resolución en el ciclo normal de una pull request: comentario, corrección, nuevo push y cierre automático de la conversación." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-14-copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/body-1.png" alt="Diagrama del flujo de revisión con auto-resolución de Copilot" caption="Así encaja la auto-resolución en el ciclo normal de una pull request: comentario, corrección, nuevo push y cierre automático de la conversación." >}}{{< /figure >}}
 
 Yo aquí haría una precisión importante: esto **no sustituye el criterio de nadie**. Recordemos que **el juicio crítico** y la capacidad de contrastar el trabajo de la Inteligencia Artificial es la habilidad o *softskill* más importante (y tristemente la mas rara y escaza) que necesita cualquier persona en la era de la IA. Por eso, no se convierte a GitHub Copilot en aprobador del PR, ni en arquitecto, ni en revisor de negocio. Lo que hace es otra cosa, bastante más humilde y bastante más útil: quitar residuos del proceso. Y sinceramente, en revisiones con mucha actividad o de larga duración, esa limpieza vale más de lo que parece.
 
@@ -150,7 +150,7 @@ gh pr create \
 
 A partir de aquí, toca esperar a que GitHub Copilot analice la PR con Code Review. Según [la actualización oficial de GitHub](https://github.blog/changelog/2026-09-11-auto-resolution-and-analysis-updates-in-copilot-code-review), también hay mejoras internas en el análisis, así que yo no me fijaría sólo en si aparece un comentario, sino en si ese comentario es accionable y suficientemente específico sobre el diff.
 
-{{< figure src="/images/copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/source-2.jpg" alt="Captura de la interfaz de Copilot Code Review con estado de conversación" caption="La interfaz de Copilot Code Review ya muestra estados y acciones de resolución dentro de la conversación del PR. Fuente: [github.blog](https://github.blog/changelog/2025-09-18-copilot-code-review-now-in-jetbrains-ides-and-visual-studio)" >}}{{< /figure >}}
+{{< figure src="/images/2026-09-14-copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/source-2.jpg" alt="Captura de la interfaz de Copilot Code Review con estado de conversación" caption="La interfaz de Copilot Code Review ya muestra estados y acciones de resolución dentro de la conversación del PR. Fuente: [github.blog](https://github.blog/changelog/2025-09-18-copilot-code-review-now-in-jetbrains-ides-and-visual-studio)" >}}{{< /figure >}}
 
 Lo esperable es que GitHub Copilot señale que `quantity` no se valida y que eso puede provocar una división por cero o aceptar valores no válidos. El texto exacto puede variar, claro, pero el sentido debería ser ese. Y aquí está una de las claves: no necesito que redacte un ensayo brillante; necesito que encuentre algo útil, concreto y corregible.
 
@@ -210,7 +210,7 @@ Aquí conviene separar un poco el entusiasmo del marketing. GitHub habla de aná
 
 Lo que sí esperaría, y lo que me parece más valioso en la práctica, es una combinación de tres cosas: comentarios más centrados en el `diff` real, menos conversaciones obsoletas una vez corriges el problema y una trazabilidad mejor cuando aceptas sugerencias y se generan *commits*.
 
-{{< figure src="/images/copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/body-4.png" alt="Comparativa visual entre PR con comentarios pendientes y PR limpia tras auto-resolución" caption="La diferencia práctica no es sólo técnica: un PR con menos conversaciones obsoletas se revisa mejor y más rápido." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-14-copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/body-4.png" alt="Comparativa visual entre PR con comentarios pendientes y PR limpia tras auto-resolución" caption="La diferencia práctica no es sólo técnica: un PR con menos conversaciones obsoletas se revisa mejor y más rápido." >}}{{< /figure >}}
 
 Si quieres medirlo con un poco de disciplina, yo haría una prueba muy simple en un repositorio real:
 

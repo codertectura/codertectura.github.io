@@ -6,8 +6,8 @@ date: 2012-04-12 00:00:00 +0200
 lastmod: 2023-10-27 00:00:00 +0200
 url: "/posts/ef-cargar-dinamicamente-configuraciones-de-entidades/"
 image:
-    path: /images/2012-04-12-cargar-dinamicamente-configuraciones-entity-framework-code-first/header.webp
-    thumbnail: /images/2012-04-12-cargar-dinamicamente-configuraciones-entity-framework-code-first/thumbnail.webp
+    path: /images/2012-04-12-ef-cargar-dinamicamente-configuraciones-de-entidades/header.webp
+    thumbnail: /images/2012-04-12-ef-cargar-dinamicamente-configuraciones-de-entidades/thumbnail.webp
 categories:
     - Legacy
     - Tutorial

@@ -6,9 +6,11 @@ directly with ``python tests/test_discover_topics.py``.
 """
 
 import base64
+import json
 import os
 import sys
 from datetime import datetime, timedelta, timezone
+from urllib.error import HTTPError
 
 import yaml
 import pytest
@@ -112,7 +114,10 @@ class _SearchSpy:
 
     def __call__(self, query, *, api_key, max_results, timeout):
         self.queries.append(query)
-        return list(self._results), list(self._images)
+        return list(self._results), list(self._images), {
+            "news": {"status": "ok" if self._results else "ok_empty", "result_count": len(self._results)},
+            "docs": {"status": "ok_empty", "result_count": 0},
+        }
 
 
 def _run_loop(
@@ -218,6 +223,20 @@ def test_parse_published_date_prefers_explicit_field():
     result = {"url": "https://learn.microsoft.com/x", "published_date": "2026-06-20"}
     parsed = dt.parse_published_date(result, now=NOW)
     assert parsed == datetime(2026, 6, 20, tzinfo=timezone.utc)
+
+
+def test_evaluate_source_accepts_tavily_news_date_without_date_in_url():
+    result = {
+        "url": "https://devblogs.microsoft.com/dotnet/release",
+        "published_date": "Mon, 22 Jun 2026 10:00:00 GMT",
+    }
+    options = dict(now=NOW, freshness_days=30, hard_cap_days=90)
+    record = dt.evaluate_source(result, **options)
+    assert record["published_date"] == "2026-06-22"
+    assert record["is_primary_eligible"] is True
+
+    result["published_date"] = "Fri, 26 Jun 2026 10:00:00 GMT"
+    assert dt.evaluate_source(result, **options)["is_primary_eligible"] is False
 
 
 def test_parse_published_date_falls_back_to_url():
@@ -440,6 +459,46 @@ def _registry_from(results):
     return registry
 
 
+def test_duplicate_tavily_hit_enriches_rss_without_losing_primary():
+    url = "https://devblogs.microsoft.com/dotnet/release"
+    registry = _registry_from([{"url": url, "title": ".NET release", "published_date": "2026-06-22"}])
+    hit = {"url": url, "score": 0.91, "raw_content": "![Diagram](https://learn.microsoft.com/diagram.png)"}
+    records = dt.register_results(
+        registry, [hit, {**hit, "published_date": "2026-06-23", "score": 0.95}],
+        now=NOW, freshness_days=FRESHNESS_DAYS, hard_cap_days=HARD_CAP_DAYS,
+    )
+    assert records == [registry[url]]
+    assert records[0]["score"] == 0.95
+    source = dt.select_candidate_sources({"primary_sources": [url]}, registry)["sources"][0]
+    assert (source["kind"], source["published_date"], source["title"]) == ("primary", "2026-06-22", ".NET release")
+    assert source["excerpt"] == hit["raw_content"]
+    assert source["images"] == [{"url": "https://learn.microsoft.com/diagram.png", "description": "Diagram"}]
+
+
+def test_lower_scoring_date_can_qualify_an_undated_hit_in_the_same_batch():
+    url = "https://devblogs.microsoft.com/dotnet/release"
+    registry = {}
+    records = dt.register_results(
+        registry, [{"url": url, "score": 0.9}, {"url": url, "published_date": "2026-06-22"}],
+        now=NOW, freshness_days=FRESHNESS_DAYS, hard_cap_days=HARD_CAP_DAYS,
+    )
+    assert records == [registry[url]]
+    assert records[0]["is_primary_eligible"] is True
+    assert records[0]["score"] == 0.9
+
+
+@pytest.mark.parametrize("explicit_first", [False, True])
+@pytest.mark.parametrize(("url_date", "field_date", "eligible"), [
+    ("2026/05/23", "2026-06-22", True), ("2026/06/22", "2026-05-23", False),
+])
+def test_duplicate_explicit_date_beats_url_date_in_either_order(url_date, field_date, eligible, explicit_first):
+    url = f"https://devblogs.microsoft.com/dotnet/{url_date}/release"
+    hits = [{"url": url, "score": 0.9}, {"url": url, "published_date": field_date}]
+    registry = _registry_from(hits[::-1] if explicit_first else hits)
+    assert registry[url]["published_date"] == field_date
+    assert registry[url]["is_primary_eligible"] is eligible
+
+
 def test_select_candidate_sources_requires_fresh_primary():
     fresh_url = "https://devblogs.microsoft.com/dotnet/fresh"
     undated_url = "https://learn.microsoft.com/dotnet/doc"
@@ -608,7 +667,7 @@ def test_process_candidates_ranks_technical_ahead_of_business_when_trimming():
     )
     raw_candidates = [
         {"title": "Business first", "slug": "business-first", "article_type": "business", "primary_sources": [urls[0]]},
-        {"title": "Technical walkthrough", "slug": "technical-walkthrough", "article_type": "technical", "primary_sources": [urls[1]]},
+        {"title": "Technical walkthrough", "slug": "technical-walkthrough", "article_type": "technical", "primary_sources": [urls[1]], "code_example_ideas": ["Measure the effect of a missing index on a range query"]},
         {"title": "Business second", "slug": "business-second", "primary_sources": [urls[2]]},  # unclassified -> business
     ]
 
@@ -634,13 +693,14 @@ def test_rank_candidates_hands_on_first_is_stable_and_fail_closed():
     raw = [
         {"slug": "b1", "article_type": "business"},
         "junk",
-        {"slug": "t1", "article_type": "technical"},
+        {"slug": "no-plan", "article_type": "technical", "code_example_ideas": ["  "]},
+        {"slug": "t1", "article_type": "technical", "code_example_ideas": ["Exercise the queue retry policy"]},
         {"slug": "b2"},
-        {"slug": "t2", "article_type": "TECHNICAL"},
+        {"slug": "t2", "article_type": "TECHNICAL", "code_example_ideas": ["Check the generated query plan"]},
     ]
     ranked = dt.rank_candidates_hands_on_first(raw)
     keys = [item.get("slug") if isinstance(item, dict) else item for item in ranked]
-    assert keys == ["t1", "t2", "b1", "junk", "b2"]
+    assert keys == ["t1", "t2", "b1", "junk", "no-plan", "b2"]
 
 
 def test_build_workflow_matrix_round_trips_complete_candidate():
@@ -677,6 +737,131 @@ def test_write_workflow_outputs_emits_matrix_and_count(tmp_path, monkeypatch):
     )
     assert outputs["count"] == "1"
     assert len(yaml.safe_load(outputs["matrix"])["include"]) == 1
+
+
+@pytest.mark.parametrize(("dry_run", "draft_limit", "target", "draft_count"), [
+    (False, "3", 14, 3), (True, "3", 14, 0), (False, "0", 14, 0), (False, "", 24, 4),
+])
+def test_weekly_shortlist_preserves_alternatives_outside_the_pr_matrix(
+    tmp_path, monkeypatch, dry_run, draft_limit, target, draft_count,
+):
+    topics = tmp_path / "topics"
+    posts = tmp_path / "posts"
+    posts.mkdir()
+    (posts / "2026-06-20-partition-routing.md").write_text(
+        "---\ntitle: Partition routing\n---\n", encoding="utf-8"
+    )
+    pitches = [
+        ("Partition routing", "Data"), ("Index maintenance", "Data"),
+        ("Query plans", "data"), ("Token rotation", "Identity"), ("Request budgets", ".NET"),
+    ]
+    candidates = [
+        {"title": title, "area": area, "primary_sources": [f"https://devblogs.microsoft.com/dotnet/{dt.slugify(title)}"]}
+        for title, area in pitches
+    ]
+    sources = [
+        {"url": pitch["primary_sources"][0], "title": pitch["title"], "published_date": datetime.now(timezone.utc).isoformat()}
+        for pitch in candidates
+    ]
+    chat = FakeChatClient([_final_turn(json.dumps({"candidates": candidates}))])
+    monkeypatch.setattr(dt, "FoundryChatClient", lambda **kwargs: chat)
+    monkeypatch.setattr(dt, "create_embeddings_client", lambda **kwargs: None)
+    monkeypatch.setattr(dt, "collect_rss_candidates", lambda **kwargs: sources)
+    monkeypatch.setattr(sys, "argv", ["discover_topics", *(["--dry-run"] if dry_run else [])])
+    for key, value in {
+        "TOPICS_DIR": topics, "POSTS_DIR": posts, "GITHUB_OUTPUT": tmp_path / "matrix",
+        "GITHUB_STEP_SUMMARY": tmp_path / "summary", "DISCOVERY_DEBUG_FILE": tmp_path / "trace",
+        "AOAI_TOKEN": "offline", "AOAI_ENDPOINT": "https://example.invalid", "AOAI_TEXT_DEPLOYMENT": "offline",
+        "TAVILY_API_KEY": "offline", "MAX_ARTICLES_PER_RUN": draft_limit, "MAX_CANDIDATES": "",
+    }.items():
+        monkeypatch.setenv(key, str(value))
+
+    dt.main()
+
+    initial_request = chat.calls[0]["messages"][1]["content"]
+    assert '"Partition routing"' in initial_request.split("Look for different problems")[1].split(dt.UNTRUSTED_CLOSE)[0]
+    assert f"Aim for {target} distinct pitches" in initial_request
+    documents = json.loads((tmp_path / "trace").read_text(encoding="utf-8"))["processed_candidates"]
+    ids = [document["id"] for document in documents]
+    assert set(ids) == {"index-maintenance", "query-plans", "token-rotation", "request-budgets"}
+    assert len({document["area"].casefold() for document in documents[:3]}) == 3
+    summary = (tmp_path / "summary").read_text(encoding="utf-8")
+    assert all(topic_id in summary for topic_id in ids)
+    assert "Index maintenance" in summary
+    assert summary.count("A redacción") == draft_count
+    if dry_run:
+        assert not topics.exists() and not (tmp_path / "matrix").exists()
+    else:
+        assert {path.stem for path in topics.glob("*.yaml")} == set(ids)
+        outputs = dict(line.split("=", 1) for line in (tmp_path / "matrix").read_text().splitlines())
+        assert outputs["count"] == str(draft_count)
+        rows = json.loads(outputs["matrix"])["include"]
+        assert [yaml.safe_load(base64.b64decode(row["candidate_b64"]))["id"] for row in rows] == ids[:draft_count]
+
+
+@pytest.mark.parametrize(("news", "docs", "status", "label", "successful", "failed", "primaries"), [
+    (None, None, "not_called", "sin consultar", 0, 0, 0),
+    ("empty", "empty", "ok_empty", "sin resultados", 2, 0, 0),
+    ("unauthorized", "invalid", "failed", "fallo total", 0, 2, 0),
+    ("timeout", "hits", "partial", "respuesta parcial", 1, 1, 1),
+    ("hits", "hits", "ok", "con resultados", 2, 0, 1),
+])
+def test_weekly_tavily_health_and_rss_fallback(
+    tmp_path, monkeypatch, news, docs, status, label, successful, failed, primaries,
+):
+    rss_url = "https://devblogs.microsoft.com/dotnet/release"
+    date = datetime.now(timezone.utc).isoformat()
+    pitch = {"title": ".NET release", "primary_sources": [rss_url]}
+    turns = [_tool_turn("one", "tavily_search", '{"query":".NET release"}')] if news else []
+    chat = FakeChatClient([*turns, _final_turn(json.dumps({"candidates": [pitch]}))])
+    requests = []
+
+    def transport(url, body, **kwargs):
+        requests.append(body["topic"])
+        outcome = {"news": news, "general": docs}[body["topic"]]
+        if outcome == "unauthorized":
+            raise dt.FoundryError("unauthorized") from HTTPError(url, 401, "Unauthorized", {}, None)
+        if outcome == "timeout":
+            raise TimeoutError()
+        if outcome == "invalid":
+            return {}
+        if outcome == "empty":
+            return {"results": []}
+        assert outcome == "hits"
+        return {"results": [
+            {"url": rss_url}, {"url": "https://github.blog/changelog/release", "published_date": date},
+            {"url": "https://learn.microsoft.com/dotnet/reference"},
+        ]}
+
+    monkeypatch.setattr(dt, "http_post_json", transport)
+    monkeypatch.setattr(dt, "FoundryChatClient", lambda **kwargs: chat)
+    monkeypatch.setattr(dt, "create_embeddings_client", lambda **kwargs: None)
+    monkeypatch.setattr(dt, "collect_rss_candidates", lambda **kwargs: [{"url": rss_url, "published_date": date}])
+    monkeypatch.setattr(sys, "argv", ["discover_topics", "--dry-run"])
+    for key, value in {
+        "AOAI_TOKEN": "offline", "AOAI_ENDPOINT": "https://example.invalid", "AOAI_TEXT_DEPLOYMENT": "offline",
+        "TAVILY_API_KEY": "offline", "TOPICS_DIR": tmp_path / "topics", "POSTS_DIR": tmp_path / "posts",
+        "DISCOVERY_DEBUG_FILE": tmp_path / "trace", "GITHUB_STEP_SUMMARY": tmp_path / "summary",
+    }.items():
+        monkeypatch.setenv(key, str(value))
+
+    dt.main()
+
+    trace = json.loads((tmp_path / "trace").read_text(encoding="utf-8"))
+    assert requests == (["news", "general"] if news else [])
+    assert trace["tavily"] == {
+        "status": status, "successful_requests": successful, "failed_requests": failed,
+        "new_primary_sources": primaries,
+    }
+    assert trace["processed_candidates"][0]["source"] == rss_url
+    assert trace["searches_done"] == len(turns)
+    if news:
+        assert trace["searches"][0]["status"] == status
+        assert f'"status": "{status}"' in chat.calls[1]["messages"][-1]["content"]
+    if news == "unauthorized":
+        assert trace["searches"][0]["strategies"]["news"] == {"status": "failed", "http_status": 401}
+    assert (f"Tavily: **{label}**. Peticiones correctas: {successful}; fallidas: {failed}; "
+            f"fuentes primarias nuevas respecto a RSS: {primaries}.") in (tmp_path / "summary").read_text(encoding="utf-8")
 
 
 def test_build_dedup_index_includes_topics_that_are_in_review():
@@ -1187,13 +1372,15 @@ def test_search_both_strategies_survives_one_failed_leg():
     saved = dt.tavily_search
     dt.tavily_search = fake_tavily
     try:
-        results, images = dt.search_both_strategies(
+        results, images, strategies = dt.search_both_strategies(
             "q", api_key="k", max_results=8, timeout=30.0
         )
     finally:
         dt.tavily_search = saved
     assert results == [docs]  # the docs leg survived the failed news leg
     assert images == [{"url": "https://learn.microsoft.com/d.png"}]
+    assert strategies["news"]["status"] == "failed"
+    assert strategies["docs"] == {"status": "ok", "result_count": 1}
 
 
 def test_search_both_strategies_both_legs_fail_returns_empty():
@@ -1203,12 +1390,13 @@ def test_search_both_strategies_both_legs_fail_returns_empty():
     saved = dt.tavily_search
     dt.tavily_search = fake_tavily
     try:
-        results, images = dt.search_both_strategies(
+        results, images, strategies = dt.search_both_strategies(
             "q", api_key="k", max_results=8, timeout=30.0
         )
     finally:
         dt.tavily_search = saved
     assert results == [] and images == []  # both legs degraded gracefully (no raise)
+    assert [leg["status"] for leg in strategies.values()] == ["failed", "failed"]
 
 
 # -----------------------------------------------------------------------------
@@ -1425,6 +1613,34 @@ def test_parse_published_date_rejects_future_url_date():
 # -----------------------------------------------------------------------------
 
 
+def test_curated_feeds_load_edits_in_catalog_order(tmp_path):
+    path = tmp_path / "rss-feeds.yaml"
+    first = "https://devblogs.microsoft.com/aspire/feed/"
+    second = "https://devblogs.microsoft.com/microsoft365dev/feed/"
+    path.write_text(yaml.safe_dump([{"area": "engineering", "feeds": [second, first]}]), encoding="utf-8")
+    assert dt.load_rss_feeds(path) == {"engineering": (second, first)}
+    path.write_text(yaml.safe_dump([{"area": "microsoft-365", "feeds": [second]}]), encoding="utf-8")
+    assert dt.load_rss_feeds(path) == {"microsoft-365": (second,)}
+
+
+@pytest.mark.parametrize("groups", [
+    [], {"area": "data"}, [{"area": "data", "feeds": []}],
+    [{"area": "data", "feeds": "https://devblogs.microsoft.com/azure-sql/feed/"}],
+    [{"area": "data", "feeds": ["http://devblogs.microsoft.com/azure-sql/feed/"]}],
+    [{"area": "data", "feeds": ["https://devblogs.microsoft.com.example.org/feed/"]}],
+    [{"area": "community", "feeds": ["https://andrewlock.net.example.org/rss.xml"]}],
+    [{"area": "data", "feeds": ["https://devblogs.microsoft.com/azure-sql/feed/"]},
+     {"area": "news", "feeds": ["https://devblogs.microsoft.com/azure-sql/feed/"]}],
+    [{"area": "data", "feeds": ["https://devblogs.microsoft.com/azure-sql/feed/"]},
+     {"area": "data", "feeds": ["https://devblogs.microsoft.com/cosmosdb/feed/"]}],
+])
+def test_curated_feeds_reject_invalid_catalogs_before_fetching(tmp_path, groups):
+    path = tmp_path / "rss-feeds.yaml"
+    path.write_text(yaml.safe_dump(groups), encoding="utf-8")
+    with pytest.raises(ValueError, match="rss-feeds.yaml"):
+        dt.load_rss_feeds(path)
+
+
 def test_curated_feeds_are_dominated_by_non_ai_areas():
     """The feed list must keep the AI platform a small minority of the sources."""
     areas = dt.RSS_FEEDS_BY_AREA
@@ -1438,9 +1654,68 @@ def test_curated_feeds_are_dominated_by_non_ai_areas():
     assert all(dt.RSS_AREA_BY_FEED_URL[url] for url in dt.RSS_FEED_URLS)
 
 
-def test_curated_feeds_stay_inside_the_official_allowlist():
-    """Discovery may only fetch official Microsoft/GitHub feeds (source policy)."""
-    assert [url for url in dt.RSS_FEED_URLS if not dt.host_is_allowed(url)] == []
+def test_curated_feeds_stay_inside_the_discovery_allowlist():
+    assert all(
+        dt.host_is_allowed(url) or dt.extract_host(url) in dt.RSS_DISCOVERY_HOSTS
+        for url in dt.RSS_FEED_URLS
+    )
+
+
+def test_curated_feeds_community_signals_cannot_become_citable_sources():
+    urls = [url for url in dt.RSS_FEED_URLS if not dt.host_is_allowed(url)]
+    assert len(urls) == 6
+    candidates = [{"url": url, "title": ".NET engineering", "published_date": NOW.isoformat()} for url in urls]
+    registry = _registry_from(candidates)
+    assert registry == {}
+    rendered = dt.format_rss_candidates(candidates, list(registry.values()))
+    assert rendered.count('"citable": false') == len(urls)
+    assert all(url in rendered for url in urls)
+    assert dt.select_candidate_sources({"primary_sources": urls}, registry) is None
+
+
+def test_curated_feeds_collect_community_ideas_but_require_official_confirmation(monkeypatch):
+    feed = "https://damienbod.com/feed/"
+    url = "https://damienbod.com/2026/06/23/entra-identity/"
+    payload = (
+        f"<rss><channel><item><title>Entra identity</title><link>{url}</link>"
+        "<pubDate>Tue, 23 Jun 2026 10:00:00 GMT</pubDate></item></channel></rss>"
+    ).encode("utf-8")
+    monkeypatch.setattr(dt, "fetch_rss_feed", lambda *args, **kwargs: payload)
+    candidates = dt.collect_rss_candidates(now=NOW, feed_urls=(feed,))
+    assert candidates[0]["url"] == url
+    assert candidates[0]["area"] == "identity-and-security"
+    registry = _registry_from(candidates)
+    assert registry == {}
+    chat = FakeChatClient([_final_turn('{"candidates": []}'), _final_turn('{"candidates": []}')])
+    _run_loop(chat, spy=_SearchSpy(), rss_candidates=candidates, rss_records=[])
+    prompt = chat.calls[0]["messages"][1]["content"]
+    assert url in prompt and '"citable": false' in prompt
+
+
+@pytest.mark.parametrize("size", [2_683_373, 4_000_000, 4_000_001])
+def test_fetch_rss_feed_accepts_architecture_size_but_keeps_download_bounded(monkeypatch, size):
+    payload = b" " * size
+    limits = []
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self, limit):
+            limits.append(limit)
+            return payload[:limit]
+
+    monkeypatch.setattr(dt.urllib.request, "urlopen", lambda *args, **kwargs: Response())
+    url = "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureArchitectureBlog"
+    if size > 4_000_000:
+        with pytest.raises(ValueError, match="maximum response size"):
+            dt.fetch_rss_feed(url, timeout=1)
+    else:
+        assert dt.fetch_rss_feed(url, timeout=1) == payload
+    assert limits == [4_000_001]
 
 
 def test_collect_rss_candidates_interleaves_feeds_instead_of_favouring_the_busiest():

@@ -7,7 +7,7 @@ turns those placeholders into real ``{{< figure >}}`` shortcodes:
 
 * ``type: "ai"`` placeholders are rendered with the MAI image model (shared with
   ``generate_image.py`` via :class:`FoundryImageClient`) and saved to
-  ``static/images/<slug>/body-<n>.png``.
+    ``static/images/<article-stem>/body-<n>.png``.
 * ``type: "source"`` placeholders extract a REAL image from an allowlisted source
   article. The download is defended in depth: the URL host must be on the official
   Microsoft/GitHub allowlist, redirects to off-allowlist hosts are blocked, the
@@ -29,9 +29,7 @@ Inputs (environment variables only)
 BODY_IMAGES_FILE       Path to the JSON spec written by generate_article.py:
                        ``{slug, post_path, images:[...]}``. Absent/empty -> no-op.
 POST_PATH              The .md file to rewrite. Falls back to the spec's
-                       ``post_path``.
-POST_SLUG              Slug used to derive ``static/images/<slug>/``. Falls back to
-                       the spec's ``slug``.
+                       ``post_path``. Its basename without .md names the image folder.
 STATIC_IMAGES_DIR      Image root. Default: static/images.
 AOAI_ENDPOINT          Foundry endpoint (required only when AI body images exist).
 AOAI_IMAGE_DEPLOYMENT  Image deployment, e.g. MAI-Image-2.5 (AI body images only).
@@ -45,7 +43,7 @@ Output
 ------
 * Rewrites POST_PATH in place (UTF-8, ``\\n``), swapping resolved placeholders for
   figure shortcodes and removing any unresolved ones.
-* Writes the produced images under ``static/images/<slug>/``.
+* Writes the produced images under ``static/images/<article-stem>/``.
 """
 
 from __future__ import annotations
@@ -276,7 +274,6 @@ def resolve_image(
     item: dict,
     n: int,
     *,
-    slug: str,
     images_dir: str,
     image_client: "FoundryImageClient | None",
     downloader,
@@ -313,12 +310,7 @@ def resolve_image(
             warn(f"{placeholder}: AI image was unexpectedly small; removing placeholder")
             return None
         filename = f"body-{n}.png"
-        _write_bytes(os.path.join(images_dir, filename), data)
-        return figure_shortcode(
-            src=f"/images/{slug}/{filename}", alt=alt, caption=caption_text
-        )
-
-    if kind == "source":
+    elif kind == "source":
         image_url = item.get("image_url")
         source_url = item.get("source_url")
         if not isinstance(image_url, str) or not host_is_allowed(image_url):
@@ -336,16 +328,16 @@ def resolve_image(
             )
             return None
         filename = f"source-{n}.{ext}"
-        _write_bytes(os.path.join(images_dir, filename), data)
         host = extract_host(source_url)
         attribution = f"Fuente: [{host}]({_safe_link_url(source_url)})"
-        caption = f"{caption_text} {attribution}".strip() if caption_text else attribution
-        return figure_shortcode(
-            src=f"/images/{slug}/{filename}", alt=alt, caption=caption
-        )
+        caption_text = f"{caption_text} {attribution}".strip()
+    else:
+        warn(f"{placeholder}: unknown body image type {kind!r}; removing placeholder")
+        return None
 
-    warn(f"{placeholder}: unknown body image type {kind!r}; removing placeholder")
-    return None
+    _write_bytes(os.path.join(images_dir, filename), data)
+    folder = os.path.basename(os.path.normpath(images_dir))
+    return figure_shortcode(src=f"/images/{folder}/{filename}", alt=alt, caption=caption_text)
 
 
 def rewrite_markdown(text: str, replacements: dict) -> str:
@@ -379,7 +371,6 @@ def process(
     spec: dict,
     *,
     post_path: str,
-    slug: str,
     static_images_dir: str,
     image_client: "FoundryImageClient | None",
     downloader,
@@ -392,14 +383,14 @@ def process(
     with open(post_path, "r", encoding="utf-8") as handle:
         text = handle.read()
 
-    images_dir = os.path.join(static_images_dir, slug)
+    article_stem = os.path.splitext(os.path.basename(post_path))[0]
+    images_dir = os.path.join(static_images_dir, article_stem)
     replacements: dict = {}
     for index, item in enumerate(images, start=1):
         placeholder = normalise_placeholder(item.get("placeholder"))
         shortcode = resolve_image(
             item,
             index,
-            slug=slug,
             images_dir=images_dir,
             image_client=image_client,
             downloader=downloader,
@@ -476,13 +467,6 @@ def main() -> None:
     if not os.path.isfile(post_path):
         fail(f"post file not found: {post_path}")
 
-    slug = os.environ.get("POST_SLUG", "").strip()
-    if not slug:
-        candidate = spec.get("slug")
-        slug = candidate.strip() if isinstance(candidate, str) else ""
-    if not slug:
-        fail("no slug available (set POST_SLUG or include 'slug' in BODY_IMAGES_FILE)")
-
     static_images_dir = (
         os.environ.get("STATIC_IMAGES_DIR", "static/images").strip() or "static/images"
     )
@@ -515,7 +499,6 @@ def main() -> None:
     count = process(
         spec,
         post_path=post_path,
-        slug=slug,
         static_images_dir=static_images_dir,
         image_client=image_client,
         downloader=download_allowlisted_image,

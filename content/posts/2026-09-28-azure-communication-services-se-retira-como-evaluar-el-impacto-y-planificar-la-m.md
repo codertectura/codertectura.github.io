@@ -17,7 +17,7 @@ tags:
 - Arquitectura de Software
 - Gobernanza
 - Microsoft
-image: /images/azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/cover.png
+image: /images/2026-09-28-azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/cover.png
 comments: true
 ai:
   assisted: true
@@ -48,7 +48,7 @@ Y aquí está el matiz importante: el trabajo serio no consiste en “migrar rá
 
 **La mala noticia no es que el servicio tenga fecha de retirada; la mala noticia es no saber dónde te afecta.**
 
-{{< figure src="/images/azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/body-1.png" alt="Línea temporal de evaluación y migración por la retirada de ACS" caption="Una línea temporal simple ayuda a sacar la conversación del pánico y llevarla a planificación real." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-28-azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/body-1.png" alt="Línea temporal de evaluación y migración por la retirada de ACS" caption="Una línea temporal simple ayuda a sacar la conversación del pánico y llevarla a planificación real." >}}{{< /figure >}}
 
 ### Lo primero: no pienses en funcionalidades, piensa en capacidades críticas
 
@@ -69,7 +69,7 @@ Ese cambio de enfoque transforma la conversación. Ya no estás preguntando “�
 
 Cuando alguien me dice “solo enviamos emails con ACS”, yo suelo sospechar. No por malicia; por experiencia... y es que más sabe el diablo por viejo que por diablo, ¿no?. El impacto rara vez está solo en el punto en el que sale el mensaje. Casi siempre está en todo lo que has conectado alrededor: secretos en Key Vault, *pipelines* de despliegue, reglas de reintento, alertas, auditoría, consultas de logs, soporte de primer nivel y pequeñas automatizaciones que nadie documentó porque “ya las miraremos luego”... si, ya sabes... luueeeegooo.
 
-{{< figure src="/images/azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/body-2.png" alt="Mapa de dependencias alrededor de Azure Communication Services" caption="El problema rara vez es solo la API: alrededor suelen aparecer eventos, observabilidad, secretos, soporte y reglas de negocio." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-28-azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/body-2.png" alt="Mapa de dependencias alrededor de Azure Communication Services" caption="El problema rara vez es solo la API: alrededor suelen aparecer eventos, observabilidad, secretos, soporte y reglas de negocio." >}}{{< /figure >}}
 
 Yo revisaría, como mínimo, estas áreas:
 
@@ -125,7 +125,7 @@ La [comunicación compartida en Microsoft Community Hub](https://techcommunity.m
 
 No me atrevería a recomendar una única alternativa universal, porque depende muchísimo del caso de uso y del contexto de cada organización. Lo que sí te diría es que no elijas por cercanía superficial. Que dos servicios “envíen emails” no significa que sustituyan igual tu solución actual. Y que dos plataformas tengan SDK no quiere decir que vayan a encajar igual en tu operación diaria.
 
-{{< figure src="/images/azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/body-3.png" alt="Matriz para comparar alternativas de migración" caption="Elegir alternativa sin una matriz de criterios suele llevar a comparar proveedores por intuición en lugar de por impacto real." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-28-azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/body-3.png" alt="Matriz para comparar alternativas de migración" caption="Elegir alternativa sin una matriz de criterios suele llevar a comparar proveedores por intuición en lugar de por impacto real." >}}{{< /figure >}}
 
 Los criterios que yo pondría encima de la mesa son estos:
 
@@ -142,7 +142,7 @@ Y aquí es donde, en mi opinión, merece la pena tomar una decisión arquitectó
 
 Muchos equipos retrasan este tipo de trabajo porque quieren resolver todas las incógnitas antes de empezar. Yo haría justo lo contrario: empezaría reduciendo incertidumbre de forma incremental. La alternativa perfecta casi nunca aparece al principio; aparece después de mapear bien dependencias, prototipar un flujo real y probar cómo se comporta en operación. Eso sí, tampoco recomiendo una migración *big bang* salvo que el uso de ACS sea muy pequeño y muy aislado. Si está repartido por varios dominios, lo sensato es planificar por flujos. Primero el caso más aislado y fácil de validar. Después uno de impacto medio, con más integración. Y solo cuando ya has aprendido de los anteriores, atacar lo más crítico.
 
-{{< figure src="/images/azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/body-4.png" alt="Fases de una migración progresiva desde ACS" caption="La convivencia temporal y la migración por flujos suelen reducir mucho mejor el riesgo que un cambio de golpe." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-28-azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/body-4.png" alt="Fases de una migración progresiva desde ACS" caption="La convivencia temporal y la migración por flujos suelen reducir mucho mejor el riesgo que un cambio de golpe." >}}{{< /figure >}}
 
 Este enfoque tiene ventajas muy concretas. Te permite validar supuestos técnicos pronto, ajustar el modelo operativo antes de tocar lo sensible y repartir el riesgo en varias ventanas de cambio. Además, deja trazabilidad útil para auditoría, para seguridad y para dirección, que en este tipo de retiradas suele hacer siempre las mismas preguntas: cuánto afecta, cuánto cuesta, qué riesgo tenemos y cuándo quedará resuelto.
 

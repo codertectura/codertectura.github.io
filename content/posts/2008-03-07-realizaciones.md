@@ -6,8 +6,8 @@ date:             2008-03-07 00:00:00 +0200
 lastmod: 2023-10-27 00:00:00 +0200
 url: "/posts/realizaciones/"
 image:
-  path:           /images/2008-03-07-realizaciones-o-de-cuando-me-fui-de-venezuela/header.avif
-  thumbnail:      /images/2008-03-07-realizaciones-o-de-cuando-me-fui-de-venezuela/thumbnail.avif
+  path:           /images/2008-03-07-realizaciones/header.avif
+  thumbnail:      /images/2008-03-07-realizaciones/thumbnail.avif
 categories:
   - Divagaciones
   - Venezuela

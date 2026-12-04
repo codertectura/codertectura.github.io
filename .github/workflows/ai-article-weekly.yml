@@ -154,7 +154,7 @@ jobs:
           DISCOVERY_TRACE_STDOUT: "true"
           DISCOVERY_DEBUG_FILE: ${{ runner.temp }}/discovery-debug.json
           REQUIRE_EMBEDDINGS: "true"
-          MAX_CANDIDATES: ${{ env.MAX_ARTICLES_PER_RUN }}
+          MAX_CANDIDATES: ${{ vars.MAX_CANDIDATES }}
           # schedule -> false (real run); manual -> follows the dry_run input.
           WEEKLY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |

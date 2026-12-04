@@ -13,7 +13,7 @@
 #
 #   Pipeline per call:
 #     OIDC -> azure/login -> data-plane token -> generate_article.py (text)
-#       -> generate_image.py (cover -> static/images/<slug>/cover.png)
+#       -> generate_image.py (cover -> static/images/<article-stem>/cover.png)
 #       -> resolve_body_images.py (AI + allowlisted source images, in place)
 #       -> Hugo build gate (-D, fails fast on broken front matter)
 #       -> dry_run=true : upload the .md + images as an artifact, NO PR
@@ -150,7 +150,7 @@ jobs:
       #    (ARTICLE_TOPIC). The weekly flow reads its topic and sources from files
       #    derived from the candidate. The manual flow leaves both files unset.
       # ---------------------------------------------------------------------
-      - name: Generar el artículo (texto -> content/posts/<slug>.md)
+      - name: Generar el artículo
         id: generate
         shell: bash
         env:
@@ -206,7 +206,7 @@ jobs:
       #     data-plane token is acquired and consumed inside THIS single step.
       #     Fails closed: a failure here aborts the run (no PR without a cover).
       # ---------------------------------------------------------------------
-      - name: Generar la imagen de portada (static/images/<slug>/cover.png)
+      - name: Generar la imagen de portada
         shell: bash
         env:
           IMAGE_TRACE_STDOUT: "true"
@@ -228,7 +228,6 @@ jobs:
         env:
           BODY_IMAGES_FILE: ${{ runner.temp }}/body_images.json
           POST_PATH: ${{ steps.generate.outputs.path }}
-          POST_SLUG: ${{ steps.generate.outputs.slug }}
         run: |
           set -euo pipefail
           TOKEN="$(az account get-access-token --resource "${TOKEN_SCOPE}" --query accessToken --output tsv --only-show-errors)"
@@ -238,6 +237,9 @@ jobs:
       # 5) Build gate. Render drafts (-D) so the new draft post is built; this
       #    fails fast if the generated front matter breaks the Hugo build.
       # ---------------------------------------------------------------------
+      - name: Validar las carpetas y referencias de imágenes de los artículos
+        run: python -m unittest discover -s tests -p test_hugo_pages.py -k ArticleImageTests
+
       - name: Setup Hugo (extended)
         uses: peaceiris/actions-hugo@v3
         with:
@@ -258,7 +260,7 @@ jobs:
           name: ai-article-${{ steps.generate.outputs.slug }}
           path: |
             ${{ steps.generate.outputs.path }}
-            static/images/${{ steps.generate.outputs.slug }}/
+            ${{ steps.generate.outputs.images_dir }}/
             ${{ steps.ledger.outputs.path }}
           if-no-files-found: error
           retention-days: 14
@@ -302,10 +304,10 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           branch: ${{ steps.candidate.outputs.topic_id != '' && format('bot/ai-article-{0}', steps.candidate.outputs.topic_id) || format('bot/ai-article-{0}-{1}', steps.meta.outputs.today, steps.generate.outputs.slug) }}
           base: main
-          # The post plus everything under static/images/<slug>/ (cover + body images).
+          # Include the post, its cover and all body images.
           add-paths: |
             ${{ steps.generate.outputs.path }}
-            static/images/${{ steps.generate.outputs.slug }}/
+            ${{ steps.generate.outputs.images_dir }}/
             ${{ steps.ledger.outputs.path }}
           commit-message: "feat - content: borrador IA «${{ steps.generate.outputs.slug }}»"
           title: "feat - content: borrador IA «${{ steps.generate.outputs.slug }}»"

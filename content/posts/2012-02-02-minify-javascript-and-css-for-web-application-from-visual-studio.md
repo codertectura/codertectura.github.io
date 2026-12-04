@@ -6,8 +6,8 @@ date: 2012-02-02 00:00:00 +0200
 lastmod: 2023-11-01 00:00:00 +0200
 url: "/posts/minify-javascript-and-css-for-web-application-from-visual-studio/"
 image:
-    path: /images/2012-02-02-minify-javascript-css-web-applications-visual-studio/header.jpg
-    thumbnail: /images/2012-02-02-minify-javascript-css-web-applications-visual-studio/thumbnail.jpg
+    path: /images/2012-02-02-minify-javascript-and-css-for-web-application-from-visual-studio/header.jpg
+    thumbnail: /images/2012-02-02-minify-javascript-and-css-for-web-application-from-visual-studio/thumbnail.jpg
 categories:
     - Legacy
     - English

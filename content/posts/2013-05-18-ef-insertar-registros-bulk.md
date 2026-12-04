@@ -6,8 +6,8 @@ date: 2013-05-18 00:00:00 +0200
 lastmod: 2023-10-29 00:00:00 +0200
 url: "/posts/ef-insertar-registros-bulk/"
 image:
-    path: /images/2013-05-18-insertar-bulk-registros-entity-framework/header.png
-    thumbnail: /images/2013-05-18-insertar-bulk-registros-entity-framework/thumbnail.png
+    path: /images/2013-05-18-ef-insertar-registros-bulk/header.png
+    thumbnail: /images/2013-05-18-ef-insertar-registros-bulk/thumbnail.png
 categories:
     - Legacy
     - Tutorial

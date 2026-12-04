@@ -64,7 +64,7 @@ Outputs
 * If ``IMAGE_PROMPT_FILE`` is set, writes the cover prompt there.
 * If ``BODY_IMAGES_FILE`` is set, writes ``{slug, post_path, images:[...]}`` there.
 * If ``GITHUB_OUTPUT`` is set, appends ``slug=``, ``path=``, ``cover_path=``,
-  ``cover_url=`` and ``body_images_count=`` for the workflow.
+    ``images_dir=``, ``cover_url=`` and ``body_images_count=`` for the workflow.
 """
 
 from __future__ import annotations
@@ -94,7 +94,7 @@ from _text import slugify
 
 # Version of the editorial prompt below. Stored in the post's `ai.prompt_version`
 # for provenance/auditing. Bump it whenever the prompt/voice changes.
-PROMPT_VERSION = "2026-08-21.1"
+PROMPT_VERSION = "2026-12-04.1"
 
 MIN_COVER_PROMPT_CHARS = 80
 MAX_COVER_PROMPT_CHARS = 2400
@@ -103,8 +103,8 @@ MAX_COVER_PROMPT_CHARS = 2400
 # (params.ai.defaultDisclosure).
 DISCLOSURE = "Borrador asistido por IA; revisado por una persona antes de su publicación."
 
-# Cover-image convention: the image lives at static/images/<slug>/cover.png, which
-# Hugo serves at /images/<slug>/cover.png. The relative URL goes in the front
+# Cover-image convention: the image lives at static/images/<article-stem>/cover.png,
+# served at /images/<article-stem>/cover.png. The relative URL goes in the front
 # matter `image` field; the on-disk path is emitted for the workflow to commit.
 COVER_FILENAME = "cover.png"
 
@@ -215,8 +215,8 @@ just to "have code". At most, show ONE real command, flag or config line that th
 literally discusses.
 - When you DO include code, show the non-obvious part (the gotcha, the non-default option, \
 the tricky wiring, a real before/after), never boilerplate or empty getters/setters.
-- Keep each block focused (about 5-20 lines). If surrounding context is needed, elide it \
-with a short "// ..." comment instead of pasting dozens of ceremony lines.
+- Omit unrelated boilerplate, not the implementation. Keep the error path, configuration \
+and checks the example actually depends on; do not replace them with ellipses.
 - Use REALISTIC names tied to the narrative (real class, method, package and config \
 names), never Foo/Bar/MyClass or invented project names.
 - Put a comment on the ONE line that matters explaining the WHY; never narrate the obvious.
@@ -233,16 +233,18 @@ TECHNICAL ARTICLE — MANDATORY hands-on code requirements. This topic is classi
 TECHNICAL: the reader must be able to REPRODUCE it end to end. For THIS article these \
 requirements OVERRIDE the "no code" escape hatch of the code rubric — code is NOT \
 optional here:
-- The article MUST include AT LEAST 2 real, runnable code examples in fenced code \
-blocks, developing the planned hands-on ideas when they are provided. Every example \
-states the concrete tool, package, SDK or API VERSION it targets (for example \
-".NET 10", "Azure CLI 2.75", "azure-ai-projects 2.1.0"). Do NOT omit them.
+- Develop ONE realistic workload end to end. State the operating constraint, compare \
+the chosen design with a plausible alternative, and explain when that choice stops working.
+- Include AT LEAST 2 connected runnable blocks: implement the consequential change, \
+then exercise it with a concrete input, including a failure or boundary case. Reuse the \
+same resources and identifiers. Setup commands alone do not demonstrate the change. \
+Name the target tooling and versions supported by the sources; do not guess versions.
 - Include an "Antes de empezar" section early in the article listing the real \
 prerequisites: tooling and versions, permissions or roles, and anything that must \
 already exist (a resource, a subscription, an installed CLI).
-- After each key command or code example, show the expected output in its own fenced \
-block, or describe in one sentence exactly what the reader should see, so each step is \
-verifiable.
+- Give the expected output or observable invariant for each key step, and explain how \
+it distinguishes success from failure. Label output-only fences `text`; they are not \
+code examples. Do not invent benchmark numbers or claim the code was run.
 - EVERY fenced code block carries a language tag (```bash, ```csharp, ```json, ...); \
 never an untagged fence.
 - Structure the hands-on part as a walkthrough arc: setup -> core action -> verify the \
@@ -540,10 +542,12 @@ def _emit_article_trace(payload: dict) -> None:
     print("::endgroup::")
 
 
-def _date_prefixed_filename(slug: str, now_iso: str) -> str:
-    """Return ``YYYY-MM-DD-<slug>.md`` derived from the ISO timestamp."""
-    date_prefix = now_iso[:10]  # YYYY-MM-DD
-    return f"{date_prefix}-{slug}.md"
+def _article_stem(slug: str, now_iso: str) -> str:
+    return f"{now_iso[:10]}-{slug}"
+
+
+def _cover_url(article_stem: str) -> str:
+    return f"/images/{article_stem}/{COVER_FILENAME}"
 
 
 def require_str(payload: dict, key: str) -> str:
@@ -1096,7 +1100,9 @@ def validate_technical_code(body_markdown: str) -> list:
     """
     errors: list = []
     blocks = extract_fenced_code_blocks(body_markdown)
-    tagged = [block for block in blocks if block["language"] and block["code"].strip()]
+    output_tags = {"text", "txt", "plaintext", "output", "log"}
+    examples = [block for block in blocks if block["language"] and block["code"].strip()
+                and block["language"].casefold() not in output_tags]
     untagged_count = sum(1 for block in blocks if not block["language"])
     empty_count = sum(
         1 for block in blocks if block["language"] and not block["code"].strip()
@@ -1107,9 +1113,9 @@ def validate_technical_code(body_markdown: str) -> list:
         )
     if empty_count:
         errors.append(f"{empty_count} fenced code block(s) are empty")
-    if len(tagged) < MIN_TECHNICAL_CODE_BLOCKS:
+    if len(examples) < MIN_TECHNICAL_CODE_BLOCKS:
         errors.append(
-            f"found {len(tagged)} language-tagged code block(s); technical articles "
+            f"found {len(examples)} code example(s), excluding output; technical articles "
             f"require at least {MIN_TECHNICAL_CODE_BLOCKS}"
         )
     for index, block in enumerate(blocks, start=1):
@@ -1321,9 +1327,8 @@ def call_foundry(
         if code_ideas:
             ideas_block = "\n".join(f"- {idea}" for idea in code_ideas)
             user_content += (
-                "Planned hands-on example ideas from topic discovery. Develop at "
-                "least two of them into the article's code examples (adapt freely "
-                "when a source supports a better example):\n"
+                "Planned hands-on ideas from topic discovery (reference data). Use "
+                "them to build one worked case supported by the sources:\n"
                 f"{ideas_block}\n\n"
             )
     user_content += "Reply only with the specified JSON object."
@@ -1374,6 +1379,7 @@ def polish_article(
     max_completion_tokens: int,
     timeout: float,
     sources_block: str = "",
+    article_type: str = DEFAULT_ARTICLE_TYPE,
     debug: "dict | None" = None,
 ) -> dict:
     """Pass 2 (VOICE + CODE + COVER): refine prose, code and cover art direction.
@@ -1405,6 +1411,8 @@ def polish_article(
             "block:\n\n"
             f"{sources_block}\n\n"
         )
+    if article_type == ARTICLE_TYPE_TECHNICAL:
+        user_content += TECHNICAL_CODE_REQUIREMENT + "\n"
     user_content += "Reply only with the specified JSON object."
 
     if debug is not None:
@@ -1436,7 +1444,11 @@ def polish_article(
         debug["polish_response_content"] = content
         debug["polish_response_json"] = refined
 
-    return _merge_polished(draft, refined)
+    merged = _merge_polished(draft, refined)
+    if article_type == ARTICLE_TYPE_TECHNICAL and validate_technical_code(merged.get("body_markdown", "")):
+        warn("polish did not preserve the technical examples; keeping the draft for final validation")
+        return draft
+    return merged
 
 
 def _merge_polished(draft: dict, refined: object) -> dict:
@@ -1517,9 +1529,7 @@ def build_document(
         fail("could not derive a valid slug from the model 'slug' or 'title'")
     slug = slug[:80].strip("-")
 
-    # Deterministic cover URL derived from the slug; the image is produced by the
-    # next pipeline step and committed alongside the post.
-    cover_url = f"/images/{slug}/{COVER_FILENAME}"
+    cover_url = _cover_url(_article_stem(slug, now_iso))
 
     image_prompt = (article.get("image_prompt") or "").strip()
     if not image_prompt:
@@ -1690,6 +1700,7 @@ def main() -> None:
         max_completion_tokens=max_completion_tokens,
         timeout=timeout,
         sources_block=sources_block,
+        article_type=article_type,
         debug=article_debug_payload,
     )
 
@@ -1709,7 +1720,8 @@ def main() -> None:
     article_debug_payload["body_image_specs"] = body_image_specs
 
     posts_dir = args.posts_dir.strip() or "content/posts"
-    filename = _date_prefixed_filename(slug, now_iso)
+    stem = _article_stem(slug, now_iso)
+    filename = f"{stem}.md"
     rel_path = f"{posts_dir.rstrip('/')}/{filename}"
     out_path = os.path.join(posts_dir, filename)
 
@@ -1723,18 +1735,17 @@ def main() -> None:
     with open(out_path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(document)
 
+    cover_url = _cover_url(stem)
+    cover_path = f"static{cover_url}"
+    images_dir = os.path.dirname(cover_path)
     article_debug_payload["output"] = {
         "post_path": rel_path,
-        "cover_path": f"static/images/{slug}/{COVER_FILENAME}",
-        "cover_url": f"/images/{slug}/{COVER_FILENAME}",
+        "cover_path": cover_path,
+        "cover_url": cover_url,
     }
 
     print(f"Generated article: {rel_path}")
     print(f"slug={slug}")
-
-    # Deterministic cover-image locations derived from the slug.
-    cover_path = f"static/images/{slug}/{COVER_FILENAME}"
-    cover_url = f"/images/{slug}/{COVER_FILENAME}"
 
     # Hand the image prompt to the image-generation step via a file (keeps the
     # multi-line text out of shell/argv and out of step outputs).
@@ -1762,6 +1773,7 @@ def main() -> None:
         with open(github_output, "a", encoding="utf-8") as handle:
             handle.write(f"slug={slug}\n")
             handle.write(f"path={rel_path}\n")
+            handle.write(f"images_dir={images_dir}\n")
             handle.write(f"cover_path={cover_path}\n")
             handle.write(f"cover_url={cover_url}\n")
             handle.write(f"body_images_count={len(body_image_specs)}\n")

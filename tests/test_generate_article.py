@@ -9,6 +9,8 @@ import json
 import os
 import sys
 import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -22,6 +24,31 @@ if _SCRIPTS_DIR not in sys.path:
 import generate_article as ga  # noqa: E402
 
 NOW_ISO = "2026-06-24T15:03:58+00:00"
+
+
+def test_cover_folder_matches_dated_filename_without_changing_permalink_slug():
+    article = {"title": "Presupuesto de latencia", "slug": "presupuesto-de-latencia",
+               "description": "Latencia de una petición", "body_markdown": "Medición por etapa."}
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        output = root / "outputs"
+        spec = root / "images.json"
+        env = {"GITHUB_OUTPUT": str(output), "BODY_IMAGES_FILE": str(spec), "POSTS_DIR": tmp,
+               "AOAI_TOKEN": "offline", "AOAI_ENDPOINT": "https://example.invalid",
+               "AOAI_TEXT_DEPLOYMENT": "offline", "ARTICLE_TOPIC": article["title"]}
+        with patch.dict(os.environ, env, clear=True), patch.object(sys, "argv", ["generate_article"]), \
+             patch.object(ga, "_http_chat_json", return_value=(article, "stop", json.dumps(article))):
+            ga.main()
+
+        outputs = dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
+        post, = root.glob("*.md")
+        front = yaml.safe_load(post.read_text(encoding="utf-8").split("---", 2)[1])
+        assert Path(outputs["path"]) == Path(json.loads(spec.read_text(encoding="utf-8"))["post_path"]) == post
+        assert front["slug"] == outputs["slug"] == article["slug"]
+        assert post.stem == f"{front['date'][:10]}-{article['slug']}"
+        assert outputs["images_dir"] == f"static/images/{post.stem}"
+        assert outputs["cover_url"] == front["image"] == f"/images/{post.stem}/cover.png"
+        assert outputs["cover_path"] == f"static{front['image']}"
 
 
 def _source(url, *, title="T", date="2026-06-20", kind="primary", images=None, excerpt=None):
@@ -1032,6 +1059,26 @@ def test_validate_technical_code_fails_when_blocks_are_missing():
     one_block = "Intro.\n\n```bash\naz account show\n```\n\nFin.\n"
     errors = ga.validate_technical_code(one_block)
     assert any("at least 2" in error for error in errors)
+
+
+def test_polish_cannot_replace_the_technical_implementation_with_terminal_output(monkeypatch):
+    draft = {"title": "Despliegue", "body_markdown": _CLEAN_TECHNICAL_BODY}
+    command_and_output = "```bash\naz group list\n```\n\n```text\n[]\n```"
+    assert any("at least 2" in error for error in ga.validate_technical_code(command_and_output))
+    assert not ga.validate_technical_code(_CLEAN_TECHNICAL_BODY + "\n```text\nReady\n```\n")
+    messages = []
+
+    def polish(**kwargs):
+        messages.append(kwargs["user_content"])
+        return {"body_markdown": command_and_output}, "stop", "{}"
+
+    monkeypatch.setattr(ga, "_http_chat_json", polish)
+    options = dict(endpoint="https://example.invalid", deployment="offline", token="offline",
+                   draft=draft, max_completion_tokens=100, timeout=1.0)
+    assert ga.polish_article(**options, article_type="technical") == draft
+    assert ga.TECHNICAL_CODE_REQUIREMENT in messages[-1]
+    assert ga.polish_article(**options, article_type="business")["body_markdown"] == command_and_output
+    assert ga.TECHNICAL_CODE_REQUIREMENT not in messages[-1]
 
 
 def test_validate_technical_code_fails_on_untagged_fences():

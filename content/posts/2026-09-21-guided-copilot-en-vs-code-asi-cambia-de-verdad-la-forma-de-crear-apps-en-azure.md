@@ -16,7 +16,7 @@ tags:
 - Azure
 - Despliegue
 - Experiencia de desarrollo
-image: /images/guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/cover.png
+image: /images/2026-09-21-guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/cover.png
 comments: true
 ai:
   assisted: true
@@ -51,7 +51,7 @@ Según describe Microsoft en [el anuncio oficial](https://techcommunity.microsof
 
 Eso tiene una consecuencia práctica importante. La conversación deja de ser el contrato principal y lo pasa a ser el **plan explícito**: qué tipo de aplicación quieres, con qué lenguaje, qué servicios van a intervenir, qué herramientas faltan en tu equipo y qué recursos se van a crear al publicar. En el propio [post de presentación](https://techcommunity.microsoft.com/t5/apps-on-azure-blog/introducing-a-guided-copilot-experience-for-building-azure-apps/ba-p/4557120) la promesa se formula de una manera muy concreta: menos improvisación, más recorrido predecible desde la idea hasta una app funcionando en Azure.
 
-{{< figure src="/images/guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/body-1.png" alt="Diagrama de las tres fases de Guided Copilot para Azure" caption="La propuesta gira en torno a tres etapas: planificar, validar en local y desplegar con herramientas estándar de Azure." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/body-1.png" alt="Diagrama de las tres fases de Guided Copilot para Azure" caption="La propuesta gira en torno a tres etapas: planificar, validar en local y desplegar con herramientas estándar de Azure." >}}{{< /figure >}}
 
 Yo aquí veo una tesis bastante nítida: esto no intenta sustituir el valor del chat libre, sino **meterlo dentro de una experiencia con barandillas**. Y, sinceramente, para trabajar con cloud me parece una decisión sensata. Cuando ya no estás pidiendo solo una clase o un endpoint, sino infraestructura, dependencias locales, configuración de depuración y despliegue, la libertad total deja de ser tan romántica como parecía y empieza a convertirse en variabilidad.
 
@@ -125,7 +125,7 @@ Endpoint:
 
 A mí este detalle me parece especialmente valioso porque conecta con una de las promesas del anuncio: evitar el clásico “te genero algo, pero el script falla a mitad y luego ya te apañas”. Aquí el despliegue deja de depender de una improvisación del modelo y se apoya en una cadena conocida, repetible y bastante menos frágil.
 
-{{< figure src="/images/guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/body-2.png" alt="Secuencia de despliegue con azd desde VS Code a Azure" caption="Detrás de la experiencia guiada, el valor real está en apoyarse en un camino de despliegue repetible con az y azd." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/body-2.png" alt="Secuencia de despliegue con azd desde VS Code a Azure" caption="Detrás de la experiencia guiada, el valor real está en apoyarse en un camino de despliegue repetible con az y azd." >}}{{< /figure >}}
 
 ### Verificación del despliegue
 
@@ -188,7 +188,7 @@ Para contrastarlo con el chat libre, yo usaría una lista de verificación muy t
 - ¿Deja el proyecto listo para ejecutar al primer intento?
 - ¿Te da un camino de despliegue reproducible con `az` o `azd`?
 
-{{< figure src="/images/guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/body-3.png" alt="Comparativa entre chat libre y flujo guiado" caption="La diferencia no está en pedir menos a la IA, sino en pedirle dentro de un proceso con checkpoints y decisiones visibles." >}}{{< /figure >}}
+{{< figure src="/images/2026-09-21-guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/body-3.png" alt="Comparativa entre chat libre y flujo guiado" caption="La diferencia no está en pedir menos a la IA, sino en pedirle dentro de un proceso con checkpoints y decisiones visibles." >}}{{< /figure >}}
 
 Si quieres objetivar un poco más la comparación, puedes añadir una verificación local sobre el proyecto resultante. En una aplicación Node.js típica con **Node.js 20**, la prueba mínima sería esta:
 
