@@ -12,6 +12,10 @@ resources/
 .hugo_build.lock
 assets/css/*.tmp
 
+# Share the Graphify graph, not its local build artifacts
+/graphify-out/*
+!/graphify-out/graph.json
+
 # Squad: ignore runtime state (logs, inbox, sessions)
 .squad/orchestration-log/
 .squad/log/
