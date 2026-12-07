@@ -1,0 +1,238 @@
+id: azure-monitor-ingestion-id-opentelemetry-ga
+title: Azure Monitor Ingestion ID for OpenTelemetry goes GA
+slug: azure-monitor-ingestion-id-para-opentelemetry-ya-es-ga-menos-piezas-menos-creden
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-07T18:59:30+00:00'
+- status: in_review
+  at: '2026-12-07T19:09:50+00:00'
+discovered_at: '2026-12-07T18:59:30+00:00'
+similarity:
+  max_score: 0.5118
+  closest_match: microsoft-foundry-observability-agent-tracing-sensitive-telemetry
+  threshold: 0.82
+sources:
+- url: https://techcommunity.microsoft.com/blog/azureobservabilityblog/azure-monitor-ingestion-id-for-opentelemetry-is-now-generally-available/4576683
+  title: Azure Monitor Ingestion ID for OpenTelemetry is now generally available |
+    Microsoft Community Hub
+  published_date: '2026-11-25'
+  host: techcommunity.microsoft.com
+  kind: primary
+  images:
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS0zOTk1ODk2LTUzMDQ4NGk4NzAzQkM3NkIxQ0Y1Njkz?revision=11
+    description: The diagram illustrates the flow of data from applications through
+      OpenTelemetry SDKs to Azure Monitor, utilizing Event Hubs as an exporter for
+      telemetry events.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTczODEwLUpZZldlWQ?image-dimensions=450x600&constrain-image=true
+    description: The OpenTelemetry logo, featuring a stylized telescope, is combined
+      with a speedometer and a lightbulb icon, symbolizing performance monitoring
+      and innovation in Azure Monitor’s December 2026 official…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTI1NzE0LWk5bFRTag?image-dimensions=999x422&revision=2
+    description: The diagram illustrates the Azure Monitor OpenTelemetry ingestion
+      pipeline from instrumentation through OTLP endpoints and data collection rules
+      to storage in Prometheus Metrics and Log Analytics Work…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTczOTAzLVg0SnNZSg?image-dimensions=450x600&constrain-image=true
+    description: Azure Monitor’s Monitoring Coverage dashboard highlights 87% telemetry
+      collected with 13% gaps, offering tools to fix gaps and close them for your
+      Azure estate, now in Public Preview.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTc2MDE0LVZzbDZxaQ?image-dimensions=450x600&constrain-image=true
+    description: Azure Monitor’s managed OpenTelemetry pipeline ingests logs, metrics,
+      and traces into Azure Monitor with mTLS by default, no added cost, and runs
+      close to your workloads.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTI1NzE0LXk2VnhVNw?revision=2
+    description: The logo for OpenTelemetry is displayed, featuring a blue telescope,
+      a purple lightbulb, and a speedometer, all set against a light blue background,
+      representing the company's focus on observability t…
+  excerpt: '## Send OpenTelemetry data to Azure Monitor directly from browsers, mobile
+    apps, IoT devices and AI coding agents using an Ingestion ID, without Microsoft
+    Entra ID authentication
+
+    Today we''re announcing the general availability of the Azure Monitor Ingestion
+    ID. You can now send OpenTelemetry Protocol (OTLP) data straight to Azure Monitor
+    from browsers, mobile apps, IoT devices and AI coding agents, with no Microsoft
+    Entra ID setup, tokens or forwarding service.
+
+    ## Why it matters
+
+    Until now, sending OTLP data directly to Azure Monitor meant setting up an identity
+    and acquiring and refreshing access tokens. Many clients can''t do that: browsers
+    and mobile apps can''t store secrets, IoT devices are hard to provision at scale,
+    and many coding agents and CI tools support OTLP export only. Teams ran proxy
+    collectors just to attach credentials, adding cost and points of failure.
+
+    ## How it Works
+
+    The Azure Monitor Ingestion ID is an identifier associated with a data collection
+    rule. Everything is configured on the DCR. You enable the Ingestion ID on the
+    DCR and define one or more named Ingestion IDs. Clients then send OTLP data to
+    the DCR''s ingestion endpoint. Your existing OpenTelemetry SDKs and exporters
+    work as they are. You only point them at the DCR''s ingestion endpoint. Your transformations,
+    destinations and Application Insights experiences work as they do today.
+
+    ## What you can build
+
+    | Scenario | What it unlocks |
+
+    |---|---|
+
+    | **Web and mobile apps** | Send traces and logs from JavaScript and mobile frameworks
+    directly to Azure Monitor. |
+
+    | **IoT and edge** | Collect telemetry from devices without provisioning credentials.
+    |
+
+    | **AI coding agents and CI/CD** | Stream OpenTelemetry from GitHub Actions runners,
+    CLI tools and third-party agents, with no sidecar. |
+
+    | **Cross-cloud and serverless** | Export OTLP from AWS, Google Cloud, on-premises
+    or serverless workloads without an Entra identity. |
+
+    ## Get started
+
+    1. **Create a DCR for OTLP ingestion.** The quickest way is to create an Application
+    Insights resource with OTLP support turned on, which creates the DCR and workspaces
+    for you.
+
+    2. **Enable the Ingestion ID on the DCR.** The Azure portal doesn''t support this
+    setting yet, so use the [Data Collection Rules - Create REST API](https://learn.microsoft.com/en-us/rest/api/monitor/data-collection-rules/create)
+    (API version 2025-05-11 or later). Add the following to the DCR''s properties:
+
+    `"properties": { "enableUnauthenticatedIngestion": true, "unauthenticatedIngestion":
+    { "ingestionIds": [ { "name": "otlp-ingestion", "allowedOrigins": [ "https://contoso.com",
+    "https://app.contoso.com:8443" ] } ] } }`
+
+    **Tip:** The Create call replaces the whole DCR. Start from your existing DCR
+    definition (GET it first) and add these properties, keeping your stream declarations,
+    destinations and data flows.
+
+    1. **Configure your OpenTelemetry exporter.** Point the exporter at the DCR''s
+    ingestion endpoints using OTLP over HTTP/protobuf.
+
+    2. **Explore your data** in Application…'
+- url: https://techcommunity.microsoft.com/t5/azure-observability-blog/azure-monitor-ingestion-id-for-opentelemetry-is-now-generally/ba-p/4576683
+  title: Azure Monitor Ingestion ID for OpenTelemetry is now generally available
+  published_date: '2026-12-06'
+  host: techcommunity.microsoft.com
+  kind: primary
+  excerpt: 'Today we''re announcing the general availability of the Azure Monitor
+    Ingestion ID. You can now send OpenTelemetry Protocol (OTLP) data straight to
+    Azure Monitor from browsers, mobile apps, IoT devices and AI coding agents, with
+    no Microsoft Entra ID setup, tokens or forwarding service. Why it matters Until
+    now, sending OTLP data directly to Azure Monitor meant setting up an identity
+    and acquiring and refreshing access tokens. Many clients can''t do that: browsers
+    and mobile apps can''t store secrets, IoT devices are hard to provision at scale,
+    and many coding agents and CI tools support OTLP export only. Teams ran proxy
+    collectors just to attach credentials, adding cost and points of failure. How
+    it Works The Azure Monitor Ingestion ID is an identifier associated with a data
+    collection rule. Everything is configured on the DCR. You enable the Ingestion
+    ID on the DCR and define one or more named Ingestion IDs. Clients then send OTLP
+    data to the DCR''s ingestion endpoint. Your existing OpenTelemetry SDKs and exporters
+    work as they are. You only point them at the DCR''s ingestion endpoint. Your transformations,
+    destinations and Application Insights experiences work as they do today. What
+    you can build Scenario What it unlocks Web and mobile apps Send traces and logs
+    from JavaScript and mobile frameworks directly to Azure Monitor. IoT and edge
+    Collect telemetry from devices without provisioning credentials. AI coding agents
+    and CI/CD Stream OpenTelemetry from GitHub Actions runners, CLI tools and third-party
+    agents, with no sidecar. Cross-cloud and serverless Export OTLP from AWS, Google
+    Cloud, on-premises or serverless workloads without an Entra identity. Get started
+    Create a DCR for OTLP ingestion. The quickest way is to create an Application
+    Insights resource with OTLP support turned on, which creates the DCR and workspaces
+    for you. Enable the Ingestion ID on the DCR. The Azure portal doesn''t support
+    this setting yet, so use the Data Collection Rules - Create REST API (API version
+    2025-05-11 or later). Add the following to the DCR''s properties: "properties":
+    { "enableUnauthenticatedIngestion": true, "unauthenticatedIngestion": { "ingestionIds":
+    [ { "name": "otlp-ingestion", "allowedOrigins": [ "https://contoso.com", "https://app.contoso.com:8443"
+    ] } ] } } Tip: The Create call replaces the whole DCR. Start from your existing
+    DCR definition (GET it first) and add these properties, keeping your stream declarations,
+    destinations and data flows. Configure your OpenTelemetry exporter. Point the
+    exporter at the DCR''s ingestion endpoints using OTLP over HTTP/protobuf. Explore
+    your data in Application Insights, Log Analytics and Dashboards with Grafana.
+    Learn more OpenTelemetry ingestion options for Azure Monitor Ingest OTLP data
+    into Azure Monitor with the OpenTelemetry Collector Use OpenTelemetry with Azure
+    Monitor .'
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/containers/opentelemetry-summary
+  title: OpenTelemetry ingestion options - Azure Monitor | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  images:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/opentelemetry/server-requests.png
+    description: The image shows a dashboard from Azure Monitor for an application
+      called CH1-RetailAppAPI, displaying graphs of failed requests, server response
+      time, and server requests, with data visualizations rel…
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/app-insights-overview/app-insights-overview.png
+    description: A detailed application map visualizes the telemetry and performance
+      data of a retail application, highlighting dependencies, metrics, and potential
+      issues.
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/app-insights-overview/app-insights-overview-blowout.svg
+    description: ''
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    OpenTelemetry Protocol (OTLP) is an open standard for transmitting traces, metrics,
+    and logs from applications and infrastructure to observability backends. Azure
+    Monitor supports OTLP ingestion so you can collect telemetry from your workloads
+    without proprietary instrumentation.
+
+    Different compute environments—Azure Kubernetes Service (AKS), virtual machines,
+    Azure Arc-enabled servers, hybrid clouds—call for different ingestion approaches.
+    Choosing the wrong path can mean extra infrastructure to manage or gaps in the
+    telemetry you collect.
+
+    This article describes each ingestion option and when to use it, so you can pick
+    the approach that matches your environment and operational requirements.
+
+    Tip
+
+    For a conceptual overview of OpenTelemetry options in Azure Monitor — native OTLP
+    ingestion, the Microsoft OpenTelemetry distro, and end-to-end observability experiences
+    — see [OpenTelemetry with Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/containers/opentelemetry-summary/opentelemetry-options).
+
+    ## End-to-end onboarding with OpenTelemetry and Azure Monitor
+
+    Use this approach when you need a comprehensive view of the available onboarding
+    paths, supported experiences, and data exploration options across Application
+    Insights, Dashboards with Grafana, and Log Analytics. It''s the best starting
+    point if you''re evaluating OpenTelemetry support in Azure Monitor for the first
+    time and want to understand the full scope of capabilities before you choose a
+    specific ingestion method.
+
+    For more information, see [Use OpenTelemetry with Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/containers/opentelemetry-summary/collect-use-observability-data).
+
+    ## AKS application monitoring with OpenTelemetry Protocol (OTLP)
+
+    Use this approach when your applications run on Azure Kubernetes Service (AKS)
+    and you want cluster-integrated monitoring with autoinstrumentation or autoconfiguration
+    for traces, metrics, and logs. It provides a managed experience that handles agent
+    deployment, identity management, and telemetry routing at the namespace or deployment
+    scope. You can onboard workloads without managing collector infrastructure separately.
+
+    For more information, see [Monitor AKS applications with OTLP and Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/containers/opentelemetry-summary/kubernetes-open-protocol).
+
+    ## OpenTelemetry Protocol (OTLP) ingestion with Azure Monitor Agent
+
+    Use this approach when your applications run on Azure virtual machines, Virtual
+    Machine Scale Sets, or Azure Arc-enabled servers and you want a host-level agent
+    that handles authentication and routing to Azure Monitor endpoints. Azure Monitor
+    Agent simplifies the ingestion pipeline by receiving OTLP traces, metrics, and
+    logs locally and forwarding them to the app…'
+notes: This is a practical observability upgrade because it removes authentication
+  and forwarding complexity from OTLP pipelines. It is especially useful for edge,
+  browser, mobile, and AI-assisted workloads where direct ingestion is easier to operationalize.
+area: Observability and reliability (Azure Monitor, Application Insights, OpenTelemetry,
+  SRE practices)
+code_example_ideas:
+- Instrument a browser or service with OpenTelemetry and point the exporter at Azure
+  Monitor using the new Ingestion ID flow instead of Entra ID tokens.
+- Use a mixed workload with logs, metrics, and traces to compare the setup against
+  a traditional collector-based pipeline under a no-token constraint.
+- Verify that telemetry lands in Application Insights or Log Analytics and confirm
+  the exporter no longer needs token acquisition or forwarding services.
+article_path: content/posts/2026-12-07-azure-monitor-ingestion-id-para-opentelemetry-ya-es-ga-menos-piezas-menos-creden.md
+pr_url: null
