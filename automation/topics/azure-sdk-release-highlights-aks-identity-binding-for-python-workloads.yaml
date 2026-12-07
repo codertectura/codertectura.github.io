@@ -1,0 +1,189 @@
+id: azure-sdk-release-highlights-aks-identity-binding-for-python-workloads
+title: Azure SDK release highlights AKS identity binding for Python workloads
+slug: aks-ya-puede-enlazar-identidades-en-python-cuando-usar-el-modo-proxy-y-como-prob
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-07T18:59:30+00:00'
+- status: in_review
+  at: '2026-12-07T19:23:00+00:00'
+discovered_at: '2026-12-07T18:59:30+00:00'
+similarity:
+  max_score: 0.4056
+  closest_match: azure-linux-on-wsl-dotnet-local-linux-dev-path
+  threshold: 0.82
+sources:
+- url: https://devblogs.microsoft.com/azure-sdk/azure-sdk-release-november-2026
+  title: Azure SDK Release (November 2026) - Azure SDK Blog
+  published_date: '2026-12-01'
+  host: devblogs.microsoft.com
+  kind: primary
+  images:
+  - url: https://devblogs.microsoft.com/azure-sdk/wp-content/uploads/sites/58/2026/11/azd-november-2026-release.webp
+    description: The graphic announces the November 2026 release of the Azure Developer
+      CLI, featuring bold text alongside a blue circular arrow enclosing a cloud icon,
+      set against a soft gradient background with a su…
+  excerpt: 'Thank you for your interest in the new Azure SDKs! We release new features,
+    improvements, and bug fixes every month. Subscribe to our [Azure SDK Blog RSS
+    Feed](https://devblogs.microsoft.com/azure-sdk/feed/) to get notified when a new
+    release is available.
+
+    You can find links to packages, code, and docs on our [Azure SDK Releases page](https://aka.ms/azsdk/releases).
+
+    This roundup also includes initial JavaScript provisioning releases that weren’t
+    covered in October’s post.
+
+    ## Release highlights
+
+    ### [Azure Core 1.64.0 for .NET](https://www.nuget.org/packages/Azure.Core/1.64.0)
+
+    AKS identity binding support in `WorkloadIdentityCredential` is now generally
+    available. The `WorkloadIdentityCredentialOptions.IsAzureProxyEnabled` option
+    no longer requires suppressing experimental diagnostic `AZID0002`. Identity binding
+    remains opt-in and requires constructing `WorkloadIdentityCredential` directly;
+    it isn’t supported by `DefaultAzureCredential` or `ManagedIdentityCredential`.
+    This release also fixes CA certificate reloads for an already-used Kubernetes
+    token proxy so subsequent requests use the updated trust configuration.
+
+    ### [Identity 1.27.0 for Python](https://pypi.org/project/azure-identity/1.27.0/)
+
+    Python applications can enable AKS identity binding by constructing `WorkloadIdentityCredential`
+    with `enable_azure_proxy=True`. The AKS proxy handles federated identity credential
+    exchanges on behalf of pods, addressing the per-managed-identity limit on federated
+    identity credentials; this mode isn’t supported through `DefaultAzureCredential`.
+    The release also fixes Azure Developer CLI error parsing, persistent token cache
+    isolation on macOS, and safe token reuse between asynchronous `OnBehalfOfCredential`
+    instances with the same user assertion. [Identity 1.19.0 for Java](https://central.sonatype.com/artifact/com.azure/azure-identity/1.19.0)
+    adds `WorkloadIdentityCredentialBuilder.enableAzureProxy()` and improves proxy
+    certificate validation, CA rotation, and transport error handling.
+
+    ### [AI Projects 2.10.0 for Python](https://pypi.org/project/azure-ai-projects/2.10.0/)
+
+    AI Projects adds optional soundscapes for Voice Agents, input-transcript profanity
+    filtering, and Azure Speech streaming transcription for cascaded text-model conversations.
+    Streaming transcription requires an explicit language and isn’t supported with
+    realtime speech-to-speech models. Hosted text agents can declare the `VOICE_CONVERSATION_ENGINE`
+    endpoint protocol to serve as Voice Agent conversation engines, while `HostedAgentDefinition.enable_memory_snapshot`
+    lets hosted-agent sessions start from a snapshot of the initialized process. The
+    release also fixes tracing of valid zero-valued sampling settings and exposes
+    the service-required `max_samples` setting for simulation-seed data generation.
+
+    ### Initial stable releases
+
+    - **Management Libraries for .NET**
+
+    - **Provisioning Library for .NET**
+
+    - **Management Libraries for Java**
+
+    - **Management Libraries for JavaScript**
+
+    - **Management Lib…'
+- url: https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/get-started
+  title: Get started using Azure Developer CLI | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'This browser is no longer supported.
+
+    Upgrade to Microsoft Edge to take advantage of the latest features, security updates,
+    and technical support.
+
+    Note
+
+    Access to this page requires authorization. You can try [signing in](#) or changing
+    directories.
+
+    Access to this page requires authorization. You can try changing directories.
+
+    # Quickstart: Deploy an Azure Developer CLI template
+
+    ## In this article
+
+    In this quickstart, you''ll learn how to provision and deploy app resources to
+    Azure using an [Azure Developer CLI (`azd`) template](/en-us/azure/developer/azure-developer-cli/azd-templates)
+    and only a few `azd` commands. `azd` templates are standard code repositories
+    that include your application source code, as well as `azd` configuration and
+    infrastructure files to provision Azure resources. To learn more about `azd` templates
+    and how they can accelerate your Azure provisioning and deployment process see
+    [What are Azure Developer CLI templates?](/en-us/azure/developer/azure-developer-cli/azd-templates).
+
+    `azd`
+
+    `azd`
+
+    `azd`
+
+    `azd`
+
+    `azd`
+
+    ## Select and deploy the template
+
+    For the steps ahead, you''ll use the following template to provision and deploy
+    an app on Azure:
+
+    [React Web App with Node.js API and MongoDB on Azure](https://github.com/azure-samples/todo-nodejs-mongo)
+
+    [React Web App with Python API and MongoDB on Azure](https://github.com/azure-samples/todo-python-mongo)
+
+    [React Web App with C# API and MongoDB on Azure](https://github.com/Azure-Samples/todo-csharp-cosmos-sql)
+
+    [Containerized React Web App with Java API and MongoDB on Azure](https://github.com/azure-samples/todo-java-mongo-aca)
+
+    You can also select a template that matches your preferences from the [Awesome
+    AZD](https://azure.github.io/awesome-azd/) template gallery site. Regardless of
+    which template you use, you''ll end up with the template code in your development
+    environment and be able to run commands to build, redeploy, and monitor the app
+    in Azure.
+
+    The standard `azd init` flow and template picker only show standard templates.
+    Extension-specific templates in the Awesome AZD gallery don''t appear in those
+    lists. To initialize an extension-specific template, follow the extension or template
+    documentation.
+
+    `azd init`
+
+    Select your preferred environment to continue:
+
+    A local development environment is a great choice for traditional development
+    workflows. You''ll clone the template repository down onto your device and run
+    commands against a local installation of `azd`.
+
+    `azd`
+
+    ### Prerequisites
+
+    ### Initialize the project
+
+    In **File Explorer** or a terminal, create a new empty directory, and change into
+    it.
+
+    Run the `azd init` command and specify the template you want to use as a parameter:
+
+    `azd init`
+
+    `azd init --template todo-nodejs-mongo`
+
+    `azd init --template todo-python-mongo`
+
+    `azd init --template todo-csharp-cosmos-sql`
+
+    `azd init --template todo-java-mongo-aca`
+
+    Enter an environment name when prompted, such as `azdquickstart`, which sets a
+    naming prefix for the resource group that will be created to hold…'
+notes: This is a concrete SDK-and-identity update that matters to cloud developers
+  shipping Python workloads on AKS. The post can explain why the proxy mode exists
+  and when it helps with federated identity scaling limits.
+area: Developer tooling (Visual Studio, the Azure SDKs, CLI, PowerShell, TypeScript)
+code_example_ideas:
+- Build a Python pod on AKS that uses WorkloadIdentityCredential with the AKS proxy
+  mode and verify access to an Azure resource.
+- Compare the proxy-based identity path against a plain DefaultAzureCredential setup
+  under the constraint of federated credential limits.
+- Verify by deploying a sample app, calling an Azure service, and checking that token
+  exchange is handled by the proxy path.
+article_path: content/posts/2026-12-07-aks-ya-puede-enlazar-identidades-en-python-cuando-usar-el-modo-proxy-y-como-prob.md
+pr_url: null
