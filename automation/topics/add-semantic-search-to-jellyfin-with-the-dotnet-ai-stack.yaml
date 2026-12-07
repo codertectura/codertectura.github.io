@@ -1,0 +1,293 @@
+id: add-semantic-search-to-jellyfin-with-the-dotnet-ai-stack
+title: Add semantic search to Jellyfin with the .NET AI stack
+slug: busqueda-semantica-en-jellyfin-con-la-pila-de-ia-de-dotnet-sin-redisear-la-aplic
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-07T18:59:30+00:00'
+- status: in_review
+  at: '2026-12-07T19:04:50+00:00'
+discovered_at: '2026-12-07T18:59:30+00:00'
+similarity:
+  max_score: 0.3716
+  closest_match: integrando-otros-llms-con-semantic-kernel
+  threshold: 0.82
+sources:
+- url: https://devblogs.microsoft.com/dotnet/announcing-dotnet-11
+  title: Announcing .NET 11 - .NET Blog
+  published_date: '2026-11-10'
+  host: devblogs.microsoft.com
+  kind: primary
+  images:
+  - url: https://devblogs.microsoft.com/dotnet/wp-content/uploads/sites/10/2026/11/dotnet-11-contributors-scaled.webp
+    description: Collage of .NET 11 contributors' avatars
+  - url: https://devblogs.microsoft.com/dotnet/wp-content/uploads/sites/10/2026/11/announcing-dotnet-11-scaled.webp
+    description: The .NET 11 logo is prominently displayed against a blue background,
+      featuring a rocket ship with three characters and surrounded by stars, symbolizing
+      the launch of this new version of the popular pr…
+  - url: https://devblogs.microsoft.com/dotnet/wp-content/uploads/sites/10/2026/11/net-net-framework-november-2026.webp
+    description: A graphic announces .NET & .NET Framework Updates for November 2026,
+      featuring the .NET logo alongside abstract purple and pink shapes.
+  - url: https://devblogs.microsoft.com/dotnet/wp-content/uploads/sites/10/2026/11/document-extraction-dotnet-thumbnail.webp
+    description: A promotional graphic for .NET AI announces the preview of DocumentExtractionClient,
+      a new API for extracting structured elements like headings, paragraphs, tables,
+      and images from documents in .NET,…
+  - url: https://devblogs.microsoft.com/aspire/wp-content/uploads/sites/90/2026/10/aspire-dashboard-persistence-sql-profiling.webp
+    description: The Aspire dashboard displays a performance trace for a .NET application,
+      detailing a 11ms operation with multiple SQLite INSERT and DELETE spans against
+      dashboard.db, highlighting a specific 1.88ms I…
+  - url: https://devblogs.microsoft.com/wp-content/uploads/sites/4/2025/04/aspire-and-functions-integration-preview.jpg
+    description: Visual Studio's .NET Aspire and Azure Functions Integration Preview
+      showcases a development environment with a split-screen layout, featuring a
+      code editor on the left and a file explorer on the right…
+  - url: https://devblogs.microsoft.com/aspire/wp-content/uploads/sites/90/2026/10/aspire-dashboard-persistence-data-flow.webp
+    description: A diagram illustrating the architecture of an Azure Monitor data
+      persistence system, featuring components like the Azure Aspire dashboard, telemetry
+      data reception via OTLP, storage in an SQLite datab…
+  - url: https://devblogs.microsoft.com/aspire/wp-content/uploads/sites/90/2026/10/aspire-dashboard-persistence-memory.webp
+    description: A bar chart compares the private process memory usage of Aspire 13.6
+      (240.96 MB with SQLite / Native AOT) against Aspire 13.5 (1,007.38 MB with In-memory
+      / JIT), showing significantly lower memory con…
+  excerpt: 'Today, we’re excited to announce the release of .NET 11! This year’s release
+    makes building modern applications faster, more productive, and has improvements
+    across C# 15, ASP.NET Core, .NET MAUI, and Windows development. With hundreds
+    of runtime optimizations, more responsive SDK tooling, and less overhead in everyday
+    commands, you can spend less time waiting and more time creating. Build richer
+    web and cross-platform applications, take advantage of new C# language features,
+    and explore AI-powered development with improved tools and agentic capabilities.
+
+    **.NET 11 support**
+
+    **two years of support**under the
+
+    [.NET support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core).
+    STS and Long Term Support (LTS) releases have the same quality and servicing policies;
+    the difference is the length of support. .NET 10 remains a supported LTS option.
+    Stay current with servicing updates whichever release you choose.
+
+    ## Join us at .NET Conf, November 10-13
+
+    Explore .NET 11 with the product teams and community at [.NET Conf 2026](https://dot.net/conf).
+    The conference includes product team sessions on November 10 and 11, followed
+    by two days of community sessions.
+
+    Watch the [Day 1 livestream, including the keynote](https://www.youtube.com/watch?v=SIBdHRrk8os),
+    or browse the [conference session playlist](https://www.youtube.com/playlist?list=PLJL9Ln_f6sGM).
+
+    ## What’s new in .NET 11
+
+    Some of the changes we’re most excited for you to try:
+
+    - C# 15 union types and closed hierarchies help you express the possible states
+    of your application and handle them with compiler-checked patterns.
+
+    - A Native AOT CLI host and a warm MSBuild server reduce overhead in everyday
+    developer workflows.
+
+    - ASP.NET Core brings asynchronous validation, OpenAPI 3.2, and new capabilities
+    for Blazor and SignalR applications. Experimental Blazor AI components integrate
+    with the Agent User Interaction Protocol (AG-UI) for advanced agentic web experiences.
+
+    - Build AI-powered, agentic applications with Microsoft.Extensions.AI (MEAI) for
+    model access, MCP for tool integration, and Microsoft Agent Framework (MAF) for
+    agents and workflows.
+
+    - Put agentic development tools to work with .NET Skills for .NET-specific guidance,
+    .NET MAUI DevFlow for inspecting and testing running apps, and the .NET Upgrade
+    canvas for reviewing modernization progress.
+
+    - .NET MAUI adopts CoreCLR as its default runtime and improves XAML iteration
+    and native controls.
+
+    - The libraries add built-in Zstandard compression, simpler process execution,
+    richer JSON support, and new ways to work with in-memory data without copying
+    it first.
+
+    The [what’s new in .NET 11 overview](https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/overview)
+    links to the full details. Here are the changes behind those headlines and how
+    to start using them.
+
+    ## Languages
+
+    ### C# 15
+
+    [C# 15](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15) is the
+    default language version for projects targeting .NET 11. [Union types](ht…'
+- url: https://devblogs.microsoft.com/dotnet/jellyfin-semantic-search-dotnet-ai-stack/
+  title: Add semantic search to Jellyfin with the .NET AI stack
+  published_date: '2026-12-07'
+  host: devblogs.microsoft.com
+  kind: primary
+  excerpt: Follow a scanned book and a search query through Jellyfin 12 to see how
+    a thin plugin and small, swappable .NET AI building blocks add semantic search
+    to Jellyfin. The post Add semantic search to Jellyfin with the .NET AI stack appeared
+    first on .NET Blog .
+- url: https://learn.microsoft.com/en-us/dotnet/api/overview/azure/search.documents-readme?view=azure-dotnet
+  title: Azure AI Search client library for .NET - Azure for .NET Developers | Microsoft
+    Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try signing in or changing
+    directories.
+
+    Access to this page requires authorization. You can try changing directories.
+
+    Azure AI Search (formerly known as "Azure Cognitive Search") is an AI-powered
+    information retrieval platform that helps developers build rich search experiences
+    and generative AI apps that combine large language models with enterprise data.
+
+    The Azure AI Search service is well suited for the following application scenarios:
+
+    - Consolidate varied content types into a single searchable index. To populate
+    an index, you can push JSON documents that contain your content, or if your data
+    is already in Azure, create an indexer to pull in data automatically.
+
+    - Attach skillsets to an indexer to create searchable content from images and
+    unstructured documents. A skillset leverages APIs from Azure AI Services for built-in
+    OCR, entity recognition, key phrase extraction, language detection, text translation,
+    and sentiment analysis. You can also add custom skills to integrate external processing
+    of your content during data ingestion.
+
+    - In a search client application, implement query logic and user experiences similar
+    to commercial web search engines and chat-style apps.
+
+    Use the Azure.Search.Documents client library to:
+
+    - Submit queries using vector, keyword, and hybrid query forms.
+
+    - Implement filtered queries for metadata, geospatial search, faceted navigation,
+    or to narrow results based on filter criteria.
+
+    - Create and manage search indexes.
+
+    - Upload and update documents in the search index.
+
+    - Create and manage indexers that pull data from Azure into an index.
+
+    - Create and manage skillsets that add AI enrichment to data ingestion.
+
+    - Create and manage analyzers for advanced text analysis or multi-lingual content.
+
+    - Optimize results through semantic ranking and scoring profiles to factor in
+    business logic or freshness.
+
+    Source code | Package (NuGet) | API reference documentation | REST API documentation
+    | Product documentation | Samples
+
+    ## Getting started
+
+    ### Install the package
+
+    Install the Azure AI Search client library for .NET with NuGet:
+
+    `dotnet add package Azure.Search.Documents`
+
+    ### Prerequisites
+
+    You need an Azure subscription and a search service to use this package.
+
+    To create a new search service, you can use the Azure portal, Azure PowerShell,
+    or the Azure CLI. Here''s an example using the Azure CLI to create a free instance
+    for getting started:
+
+    `az search service create --name --resource-group --sku free --location westus`
+
+    See choosing a pricing tier for more information about available options.
+
+    ### Authenticate the client
+
+    To interact with the search service, you''ll need to create an instance of the
+    appropriate client class: `SearchClient` for searching indexed documents, `SearchIndexClient`
+    for managing indexes, or `SearchIndexerClient` for crawling data sources and loading
+    search documents into an index. To instantiate a client object, you''ll need an
+    **endpoint** and **Azure roles…'
+- url: https://learn.microsoft.com/en-us/azure/search/search-get-started-semantic
+  title: 'Quickstart: Semantic Ranking - Foundry IQ (Azure AI Search) | Microsoft
+    Learn'
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    Note
+
+    [Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq)
+    provides direct indexing and query APIs alongside higher-level knowledge source
+    and knowledge base APIs for managed retrieval. Use the [Azure portal](https://portal.azure.com),
+    [REST APIs](https://learn.microsoft.com/en-us/azure/search/search-api-versions#rest-apis),
+    or [Azure SDKs](https://learn.microsoft.com/en-us/azure/search/search-api-versions#all-azure-sdks)
+    to configure these capabilities, or connect agents to knowledge bases in the [Microsoft
+    Foundry portal](https://ai.azure.com/?cid=learnDocs).
+
+    In this quickstart, you add semantic ranking to an existing Foundry IQ (Azure
+    AI Search) index and run semantic queries to improve result relevance. Use the
+    language tabs to choose your preferred SDK or REST workflow.
+
+    In this quickstart, you use the [Azure AI Search client library for .NET](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/search)
+    to add [semantic ranking](https://learn.microsoft.com/en-us/azure/search/search-get-started-semantic/semantic-search-overview)
+    to an existing search index and query the index.
+
+    Semantic ranking is query-side functionality that uses machine reading comprehension
+    to rescore search results, promoting the most semantically relevant matches to
+    the top of the list. You can add a semantic configuration to an existing index
+    with no rebuild requirement. Semantic ranking is most effective for informational
+    or descriptive text.
+
+    Tip
+
+    Want to get started right away? Download the [source code](https://github.com/Azure-Samples/azure-search-dotnet-samples/tree/main/quickstart-semantic-ranking)
+    on GitHub.
+
+    ## Prerequisites
+
+    - An Azure account with an active subscription.
+
+    [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
+
+    - A
+
+    [Foundry IQ service](https://learn.microsoft.com/en-us/azure/search/search-get-started-semantic/search-create-service-portal).
+
+    - An
+
+    [index](https://learn.microsoft.com/en-us/azure/search/search-get-started-semantic/search-how-to-create-search-index)
+    with descriptive text fields attributed as `searchable` and `retrievable`. This
+    quickstart assumes the [hotels-sample index](https://learn.microsoft.com/en-us/azure/search/search-get-started-semantic/search-get-started-portal).
+
+    - [.NET 9](https://dotnet.microsoft.com/download) or later.
+
+    - [Git](https://git-scm.com/downloads) to clone the sample repository.
+
+    - The
+
+    [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) for
+    keyless authentication with Microsoft Entra ID.
+
+    ## Configure access
+
+    Before you begin, make sure you have permissions to access content and operations
+    in Foundry IQ (Azure AI Search). This quickstart uses Microsoft Entra ID for authentication
+    and role-…'
+notes: 'A hands-on post can show how a thin plugin and swappable .NET AI building
+  blocks add semantic search without redesigning the host application. The value for
+  readers is the architecture pattern: keep the core app stable while introducing
+  AI search as an isolated capability.'
+area: .NET and C# (runtime, ASP.NET Core, .NET Aspire, performance, upgrades)
+code_example_ideas:
+- Build a small Jellyfin plugin or similar .NET service that adds semantic search
+  over an existing text corpus using the .NET AI stack and Azure AI Search.
+- Compare a minimal plugin-based integration versus a separate search microservice
+  under the constraint of keeping the host app unchanged.
+- Verify by indexing sample media metadata and measuring relevance improvements with
+  a few natural-language queries, then inspect search results and latency.
+article_path: content/posts/2026-12-07-busqueda-semantica-en-jellyfin-con-la-pila-de-ia-de-dotnet-sin-redisear-la-aplic.md
+pr_url: null
