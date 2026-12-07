@@ -1,0 +1,325 @@
+id: copilot-usage-metrics-api-now-includes-pull-request-activity
+title: Copilot usage metrics API now includes pull request activity
+slug: como-medir-si-copilot-mueve-de-verdad-tu-flujo-de-entrega-con-la-nueva-telemetri
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-07T18:59:30+00:00'
+- status: in_review
+  at: '2026-12-07T19:19:00+00:00'
+discovered_at: '2026-12-07T18:59:30+00:00'
+similarity:
+  max_score: 0.4963
+  closest_match: github-copilot-telemetry-attribution-configurable-capture
+  threshold: 0.82
+sources:
+- url: https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports
+  title: Copilot usage metrics API adds user pull request activity - GitHub Changelog
+  published_date: '2026-12-04'
+  host: blog.github.com
+  kind: primary
+  images:
+  - url: https://blog.github.com/wp-content/uploads/2024/08/d34e9c19123898a8a886147f37a1d167130d1c15be6d399a9c4b30ee6f2a7395-1200x630-1.png
+    description: The image displays a stylized representation of GitHub Copilot usage
+      metrics, featuring a black silhouette of the Copilot character surrounded by
+      colorful spheres and curved lines, set against a white…
+  - url: https://blog.github.com/wp-content/uploads/2026/11/683060765-43cffe61-3c1c-47b7-9067-57635b1b60e4.png
+    description: The image displays a GitHub Copilot interface with multiple pop-up
+      windows showing review activity and usage metrics, including a green checkmark
+      indicating approval for UI changes by Bill Gates and S…
+  - url: https://blog.github.com/wp-content/uploads/2026/06/RicherPR_Header_03.jpg
+    description: The image displays a GitHub Copilot interface showing a pull request
+      for adding a Desert Garden mode to a Cactus Garden game, with code changes and
+      Copilot's suggestions visible on a dark background.
+  - url: https://blog.github.com/wp-content/uploads/2026/07/Changelog_Impact.jpg
+    description: A dark-themed dashboard displays GitHub Copilot impact metrics, showing
+      adoption cohorts from passive users to multi-agent users with corresponding
+      PRs per user/month, median merge times, and AI-assis…
+  excerpt: '# Copilot usage metrics API adds user pull request activity
+
+    The user-level 1-day and 28-day reports in the Copilot usage metrics API now include
+    pull request activity for enterprises and organizations. Each user row includes
+    a `pull_requests` object showing how many pull requests that user created, reviewed,
+    and merged, and how much of that work involved Copilot cloud agent and Copilot
+    code review.
+
+    ## [What''s new](#whats-new)
+
+    - `total_created`: Pull requests the user created on the day. Pull requests created
+    by Copilot cloud agent count for the user who started the agent.
+
+    - `total_created_by_copilot`: The subset of `total_created` that Copilot cloud
+    agent created for the user.
+
+    - `total_reviewed`: Pull requests the user reviewed on the day, not counting their
+    own.
+
+    - `total_reviewed_by_copilot`: The user''s pull requests that were reviewed by
+    Copilot code review on the day.
+
+    - `total_merged`: The user''s pull requests merged on the day.
+
+    - `total_merged_created_by_copilot`: The subset of `total_merged` that Copilot
+    cloud agent created.
+
+    - `total_merged_reviewed_by_copilot`: The subset of `total_merged` that was reviewed
+    by Copilot code review.
+
+    ## [Why this matters](#why-this-matters)
+
+    Pull request metrics were only available in aggregate enterprise, organization,
+    and repository reports. Per-user counts let you compare pull request throughput
+    and Copilot-assisted work across users and teams without combining data from separate
+    API calls.
+
+    ## [Important notes](#important-notes)
+
+    - **Scope:** User-level 1-day and 28-day reports for enterprises and organizations.
+    Field names match the existing `pull_requests` section in the aggregate reports.
+
+    - **Access:** Available to enterprise owners and billing managers, organization
+    owners, and anyone with a custom role that grants the "View Organization Copilot
+    Metrics" or "View Enterprise Copilot Metrics" permission. The Copilot usage metrics
+    policy must be enabled.
+
+    - **Copilot-active users only:** Users appear in these reports only on days they
+    used Copilot. Pull requests from bot accounts other than Copilot cloud agent aren''t
+    attributed to a user, while Copilot cloud agent pull requests are attributed to
+    the user who started the agent. User totals can be lower than the enterprise or
+    organization totals.
+
+    - **Reviews:** A pull request with two reviewers counts once for each, so the
+    sum of `total_reviewed` across users can exceed the aggregate.
+
+    - **No activity:** Users with no pull request activity on a given day show zeros.
+
+    - **Not included:** Median time to merge is available only in enterprise, organization,
+    and repository reports.
+
+    To get started, see [REST API endpoints for Copilot usage metrics](https://docs.github.com/rest/copilot/copilot-usage-metrics).'
+- url: https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1
+  title: Usage reports will include a user ID column starting December 1 - GitHub
+    Changelog
+  published_date: '2026-11-23'
+  host: github.blog
+  kind: secondary
+  images:
+  - url: https://github.blog/wp-content/uploads/2026/07/623445116-e279ca7d-2e24-46bd-ab94-897188edb536.jpeg
+    description: A dark-themed graphic features a stylized cat silhouette under a
+      semi-circle chart with a line graph, accompanied by text about GitHub Copilot's
+      2024-2025 updates and features.
+  - url: https://github.blog/wp-content/uploads/2026/04/575722208-dcabe912-2910-4a85-9829-7f1835d2ef3b.jpeg
+    description: The GitHub Copilot logo is displayed with a blue background, featuring
+      a stylized cat head and text about included activity metrics and feature breakdowns,
+      likely related to a pull request for Decembe…
+  - url: https://github.blog/wp-content/uploads/2026/04/575599341-38f80681-abea-46f5-8c0d-ab7276542adf.jpeg
+    description: A dark background features a glowing green arc over a silhouette
+      of the GitHub Octocat, with text announcing that Copilot-reviewed pull request
+      merge metrics are now available in the usage metrics API…
+  excerpt: '# Usage reports will include a user ID column starting December 1
+
+    Starting December 1, 2026, usage reports that include a `username` column will
+    also include a `user_id` column next to it. Every column after `username` will
+    move one position to the right.
+
+    This change applies to the detailed usage report, the AI usage report, and the
+    premium request usage report, including exports you create with the GitHub REST
+    API. The summarized usage report won’t change.
+
+    These changes apply to all GitHub Enterprise Cloud account types and standalone
+    organizations on GitHub Team.
+
+    ### [What you need to do](#what-you-need-to-do)
+
+    If your scripts or tools read these reports by column position, update them to
+    read columns by header name before December 1.
+
+    ### [What’s changing](#whats-changing)
+
+    The `user_id` column contains the ID of the account that generated the usage,
+    including bot accounts. It’s empty for usage that isn’t tied to an account. With
+    this column, you can:
+
+    - Identify usage from deleted accounts, which currently have an empty `username`.
+
+    - Follow a user’s usage after they change their username.
+
+    - Match report rows to events in your audit log.
+
+    Usage from different deleted accounts will also appear on separate rows instead
+    of combined in one row with an empty `username`. We’ll calculate amounts the same
+    way, but because we round each row separately, totals you add up from the report
+    may differ slightly in the last decimal places.
+
+    To learn more, see [Usage report fields](https://docs.github.com/billing/reference/billing-reports#usage-report-fields).'
+- url: https://github.com/github/docs/blob/main/content/copilot/reference/copilot-usage-metrics/repository-insights-metrics.md
+  title: docs/content/copilot/reference/copilot-usage-metrics/repository-insights-metrics.md
+    at main · github/docs · GitHub
+  published_date: null
+  host: github.com
+  kind: secondary
+  excerpt: '| title | Repository insights metrics |
+
+    |---|---|
+
+    | shortTitle | Repository insights |
+
+    | intro | Use repository-level review outcomes to identify gaps in {% data variables.copilot.copilot\_code-review\_short
+    %} coverage and opportunities to improve review practices. |
+
+    | versions | |
+
+    | contentType | reference |
+
+    | category | |
+
+    | fpt | ghec |
+
+    |---|---|
+
+    | \* | \* |
+
+    | | | |
+
+    |---|---|---|
+
+    | Copilot usage metrics | Understand metrics | Track Copilot usage |
+
+    Repository insights brings together pull request activity and {% data variables.copilot.copilot\_code-review\_short
+    %} outcomes for an organization-owned repository. Use it to decide where to expand
+    review coverage or investigate feedback that developers are not acting on. Organization
+    and enterprise dashboards instead help you understand adoption and usage across
+    teams.
+
+    To open the page and check access requirements, see [AUTOTITLE](https://github.com/github/docs/blob/main/copilot/how-tos/administer-copilot/view-repository-insights).
+
+    The {% data variables.copilot.copilot\_code-review\_short %} section shows the
+    same date range as the **Pull requests** section. Its four summary cards describe
+    different populations. The two address-rate cards show percentages and addressed/evaluated
+    comment counts, while the other cards count merged pull requests.
+
+    | Signal | How it is calculated | How to use it |
+
+    |---|---|---|
+
+    | Overall address rate | Addressed comments divided by evaluated comments. | Look
+    for changes in how developers act on feedback. A low rate is a reason to inspect
+    examples, not proof that the feedback is unhelpful. |
+
+    | High-severity address rate | Addressed high-severity comments divided by evaluated
+    high-severity comments. | Prioritize investigating high-severity feedback that
+    was not addressed. Check the comment count before drawing conclusions from a small
+    sample. |
+
+    | No human follow-up request | Count of merged pull requests reviewed by {% data
+    variables.product.prodname\_copilot\_short %} with no human review requesting
+    changes after its first review. The percentage uses all merged pull requests reviewed
+    by {% data variables.product.prodname\_copilot\_short %} as its denominator. |
+    Understand how often human reviewers subsequently requested changes. This is not
+    a measure of defect-free code or a replacement for human review. |
+
+    | Merged without {% data variables.product.prodname\_copilot\_short %} review
+    | All merged pull requests minus merged pull requests reviewed by {% data variables.product.prodname\_copilot\_short
+    %}. The percentage uses all merged pull requests as its denominator. | Identify
+    review coverage gaps, then check whether the uncovered pull requests should have
+    received a review. |
+
+    A human change request after {% data variables.product.prodname\_copilot\_short
+    %}''s first review excludes the pull request from the no-subsequent-change-request
+    count, even if the request was later dismissed or the pull request was approved.
+    Change requests made before the first {% data variables.…'
+- url: https://docs.github.com/en/copilot/reference/copilot-usage-metrics/copilot-usage-metrics?ref=doronkatz.com
+  title: Data available in Copilot usage metrics - GitHub Docs
+  published_date: null
+  host: docs.github.com
+  kind: secondary
+  excerpt: 'The Copilot usage metrics dashboard and APIs display and export data using
+    a consistent set of fields. This reference lists all available metrics and describes
+    how to interpret their values in both dashboard visuals and NDJSON or API exports.
+
+    - The Copilot usage metrics dashboards are available at the **enterprise** and
+    **organization** level.
+
+    - The Copilot usage metrics APIs return reports at the **enterprise** or **organization**
+    scope, with aggregated, **repository-level**, and **individual user-level** report
+    granularities. Shapes vary by scope and granularity.
+
+    - Team-level metrics are not pre-aggregated; you construct them by joining the
+    user-teams report with the per-user usage metrics report. See [Team-level Copilot
+    usage metrics](https://docs.github.com/en/copilot/reference/copilot-usage-metrics/team-level-metrics).
+
+    - Repository-level reports contain one record per repository with pull request
+    activity on the requested day. Repository insights displays repository-level pull
+    request activity and Copilot code review outcomes. See [Repository-level fields](#repository-level-fields)
+    later in this article.
+
+    For guidance on how to read and interpret these metrics, see [Interpreting usage
+    and adoption metrics for GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-usage-metrics/interpret-copilot-metrics).
+
+    ## [Copilot usage dashboard metrics](#copilot-usage-dashboard-metrics)
+
+    These metrics appear directly in the Copilot usage dashboard. These charts do
+    **not** include Copilot CLI usage.
+
+    | Metric | Description |
+
+    |---|---|
+
+    | Agent adoption | Percentage of Copilot-licensed active users who tried an agent
+    in the current calendar month. |
+
+    | Average chat requests per active user | Average number of chat requests per
+    active user. |
+
+    | Code completions (suggested/accepted) | Total number of inline code suggestions
+    shown and accepted. |
+
+    | Code completion acceptance rate | Percentage of suggestions accepted by users.
+    |
+
+    | Daily active users | Number of unique users who used Copilot on a given day.
+    |
+
+    | Weekly active users | Number of unique users who used Copilot during a seven-day
+    window. |
+
+    | Total active users | Licensed users active in the current calendar month. |
+
+    | Language usage | Distribution of programming languages used with Copilot. |
+
+    | Language usage per day | Daily breakdown of languages used. |
+
+    | Model usage | Distribution of AI models used for chat. |
+
+    | Model usage per day | Daily breakdown of chat model usage. |
+
+    | Model usage per chat mode | Model usage by Copilot feature (ask, edit, plan,
+    agent). |
+
+    | Model usage per language | Distribution of languages broken down by model. |
+
+    | Most used chat model | The most frequently used chat model in the last 28 days.
+    |
+
+    | Requests per chat mode | Number of chat requests by mode (ask, edit, plan, agent).
+    |
+
+    ## [Impact dashboard metrics](#impact-dashboard-metrics)
+
+    These metrics appear in the impact dashboard, which groups users into adoption
+    cohorts and connects that adoption to pull request…'
+notes: This is a concrete telemetry story for platform engineering teams trying to
+  measure how Copilot affects delivery flow. The new PR activity fields make it possible
+  to correlate AI usage with actual code-review and merge outcomes.
+area: DevOps and platform engineering (Azure DevOps, GitHub Actions, supply-chain
+  security)
+code_example_ideas:
+- Pull the updated Copilot usage metrics API and enrich an internal dashboard with
+  PR creation, review, and merge activity.
+- Use the new pull_requests object to compare AI-assisted PR throughput across teams
+  under an enterprise governance constraint.
+- Verify by reconciling API output with the GitHub usage reports and checking that
+  PR activity rolls up correctly at organization and enterprise scope.
+article_path: content/posts/2026-12-07-como-medir-si-copilot-mueve-de-verdad-tu-flujo-de-entrega-con-la-nueva-telemetri.md
+pr_url: null
