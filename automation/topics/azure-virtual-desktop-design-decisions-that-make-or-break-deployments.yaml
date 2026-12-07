@@ -1,0 +1,270 @@
+id: azure-virtual-desktop-design-decisions-that-make-or-break-deployments
+title: Azure Virtual Desktop design decisions that make or break deployments
+slug: azure-virtual-desktop-decisiones-de-diseno-que-separan-un-piloto-bonito-de-un-de
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-07T18:59:30+00:00'
+- status: in_review
+  at: '2026-12-07T19:14:11+00:00'
+discovered_at: '2026-12-07T18:59:30+00:00'
+similarity:
+  max_score: 0.4161
+  closest_match: finops-ready-azure-landing-zones-turning-governance-into-cost-control
+  threshold: 0.82
+sources:
+- url: https://techcommunity.microsoft.com/blog/azureinfrastructureblog/azure-virtual-desktop-in-the-real-world-design-decisions-that-make-or-break-your/4579775
+  title: 'Azure Virtual Desktop in the Real World: Design Decisions That Make or Break
+    Your Deployment | Microsoft Community Hub'
+  published_date: '2026-12-07'
+  host: techcommunity.microsoft.com
+  kind: primary
+  images:
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTc5Nzc1LVRDSnF3SA?revision=1
+    description: Azure Virtual Desktop is depicted as a central cloud platform connecting
+      users on various devices—laptops, tablets, and desktops—with icons representing
+      security, identity, performance, and server inf…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTA4NTUwLU5pWHZqTg?revision=18
+    description: ''
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NDY4MTAzLWVVSTFqUg?image-dimensions=999x562&revision=7
+    description: The Windows App interface displays a list of Azure Virtual Desktop
+      resources, including Cloud PCs and AVD External Identity Resources, with a user
+      profile for Cameron Baker visible in the top-right co…
+  excerpt: '## Setting up Azure Virtual Desktop (AVD) is easy. You can have a host
+    pool, a workspace and a published desktop running in an afternoon. Running AVD
+    well, for thousands of users, with good logon times, predictable costs and a clean
+    security posture, is a different job altogether. Most AVD problems I see in customer
+    environments don''t come from the service itself. They come from early design
+    decisions that seemed small at the time: how the network was laid out, how user
+    profiles were stored, which images were used, and how (or whether) scaling was
+    configured. In this blog, I''ll walk through a practical, experience-led approach
+    to designing Azure Virtual Desktop, covering the architecture, the key decisions,
+    common pitfalls and the best practices that make the biggest difference in production.
+
+    ## The Scenario
+
+    Picture a typical enterprise request:
+
+    > "We need to give 3,000 employees and contractors secure access to internal applications
+    from any device, retire our ageing on-premises VDI platform, and keep costs under
+    control."
+
+    The requirements usually look something like this:
+
+    - Users work across different time zones and shift patterns
+
+    - Some line-of-business apps still depend on on-premises servers and file shares
+
+    - Security wants Conditional Access, MFA and no data on personal devices
+
+    - Finance wants to pay only for what is actually used
+
+    - IT operations wants fewer images to patch, not more
+
+    AVD is a strong fit for this, but only if the design accounts for each of these
+    requirements from day one.
+
+    ## Understanding the Architecture
+
+    Before going into design decisions, it helps to be clear on what Microsoft manages
+    and what you manage.
+
+    ### What Microsoft manages (the control plane)
+
+    - Web access, gateway and connection broker services
+
+    - Diagnostics and the service infrastructure behind the AVD service
+
+    - Reverse-connect transport, so session hosts don''t need inbound ports opened
+    to the internet
+
+    ### What you manage
+
+    - **Host pools**: collections of session host VMs (pooled or personal)
+
+    - **Session hosts**: the Azure VMs running Windows 11/10 Enterprise multi-session
+    or single-session
+
+    - **Application groups**: Desktop or RemoteApp groups that define what users see
+
+    - **Workspaces**: the logical grouping that presents application groups to users
+
+    - **Identity**: Microsoft Entra ID, and Active Directory Domain Services where
+    hybrid join is needed
+
+    - **Networking**: VNets, DNS, connectivity to on-premises, and outbound access
+
+    - **User profiles**: typically FSLogix profile containers on Azure Files or Azure
+    NetApp Files
+
+    - **Images, patching, monitoring and scaling**
+
+    A simplified flow looks like this:
+
+    User device (Windows App / web client) │ ▼ AVD control plane (Microsoft-managed:
+    gateway, broker, web access) │ reverse connect ▼ Session hosts in your VNet (spoke)
+    │ ├── FSLogix profile storage (Azure Files / Azure NetApp Files) ├── Identity
+    (Entra ID / AD DS) └── Hub VNet → Firewall → On-premises (ExpressRoute / VPN)
+
+    > User device (Windows App / web client)
+
+    >
+
+    > │
+
+    >…'
+- url: https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-virtual-desktop/design-guide
+  title: Azure Virtual Desktop Landing Zone Design Guide - Azure Architecture Center
+    | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: '[Skip to Ask Learn chat experience](#)
+
+    This browser is no longer supported.
+
+    Upgrade to Microsoft Edge to take advantage of the latest features, security updates,
+    and technical support.
+
+    [Download Microsoft Edge](https://go.microsoft.com/fwlink/p/?LinkID=2092881 )
+    [More info about Internet Explorer and Microsoft Edge](https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge)
+
+    [Read in English](#) [Edit](https://github.com/microsoftdocs/architecture-center/blob/main/docs/landing-zones/azure-virtual-desktop/design-guide.md)
+
+    ---
+
+    ---
+
+    Access to this page requires authorization. You can try [signing in](#) or changing
+    directories.
+
+    Access to this page requires authorization. You can try changing directories.
+
+    # Azure Virtual Desktop landing zone design guide
+
+    This article provides an overview of the design areas in the [Azure landing zone
+    architecture for Azure Virtual Desktop](/en-us/azure/cloud-adoption-framework/scenarios/azure-virtual-desktop/enterprise-scale-landing-zone).
+    It targets architects and technical decision-makers. Use this guidance to quickly
+    gain an understanding of the Virtual Desktop landing zone reference implementation.
+
+    ## Landing zone concepts
+
+    An [Azure landing zone](/en-us/azure/cloud-adoption-framework/ready/landing-zone/)
+    is an environment that follows key design principles across eight design areas.
+    These design principles accommodate all application portfolios and enable application
+    migration, modernization, and innovation at scale. An Azure landing zone uses
+    subscriptions to isolate and scale application resources and platform resources.
+
+    An Azure landing zone provides the necessary foundation for cloud workloads such
+    as Virtual Desktop. It defines essential components like governance, security,
+    networking, identity, and operations. To host and manage services at scale, you
+    need all these components.
+
+    ### Types of landing zones
+
+    Azure landing zones have [two categories](/en-us/azure/cloud-adoption-framework/ready/landing-zone/):
+
+    * **Platform landing zone** provides shared foundational services like networking,
+    identity management, and resource governance. The platform landing zone forms
+    the core infrastructure that supports application workloads.
+
+    * **Workload landing zones** host specific applications, workloads, or services.
+    They provide the necessary environment to run applications. Policies and management
+    groups enforce governance in workload landing zones.
+
+    ## Reference architecture
+
+    The Virtual Desktop reference architecture is a proven architecture for running
+    Virtual Desktop in a workload landing zone. Start with this architecture for Virtual
+    Desktop deployments.
+
+    The [landing zone architecture for Virtual Desktop](/en-us/azure/cloud-adoption-framework/scenarios/azure-virtual-desktop/enterprise-scale-landing-zone)
+    is part of the [Virtual Desktop scenario article series](/en-us/azure/cloud-adoption-framework/scenarios/azure-virtual-desktop/)
+    in the Cloud Adoption Framework for Azure. This series describes c…'
+- url: https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-multipath
+  title: Use RDP Multipath to improve Azure Virtual Desktop connections - Azure Virtual
+    Desktop | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'This browser is no longer supported.
+
+    Upgrade to Microsoft Edge to take advantage of the latest features, security updates,
+    and technical support.
+
+    Note
+
+    Access to this page requires authorization. You can try [signing in](#) or changing
+    directories.
+
+    Access to this page requires authorization. You can try changing directories.
+
+    # Use RDP Multipath to improve connection reliability to Azure Virtual Desktop
+
+    ## In this article
+
+    Remote Desktop Protocol (RDP) Multipath improves session stability by continuously
+    monitoring multiple network paths and dynamically selecting the most reliable
+    one. This intelligent switching mechanism helps reduce the likelihood of disconnections
+    and contributes to a smoother and more consistent user experience across different
+    network conditions.
+
+    It offers several key benefits:
+
+    **Seamless integration**: No configuration changes are needed beyond ensuring
+    your environment supports [RDP Shortpath](/en-us/azure/virtual-desktop/rdp-shortpath?tabs=public-networks).
+
+    **Intelligent path management**: ICE discovers and evaluates multiple Remote Desktop
+    Protocol (RDP) Shortpath routes using User Datagram Protocol (UDP) over STUN (Simple
+    Traversal Underneath NAT) and TURN (Traversal Using Relays around NAT) protocols.
+
+    **Enhanced reliability**: Backup paths remain on standby. If the active path becomes
+    unstable or fails, RDP Multipath automatically switches to the next best path,
+    reducing session drops and interruptions.
+
+    RDP Multipath uses multiple network paths to improve connection reliability. These
+    paths can include combinations of UDP-based STUN or TURN connections when UDP
+    connectivity is available, along with redundant TCP-based Reverse Connect paths
+    established using Rendezvous. If the main transport path becomes degraded or fails,
+    the system automatically switches to a backup available UDP or TCP transport path.
+    If all paths are lost—such as during a network outage—the system attempts to reconnect
+    once network connectivity is restored.
+
+    The following diagram illustrates how RDP Multipath works with Azure Virtual Desktop.
+    In this user scenario, the primary active transport path is UDP via STUN, supplemented
+    by redundant UDP connections through a TURN server.
+
+    When UDP‑based RDP Shortpath connectivity is available, UDP remains the preferred
+    transport protocol for optimal performance and reliability. In addition to maintaining
+    redundant UDP paths, Azure Virtual Desktop can establish redundant TCP standby
+    transport paths to improve overall session resiliency.
+
+    ![Diagram that shows RDP Multipath network paths.](media/rdp-multipath/image.png)
+
+    ![Diagram that shows RDP Multipath network paths.](media/rdp-multipath/image.png)
+
+    ## Availability
+
+    RDP Multipath capabilities are available across the following Azure environments:
+
+    | Environment | Multiple UDP transport paths | Redundant TCP transport paths |
+
+    | --- | --- | --- |
+
+    | Azure public cloud | Generally available | Generally available |
+
+    | Azure Government | Generally available | Phased rollout…'
+notes: This is a useful architecture article because it frames AVD as a set of trade-offs
+  rather than a simple service choice. The editorial angle can focus on the practical
+  decisions that determine whether a deployment is secure, scalable, and cost-effective.
+area: Hybrid, edge and migration (Azure Arc, Azure Local, modernisation paths)
+code_example_ideas:
+- Design a reference AVD landing zone for a 3,000-user enterprise, comparing pooled
+  versus personal host pools under a cost and persistence constraint.
+- Use a split of identity, storage, profile management, and networking decisions to
+  explain how to avoid common VDI bottlenecks.
+- Verify the design by validating login time, profile load behavior, and session-host
+  utilization in a pilot rollout.
+article_path: content/posts/2026-12-07-azure-virtual-desktop-decisiones-de-diseno-que-separan-un-piloto-bonito-de-un-de.md
+pr_url: null
