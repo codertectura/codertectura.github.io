@@ -1,0 +1,268 @@
+id: github-copilot-programmatic-tool-calling
+title: GitHub Copilot adds programmatic tool calling across CLI, app, VS Code and
+  SDK
+slug: github-copilot-ya-no-solo-conversa-ahora-puedo-incrustar-herramientas-en-cli-vs
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-15T01:17:51+00:00'
+- status: in_review
+  at: '2026-12-15T01:24:48+00:00'
+discovered_at: '2026-12-15T01:17:51+00:00'
+similarity:
+  max_score: 0.5801
+  closest_match: guided-copilot-in-vs-code-promises-a-more-structured-way-to-build-azure-apps
+  threshold: 0.82
+sources:
+- url: https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot
+  title: Programmatic tool calling in GitHub Copilot - GitHub Changelog
+  published_date: '2026-12-10'
+  host: blog.github.com
+  kind: primary
+  images:
+  - url: https://blog.github.com/changelog-social/new-releases.jpg
+    description: The image displays a stylized logo for Change Angel Log, featuring
+      a green circle with a cat silhouette and the text "New Release" against a black
+      background with a grid pattern.
+  - url: https://blog.github.com/wp-content/uploads/2026/11/Changelog_Header_NewRelease_GitHubCopilotEvals.png
+    description: The image displays a GitHub Copilot interface with a green grid background,
+      showing a release notes document and various coding-related elements, including
+      references to Copilot skills and agent capab…
+  - url: https://blog.github.com/wp-content/uploads/2026/07/Changelog-Improvements-Header-EnterpriseModelTargeting.jpg
+    description: The screenshot displays a GitHub Copilot interface showcasing the
+      December 2026 release notes for the Copilot decision models SDK, featuring sections
+      on enterprise teams, data teams, and model setting…
+  - url: https://blog.github.com/media/changelog/create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/copilot-app-excel-canvas-header.png
+    description: GitHub Copilot's December 2026 changelog is displayed, showcasing
+      new features like the ability to create issues, view dashboards, and customize
+      the user interface, with a focus on enhancing developer…
+  - url: https://blog.github.com/wp-content/uploads/2026/11/Changelog_NewRelease_MicrosoftEntraCLI.png
+    description: The image displays a screenshot of a GitHub Copilot evaluation interface,
+      showing options for selecting a GitHub account and displaying a partial view
+      of the Copilot's response to a coding task.
+  - url: https://blog.github.com/wp-content/uploads/2026/07/599551453-0adcab96-790f-43f1-9b88-a14e9dc13087.jpg
+    description: The screenshot displays a GitHub Copilot interface with a black background,
+      showing a conversation between a user and the Copilot about planning a new feature,
+      along with various coding-related elemen…
+  excerpt: '[Skip to content](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/#main)
+
+    [](https://github.com/)/[Blog](https://blog.github.com/)
+
+    * [Changelog](https://blog.github.com/changelog/)
+
+    * [Docs](https://docs.github.com/)
+
+    * [Customer stories](https://github.com/customer-stories)
+
+    [Try GitHub Copilot app](https://github.com/features/ai/github-app)[See what''s
+    new](https://github.com/events/universe/recap)
+
+    Open menu Close menu
+
+    * [Changelog](https://blog.github.com/changelog/)
+
+    * [Docs](https://docs.github.com/)
+
+    * [Customer stories](https://github.com/customer-stories)
+
+    [See what''s new](https://github.com/events/universe/recap)[Try GitHub Copilot
+    app](https://github.com/features/ai/github-app)
+
+    [Back to changelog](https://blog.github.com/changelog/)
+
+    Release
+
+    December 10, 2026•1 minute read
+
+    # Programmatic tool calling in GitHub Copilot
+
+    ![Image 1](https://blog.github.com/changelog-banners/featured-v3-new-releases.svg)
+
+    How it works
+
+    * [How it works](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/#how-it-works)
+
+    * [Opt in](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/#opt-in)
+
+    * [Availability](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/#availability)
+
+    You can now opt in to programmatic tool calling in GitHub Copilot CLI, the GitHub
+    Copilot app, Visual Studio Code, and the Copilot SDK, available in public preview.
+
+    Instead of returning to the model after every individual tool call, the model
+    can write a short JavaScript program that Copilot runs through the `run_program`
+    tool to chain dependent calls, loop over items, filter large outputs, and return
+    only the final result. Fewer model round trips mean faster multi-step tasks, less
+    noise in your context window, and lower token spend on predictable workflows.
+
+    [Video 1](https://blog.github.com/media/changelog/programmatic-tool-calling-in-github-copilot/programmatic-tool-calling.mp4)
+
+    ## [How it works](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/#how-it-works)
+
+    Programs run locally in a restricted JavaScript environment built into the Copilot
+    runtime, with no direct access to your filesystem, network, or shell outside Copilot''s
+    existing tools. Every program and every tool call it invokes still goes through
+    your normal permission prompts, hooks, and sandbox settings.
+
+    ## [Opt in](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/#opt-in)
+
+    Programmatic tool calling is off by default during public preview:
+
+    * **GitHub Copilot CLI** (v1.0.123+): Run `/settings programmaticToolCalling on`
+    (or toggle `programmaticToolCalling` under **Behavior** in `/settings`), then
+    restart Copilot CLI.
+
+    * **GitHub Copilot app** (v1.7.0+): Enable **Programmatic tool calling** under
+    **Settings** → **Experimental** (applies to new sessions).
+
+    * **Visual Studio Code** (v1.150.0+): Enable `chat.copilot.prog…'
+- url: https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk
+  title: Decision models in GitHub Copilot - GitHub Changelog
+  published_date: null
+  host: blog.github.com
+  kind: secondary
+  images:
+  - url: https://blog.github.com/changelog-social/new-releases.jpg
+    description: The image displays a stylized logo for Change Angel Log, featuring
+      a green circle with a cat silhouette and the text "New Release" against a black
+      background with a grid pattern.
+  - url: https://blog.github.com/wp-content/uploads/2026/11/Changelog_Header_NewRelease_GitHubCopilotEvals.png
+    description: The image displays a GitHub Copilot interface with a green grid background,
+      showing a release notes document and various coding-related elements, including
+      references to Copilot skills and agent capab…
+  - url: https://blog.github.com/wp-content/uploads/2026/07/Changelog-Improvements-Header-EnterpriseModelTargeting.jpg
+    description: The screenshot displays a GitHub Copilot interface showcasing the
+      December 2026 release notes for the Copilot decision models SDK, featuring sections
+      on enterprise teams, data teams, and model setting…
+  - url: https://blog.github.com/media/changelog/create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/copilot-app-excel-canvas-header.png
+    description: GitHub Copilot's December 2026 changelog is displayed, showcasing
+      new features like the ability to create issues, view dashboards, and customize
+      the user interface, with a focus on enhancing developer…
+  - url: https://blog.github.com/wp-content/uploads/2026/11/Changelog_NewRelease_MicrosoftEntraCLI.png
+    description: The image displays a screenshot of a GitHub Copilot evaluation interface,
+      showing options for selecting a GitHub account and displaying a partial view
+      of the Copilot's response to a coding task.
+  - url: https://blog.github.com/wp-content/uploads/2026/07/599551453-0adcab96-790f-43f1-9b88-a14e9dc13087.jpg
+    description: The screenshot displays a GitHub Copilot interface with a black background,
+      showing a conversation between a user and the Copilot about planning a new feature,
+      along with various coding-related elemen…
+  excerpt: '# Decision models in GitHub Copilot
+
+    You can now programmatically use decision models in public preview across the
+    Copilot SDK and all clients.
+
+    Agents and automation workflows often need fast classification or routing calls
+    (e.g., checking whether an issue needs escalation, picking a tool or workflow,
+    scoring an output) without spending a full chat turn. Decision models answer structured
+    yes-no, multiple-choice, and scoring questions with probabilities for each answer
+    in a single pass.
+
+    ## [How to use decision models](#how-to-use-decision-models)
+
+    - **Copilot SDK:** Use the `decisions.ask` RPC across any Copilot SDK to ask up
+    to 32 structured questions over shared context in one request, and discover available
+    decision models (including `gpt-6-luna-decisions` and `microsoft-decision-1-1`)
+    with `models.list`.
+
+    - **Any Copilot client or workflow:** Invoke decision models headlessly through
+    `copilot -p` using the `--decision` option (boolean or multiple-choice) with piped
+    standard input as shared context, returning concise text or JSONL output for scripts,
+    skills, and workflows.
+
+    ## [Availability](#availability)
+
+    Decision models are available in public preview across all GitHub Copilot plans
+    for programmatic and headless use. They do not appear in interactive model pickers.
+
+    Get started with the [Copilot SDK documentation](https://github.com/microsoft/copilot-sdk).'
+- url: https://github.github.com/copilot-sdk-java/1.0.17
+  title: 'GitHub Copilot SDK for Java – GitHub Copilot SDK :: Java'
+  published_date: null
+  host: github.github.com
+  kind: secondary
+  excerpt: '# GitHub Copilot SDK for Java
+
+    > ℹ️ **Public Preview:** This is the official Java SDK for GitHub Copilot. This
+    repository treats the official .NET and Node.js SDKs for GitHub Copilot as reference
+    implementations. These SDKs are all officially supported as GitHub open source
+    projects. The Java implementation follows the backward compatibility guarantees
+    offered by the reference implementations. While in public preview, minor breaking
+    changes may still occur between releases.
+
+    Welcome to the documentation for the **GitHub Copilot SDK for Java** — a Java
+    SDK for programmatic control of GitHub Copilot CLI, enabling you to build AI-powered
+    applications and agentic workflows.
+
+    ## Getting Started
+
+    ### Requirements
+
+    - Java 17 or later. **JDK 25 recommended**. The distributed jar is a multi-release
+    jar (MR-JAR) and is compiled on JDK 25 with `maven.compiler.release` set to 17.
+    This means, when run on JDK 25 and later, the SDK automatically uses virtual threads
+    for its default internal executor.
+
+    - GitHub Copilot CLI 1.0.55 or later installed and in PATH (or provide custom
+    `cliPath`)
+
+    ### Installation
+
+    Add the dependency to your project:
+
+    > **Note:** If this is a `-SNAPSHOT` version, clone the project repository and
+    run `./mvnw install` locally first so the artifact is available in your local
+    Maven cache. Otherwise, the version is available on Maven Central.
+
+    **Maven:**
+
+    `com.github copilot-sdk-java 1.0.17`
+
+    **Gradle:**
+
+    `implementation ''com.github:copilot-sdk-java:1.0.17''`
+
+    ### Quick Example
+
+    `import com.github.copilot.CopilotClient; import com.github.copilot.generated.AssistantMessageEvent;
+    import com.github.copilot.generated.SessionIdleEvent; import com.github.copilot.rpc.MessageOptions;
+    import com.github.copilot.rpc.PermissionHandler; import com.github.copilot.rpc.SessionConfig;
+    import java.util.concurrent.CompletableFuture; public class Example { public static
+    void main(String[] args) throws Exception { try (var client = new CopilotClient())
+    { client.start().get(); var session = client.createSession( new SessionConfig().setOnPermissionRequest(PermissionHandler.APPROVE_ALL).setModel("claude-sonnet-4.5")
+    ).get(); var done = new CompletableFuture(); session.on(AssistantMessageEvent.class,
+    msg -> { System.out.println(msg.getData().content()); }); session.on(SessionIdleEvent.class,
+    idle -> done.complete(null)); session.send(new MessageOptions().setPrompt("What
+    is 2+2?")).get(); done.get(); } } }`
+
+    ## Documentation
+
+    | Document | Description |
+
+    |---|---|
+
+    | [Documentation](https://github.github.com/copilot-sdk-java/1.0.17/documentation.html)
+    | Basic usage, streaming, handling responses, and session management |
+
+    | [Advanced Usage](https://github.github.com/copilot-sdk-java/1.0.17/advanced.html)
+    | Tools, BYOK, MCP servers, infinite sessions, skills, and more |
+
+    | [MCP Servers](https://github.github.com/copilot-sdk-java/1.0.17/mcp.html) |
+    Integrating Model Context Protocol servers |
+
+    | [Javadoc](https://github.github.com/copilot-sdk-java/1.0.17/apidocs/index.html)
+    | Generated API d…'
+notes: This is a strong developer-tooling pitch because it changes how Copilot can
+  be embedded into workflows, not just used interactively. The article can show how
+  one tool contract now spans multiple clients, which is useful for .NET and Azure
+  teams building automation around coding assistants.
+area: Developer tooling (Visual Studio, the Azure SDKs, CLI, PowerShell, TypeScript)
+code_example_ideas:
+- Build a small Copilot SDK workflow that routes a request to a tool, then verify
+  the same call path works from the CLI and VS Code.
+- Create a constrained automation example where tool calling updates a ticket, queries
+  a repo and posts a summary, then inspect the model/tool interaction.
+- Test opt-in behavior in a sample agent and compare responses with tool calling enabled
+  versus disabled.
+article_path: content/posts/2026-12-15-github-copilot-ya-no-solo-conversa-ahora-puedo-incrustar-herramientas-en-cli-vs.md
+pr_url: null
