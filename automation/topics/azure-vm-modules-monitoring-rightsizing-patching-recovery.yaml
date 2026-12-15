@@ -1,0 +1,214 @@
+id: azure-vm-modules-monitoring-rightsizing-patching-recovery
+title: '11 Azure VM modules for IT pros: a hands-on map for monitoring, patching,
+  rightsizing and recovery'
+slug: 11-modulos-de-azure-vm-para-it-pro-mi-mapa-practico-para-monitorizar-parchear-aj
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-15T01:17:51+00:00'
+- status: in_review
+  at: '2026-12-15T01:22:27+00:00'
+discovered_at: '2026-12-15T01:17:51+00:00'
+similarity:
+  max_score: 0.4705
+  closest_match: finops-ready-azure-landing-zones-turning-governance-into-cost-control
+  threshold: 0.82
+sources:
+- url: https://techcommunity.microsoft.com/t5/itops-talk-blog/11-azure-vm-modules-for-it-pros-monitoring-rightsizing-patching/ba-p/4582100
+  title: '11 Azure VM modules for IT pros: monitoring, rightsizing, patching and recovery'
+  published_date: '2026-12-14'
+  host: techcommunity.microsoft.com
+  kind: primary
+  excerpt: The Azure VM Agent manages virtual machine (VM) extensions. The Azure Monitor
+    Agent collects data from the guest operating system. Both can run on the same
+    Windows or Linux VM, but a heartbeat from the monitoring agent won’t tell you
+    whether an extension applied its configuration. Knowing which tool to use and
+    how to interpret its output is a big part of administering Azure VMs. These 11
+    intermediate and advanced modules on AI Skills Navigator cover tasks ranging from
+    tracing a single log entry to coordinating updates across a fleet and recovering
+    workloads in another Azure region. Monitor, troubleshoot and rightsize Azure VMs
+    Diagnose incidents on Azure virtual machines Learn how to configure Azure Monitor
+    to collect Windows events and Linux Syslog messages. A data collection rule specifies
+    which events the Azure Monitor Agent sends to a Log Analytics workspace. You’ll
+    use Kusto Query Language (KQL) to correlate those events with agent heartbeats
+    and rule changes on a common UTC timeline. You’ll also learn how to tell whether
+    a collection filter or the scope of your query explains a gap in the results.
+    A heartbeat confirms that the agent is reporting. To check a collection rule,
+    look for a specific event in both the local log and the destination workspace.
+    Diagnose Windows and Linux Azure virtual machine guest, agent, and extension failures
+    Start by distinguishing a VM’s power state from its provisioning state and the
+    health of the guest operating system. Then follow a request from the VM Agent
+    to the extension handler, the component that runs the requested task. Comparing
+    agent logs, extension status and script output helps you determine whether the
+    agent received the request, the handler started and the script completed. Identify
+    Azure virtual machine performance bottlenecks Learn to separate CPU contention
+    from memory pressure and determine whether a disk or the VM itself limits storage
+    performance. One useful calculation is to multiply input/output operations per
+    second (IOPS) by the average size of each operation. At 4,096 IOPS, 8 KiB operations
+    deliver 32 MiB/s. At the same rate, 64 KiB operations deliver 256 MiB/s. That’s
+    why you need to compare both IOPS and throughput with the limits of the disk and
+    the VM. Azure virtual machine rightsizing Use Azure Advisor resize recommendations
+    as a starting point. Build a baseline that includes peak demand, then compare
+    memory use, disk activity and application response times before and after a controlled
+    resize. You’ll learn why available subscription quota doesn’t guarantee regional
+    capacity and how reservations, savings plans and ongoing storage charges affect
+    the savings you can expect. Manage VM images, updates and platform maintenance
+    Azure virtual machine fleet operations Learn to read an incremental deployment
+    preview and compare the resources it would change with the VMs you intended to
+    target. You’ll work out how much capacity must stay online, test a change on a
+    small initial group called…
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-extension-versions
+  title: Azure Monitor Agent extension versions - Azure Monitor | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  images:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/media/windows-azure-guest-agent/guest-agent-portal-status.png
+    description: The image displays a cloud management dashboard for a Windows Server
+      2019 virtual machine named 2019VM, showing its overview, properties including
+      agent status as "Ready" and agent version as "2.7.414…
+  - url: https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/media/windows-azure-guest-agent/guest-agent-checking-rdagent-service.png
+    description: The RdAgent service on the local computer is configured with an Automatic
+      startup type and is currently running, as shown in its properties window.
+  - url: https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/media/baseline-monitoring.svg
+    description: ''
+  - url: https://learn.microsoft.com/en-us/azure/architecture/hybrid/images/azure-virtual-desktop-azure-local.svg
+    description: ''
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    This article describes the version details for the Azure Monitor Agent (AMA) virtual
+    machine extension. This extension deploys the agent on virtual machines, scale
+    sets, and Arc-enabled servers (on-premises servers with Azure Arc agent installed).
+
+    Important
+
+    Microsoft supports Azure Monitor Agent versions released **within the last year
+    only**. Update to a version within this period. Microsoft releases all bug fixes
+    in the latest version only.
+
+    ## Release cadence and rollout timeline
+
+    Microsoft periodically releases new agent versions to deliver security updates,
+    reliability improvements, and new features. These versions follow a monthly cadence
+    and use [Azure Safe Deployment Practices](https://azure.microsoft.com/blog/advancing-safe-deployment-practices/)
+    for deployment.
+
+    ### Release notes availability
+
+    Microsoft publishes release notes as soon as the rollout begins. Therefore, you
+    might see versions listed here that aren''t visible in your region for an ongoing
+    rollout.
+
+    ### When can I see a new version?
+
+    Once Microsoft releases a new version, it rolls out progressively across Azure
+    regions through automatic updates.
+
+    - The monthly rollout for **Windows and Linux versions are separate and start
+    on different dates**. Refer to specific version details further in this article
+    for the start date.
+
+    - Across Azure VMs, Virtual Machine Scale Sets, and Arc-enabled servers **within
+    the same region, a new version becomes available for both manual and automatic
+    updates (if enabled) at the same time** as part of coordinated rollout process.
+
+    - Rollouts happen region by region, and it can take **4–6 weeks** from the start
+    of the rollout before the version is available in all supported regions.
+
+    - During the rollout period, resources in different regions **might see or run
+    different agent versions until the rollout is complete**.
+
+    For more information, see [Azure Monitor Agent installation and management guidance](https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-extension-versions/azure-monitor-agent-overview).
+
+    ### Recommendation
+
+    For most scenarios, [enable automatic extension updates](https://learn.microsoft.com/en-us/azure/virtual-machines/automatic-extension-upgrade)
+    to ensure your systems stay current with supported versions.
+
+    ## Version summary
+
+    Important
+
+    The monthly rollout for Windows and Linux versions are separate and start on different
+    dates. For the start date, see the version details further below. Every release
+    contains security, quality, and reliability updates in addition to the changes
+    listed here.
+
+    | Month | Windows | Linux | Metrics | Highlights |
+
+    |---|---|---|---|---|
+
+    | [December 2026](#december-2026) | 1.48.0 | — | 2.2026.1116.1949 | Security hardening,
+    configuration handling and event-collection reliability fixes |
+
+    | [November 2026](#nov…'
+- url: https://learn.microsoft.com/sk-sk/azure/azure-monitor/agents/vmext-troubleshoot?view=vsts
+  title: Troubleshoot the Azure Log Analytics VM extension - Azure Monitor | Microsoft
+    Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  images:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/media/windows-azure-guest-agent/guest-agent-portal-status.png
+    description: The image displays a cloud management dashboard for a Windows Server
+      2019 virtual machine named 2019VM, showing its overview, properties including
+      agent status as "Ready" and agent version as "2.7.414…
+  - url: https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/media/windows-azure-guest-agent/guest-agent-checking-rdagent-service.png
+    description: The RdAgent service on the local computer is configured with an Automatic
+      startup type and is currently running, as shown in its properties window.
+  - url: https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/media/baseline-monitoring.svg
+    description: ''
+  - url: https://learn.microsoft.com/en-us/azure/architecture/hybrid/images/azure-virtual-desktop-azure-local.svg
+    description: ''
+  excerpt: 'Title: Troubleshoot the Azure Log Analytics VM extension - Azure Monitor
+    | Microsoft Learn
+
+    Na prístup k tejto stránke sa vyžaduje oprávnenie. Môžete sa skúsiť prihlásiť
+    alebo [zmeniť adresáre](). This article helps you troubleshoot errors with the
+    Log Analytics VM extension for Windows and Linux Azure VMs and suggests possible
+    solutions to resolve them. In the list of resources, enter **virtual machines**.
+    As you begin typing, the list filters based on your input. 3. In your list of
+    virtual machines, find and select it. 4. On the virtual machine, select. 5. From
+    the list, check whether the Log Analytics extension is enabled. For Linux, the
+    agent is listed as. 6. Select the extension to view details. ## Troubleshoot the
+    Azure Windows VM extension. If the Microsoft Monitoring Agent VM extension isn''t
+    installing or reporting, follow these steps:. 1. Check if the Azure VM agent is
+    installed and working correctly by using the steps in KB 2965986:. - Install the
+    Azure VM Agent. 2. You can also review the VM agent log file. 3. Review the Microsoft
+    Monitoring Agent VM extension log files in `C:\Packages\Plugins\Microsoft.EnterpriseCloud.Monitoring.MicrosoftMonitoringAgent`.
+    4. Ensure the virtual machine can run PowerShell scripts. 5. Ensure permissions
+    on C:\\Windows\\temp haven''t been changed. 6. View the status of the Microsoft
+    Monitoring Agent by entering `(New-Object -ComObject ''AgentConfigManager.MgmtSvcCfg'').GetCloudWorkspaces()
+    | Format-List` in an elevated PowerShell window on the virtual machine. 7. Review
+    the Microsoft Monitoring Agent setup log files in `C:\WindowsAzure\Logs\Plugins\Microsoft.EnterpriseCloud.Monitoring.MicrosoftMonitoringAgent\1.0.18053.0\`.
+    This path varies by agent version. For more information, see Troubleshooting Windows
+    extensions. ## Troubleshoot the Linux VM extension. As part of the ongoing transition
+    from Microsoft Operations Management Suite to Azure Monitor, the Operations Management
+    Suite Agent for Windows or Linux will be referred to as the Log Analytics agent
+    for Windows and Log Analytics agent for Linux. 1. If the extension status is **Unknown**,
+    check if the Azure VM agent is installed and working correctly by reviewing the
+    VM agent log file `/var/log/waagent.log`. - Install the Azure VM Agent on Linux
+    VMs. 2. For other unhealthy statuses, review the Log Analytics agent for Linux
+    VM extension logs files in `/var/log/azure/Microsoft.EnterpriseCloud.Monitoring.OmsAgentForLinux/*/extension.log`
+    and `/var/log/azure/Microsoft.EnterpriseCloud.Monitoring.OmsAgentForLinux/*/CommandExecution.log`.
+    ## Next steps. For more troubleshooting guidance related to the Log Analytics
+    agent for Linux, see Troubleshoot issues with the Log Analytics agent for Linux.'
+notes: The value here is operational clarity, not just another VM checklist. The post
+  can turn the module set into a reproducible decision tree for real-world VM administration,
+  especially where monitoring, extension health and recovery are easy to confuse.
+area: Azure infrastructure and IaC (Bicep, Terraform, ARM, deployment stacks)
+code_example_ideas:
+- 'Deploy a test VM and compare which Microsoft Learn module applies to a given task:
+  VM Agent extension, Azure Monitor Agent, backup, patching or recovery.'
+- Use CLI or ARM/Bicep to enable a VM extension and then validate guest telemetry
+  and recovery behavior in Azure Monitor.
+- Document a decision matrix for when to use VM Agent versus Azure Monitor Agent on
+  Windows and Linux VMs, then verify with a sample deployment.
+article_path: content/posts/2026-12-15-11-modulos-de-azure-vm-para-it-pro-mi-mapa-practico-para-monitorizar-parchear-aj.md
+pr_url: null
