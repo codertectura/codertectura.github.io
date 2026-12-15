@@ -1,0 +1,174 @@
+id: azure-postgresql-storage-autogrow-premium-ssd-v2
+title: Azure Database for PostgreSQL storage autogrow on Premium SSD v2 removes manual
+  resizing work
+slug: autogrow-en-azure-database-for-postgresql-con-premium-ssd-v2-menos-guardia-mas-m
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-15T01:17:51+00:00'
+- status: in_review
+  at: '2026-12-15T01:31:06+00:00'
+discovered_at: '2026-12-15T01:17:51+00:00'
+similarity:
+  max_score: 0.3753
+  closest_match: spec-driven-development-azure-cosmos-db-github-spec-kit
+  threshold: 0.82
+sources:
+- url: https://azure.microsoft.com/updates?id=580100
+  title: '[Launched] Generally Available: Azure Database for PostgreSQL storage autogrow
+    for Premium SSD v2'
+  published_date: '2026-12-14'
+  host: azure.microsoft.com
+  kind: primary
+  excerpt: Azure Database for PostgreSQL now offers storage autogrow for Premium SSD
+    v2, helping you accommodate growing data volumes without manually resizing storage
+    or interrupting your workload. Unlike Premium SSD, which doubles storage capacity
+    with each automa
+- url: https://techcommunity.microsoft.com/blog/adforpostgresql/more-power-more-resilience-better-value-azure-database-for-postgresql-at-ignite-/4573613
+  title: 'More power, more resilience, better value: Azure Database for PostgreSQL
+    at Ignite 2026 | Microsoft Community Hub'
+  published_date: '2026-11-17'
+  host: techcommunity.microsoft.com
+  kind: secondary
+  images:
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTczNjEzLTZoOGxiNA?image-dimensions=450x600&constrain-image=true
+    description: The promotional banner for Azure Database for PostgreSQL highlights
+      upcoming announcements for the service at Ignite 2025, featuring a stylized
+      blue cube logo and colorful geometric shapes against a d…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTU2NDM2LXlSQTJBYg?image-dimensions=935x514&revision=2
+    description: The screenshot displays a Microsoft Azure dashboard featuring a PostgreSQL
+      Premium SSD v2 storage account with autogrow enabled, showcasing details about
+      the database's configuration and options for p…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTc5MTIyLWtreTI3bQ?image-dimensions=450x600&constrain-image=true
+    description: PostgreSQL 19 introduces parallel autovacuum on Azure, enabling more
+      concurrency for index maintenance compared to version 18, as illustrated by
+      the database icons and cloud connection.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTU2NDM2LW55dndScA?revision=2
+    description: A graphic announces the August 2026 feature recap for Azure Database
+      for PostgreSQL, featuring a blue cylindrical icon with the PostgreSQL elephant
+      logo and stylized data streams.
+  excerpt: '## Announcing new compute SKUs, faster storage, immutable backup and fleet
+    management capabilities for Azure Database for PostgreSQL flexible server
+
+    The Postgres on Azure team is announcing a new set of capabilities for **Azure
+    Database for PostgreSQL flexible server** at Ignite 2026. Our priorities are guided
+    by what matters most to enterprises running PostgreSQL in production: **more power**
+    for demanding workloads, **higher resiliency** for critical data, and **better
+    value** at every Compute tier.
+
+    This week we''re announcing new compute SKUs (including our first Arm-based option),
+    faster storage, immutable backups, more flexible disaster recovery options, and
+    new fleet management features that make it easier to run Postgres at scale. Here''s
+    a quick tour of what''s new.
+
+    # Feature Highlights
+
+    #### **New Compute SKUs**
+
+    Each new generation of processor brings new performance characteristics which,
+    depending on your workload, deliver improved price-performance. This week we’re
+    announcing support for new compute SKUs that offer more power and better value
+    at every level, from burstable v2 for your dev/test workloads and lower cost “diskless”
+    SKUs to Azure’s latest high-powered Arm CPUs.
+
+    **Burstable v2** Burstable v2 Compute SKUs are based on AMD''s third Generation
+    EPYC™ 7763v processor, bringing better performance for Azure Database for PostgreSQL
+    dev/test workloads with more powerful CPUs, higher network bandwidth and storage
+    throughput.
+
+    In internal testing, **Basv2 delivered up to 2.8x higher throughput and 64% lower
+    average latency than v1.** This means work will be completed faster at the same
+    busting utilization percentage, providing better value as well as performance
+    compared to v1.
+
+    Find out more: [Basv2 series](https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/basv2-series?tabs=sizebasic),
+    [Compute options in flexible server](https://learn.microsoft.com/azure/postgresql/compute-storage/concepts-compute).
+
+    **Cobalt 200 Arm-based SKU** Azure Database for PostgreSQL now supports the Azure
+    Cobalt 200 VM SKU, using Microsoft''s custom Arm-based processor built around
+    the Arm Neoverse V3 Compute Subsystems. Cobalt 200 is built for cloud-native workloads
+    and gives you a new price-performance option for Postgres.
+
+    **Initial testing has shown outstanding performance**compared to similar x86-64
+    SKUs, particularly for in-memory analytical workloads.
+
+    Find out more: [Azure Cobalt 200 VMs Now Available.](https://aka.ms/Cobalt200VMs-GA)
+
+    **Intel/AMD v5 & v6 “diskless” SKUs**Compared to Intel & AMD v4 Compute SKUs,
+    v5 and v6 deliver more transactions and use less CPU to do it. If you’re running
+    your PostgreSQL workload on a v3 or v4 SKU, you will improve performance with
+    better value, especially for CPU-constrained workloads, by upgrading your Compute
+    SKU to v5 or later (see our recent blog post for some examples:
+
+    [Better Price Performance: Azure Postgres V3 & V5 Compute Compared](https://techcommunity.microsoft.com/blog/adforpostgresql/bet…'
+- url: https://techcommunity.microsoft.com/blog/partnernews/put-new-postgresql-on-azure-capabilities-to-work/4578039
+  title: Put new PostgreSQL on Azure capabilities to work | Microsoft Community Hub
+  published_date: '2026-12-01'
+  host: techcommunity.microsoft.com
+  kind: secondary
+  images:
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTczNjEzLTZoOGxiNA?image-dimensions=450x600&constrain-image=true
+    description: The promotional banner for Azure Database for PostgreSQL highlights
+      upcoming announcements for the service at Ignite 2025, featuring a stylized
+      blue cube logo and colorful geometric shapes against a d…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTU2NDM2LXlSQTJBYg?image-dimensions=935x514&revision=2
+    description: The screenshot displays a Microsoft Azure dashboard featuring a PostgreSQL
+      Premium SSD v2 storage account with autogrow enabled, showcasing details about
+      the database's configuration and options for p…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTc5MTIyLWtreTI3bQ?image-dimensions=450x600&constrain-image=true
+    description: PostgreSQL 19 introduces parallel autovacuum on Azure, enabling more
+      concurrency for index maintenance compared to version 18, as illustrated by
+      the database icons and cloud connection.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTU2NDM2LW55dndScA?revision=2
+    description: A graphic announces the August 2026 feature recap for Azure Database
+      for PostgreSQL, featuring a blue cylindrical icon with the PostgreSQL elephant
+      logo and stylized data streams.
+  excerpt: 'Announced at FabCon Europe, the latest PostgreSQL on Azure updates pair
+    AI-assisted database operations with Azure Ultra Disk Storage, Storage Autogrow,
+    and long-term retention previews, plus governance and access management capabilities
+    for enterprise operations. Use these updates to reconnect with customers running
+    PostgreSQL or evaluating alternatives for PostgreSQL.
+
+    Lead your conversation with their priorities: ask where performance, resilience,
+    governance, or limited database administrator capacity is slowing progress.
+
+    Then add the proof: in 16-vCPU testing by Principled Technologies, Azure Database
+    for PostgreSQL flexible server with Dv6 compute and Premium SSD v2 processed 72.7%
+    more new orders per minute without high availability and 79.2% more with high
+    availability than a comparable PostgreSQL configuration.
+
+    Finally, turn that proof into action. Launch an assessment and shape a modernization
+    plan. Then build on the initial engagement with migration and managed-operations
+    services.
+
+    Review the [Partner Center announcement](https://aka.ms/postgresql-pca-oct) for
+    details and download the [compete one-pager](https://www.principledtechnologies.com/Microsoft/Azure-PostgreSQL-v6-Premium-SSD-v2-0826.pdf)
+    to inform your customer conversations and assessments.
+
+    Published Dec 01, 2026
+
+    Version 1.0
+
+    [JillArmourMicrosoft](https://techcommunity.microsoft.com/users/jillarmourmicrosoft/2052111)
+
+    Joined September 27, 2023
+
+    [Partner news](https://techcommunity.microsoft.com/category/partnercommunity/blog/partnernews)
+
+    Welcome to the Microsoft Partner Community blog space! Here, partners can find
+    the latest news, insights, and resources to help them reach their goals. Stay
+    informed about new opportunities and developments within the Microsoft ecosystem.'
+notes: This is a good database-operations topic because it affects capacity management
+  under real workload growth. The interesting angle is how Premium SSD v2 changes
+  the old tradeoff between storage headroom and hands-on resizing.
+area: Azure data platform (Azure SQL, Cosmos DB, Fabric, analytics)
+code_example_ideas:
+- Create a PostgreSQL flexible server with Premium SSD v2 and enable storage autogrow,
+  then verify how the storage grows under load.
+- Simulate a write-heavy workload and compare behavior with and without autogrow enabled,
+  checking for read-only thresholds.
+- Combine autogrow with a capacity test plan to document when you still need manual
+  storage planning versus relying on the platform.
+article_path: content/posts/2026-12-15-autogrow-en-azure-database-for-postgresql-con-premium-ssd-v2-menos-guardia-mas-m.md
+pr_url: null
