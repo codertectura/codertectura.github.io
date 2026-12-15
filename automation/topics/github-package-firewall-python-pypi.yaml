@@ -1,0 +1,193 @@
+id: github-package-firewall-python-pypi
+title: GitHub package firewall now protects Python dependencies from PyPI
+slug: github-package-firewall-ya-protege-pypi-asi-blindaria-yo-una-cadena-de-dependenc
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-15T01:17:51+00:00'
+- status: in_review
+  at: '2026-12-15T01:27:22+00:00'
+discovered_at: '2026-12-15T01:17:51+00:00'
+similarity:
+  max_score: 0.3841
+  closest_match: azure-sdk-release-highlights-aks-identity-binding-for-python-workloads
+  threshold: 0.82
+sources:
+- url: https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages
+  title: Package firewall now supports Python packages - GitHub Changelog
+  published_date: '2026-12-14'
+  host: blog.github.com
+  kind: primary
+  images:
+  - url: https://blog.github.com/changelog-social/improvements.jpg
+    description: The screenshot displays a "Changelog" interface with a blue background,
+      featuring a circular logo containing a cat silhouette and the word "improvement"
+      below it, likely related to a Python package ma…
+  - url: https://blog.github.com/wp-content/uploads/2026/10/protect_endpoint_header.jpeg
+    description: The screenshot displays a security configuration interface for managing
+      package firewall rules, showing options to prevent known malware and malicious
+      packages from being installed, with severity thre…
+  - url: https://blog.github.com/wp-content/uploads/2024/08/d34e9c19123898a8a886147f37a1d167130d1c15be6d399a9c4b30ee6f2a7395-1200x630-1.png
+    description: The image displays a stylized representation of GitHub Copilot usage
+      metrics, featuring a black silhouette of the Copilot character surrounded by
+      colorful spheres and curved lines, set against a white…
+  - url: https://blog.github.com/media/changelog/github-package-firewall-in-public-preview/25f153fb-3256-4d82-8191-624bb6c51c18.gif
+    description: The image displays a computer screen showing a package manager interface
+      with various Python packages listed, including firewall-related packages, and
+      mentions a changelog for December 2026.
+  excerpt: '[Skip to content](https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/#main)
+
+    [](https://github.com/)/[Blog](https://blog.github.com/)
+
+    * [Changelog](https://blog.github.com/changelog/)
+
+    * [Docs](https://docs.github.com/)
+
+    * [Customer stories](https://github.com/customer-stories)
+
+    [Try GitHub Copilot app](https://github.com/features/ai/github-app)[See what''s
+    new](https://github.com/events/universe/recap)
+
+    Open menu Close menu
+
+    * [Changelog](https://blog.github.com/changelog/)
+
+    * [Docs](https://docs.github.com/)
+
+    * [Customer stories](https://github.com/customer-stories)
+
+    [See what''s new](https://github.com/events/universe/recap)[Try GitHub Copilot
+    app](https://github.com/features/ai/github-app)
+
+    [Back to changelog](https://blog.github.com/changelog/)
+
+    Improvement
+
+    December 14, 2026•1 minute read
+
+    # Package firewall now supports Python packages
+
+    ![Image 1](https://blog.github.com/changelog-banners/featured-v3-improvements.svg)
+
+    GitHub package firewall now checks Python packages pulled from PyPI against your
+    enterprise''s policy, extending the protection that previously covered only npm
+    packages.
+
+    Previously, teams installing Python dependencies from the public PyPI registry
+    had no way to apply package firewall''s security policies to those installs, even
+    if they were already using it to protect their npm installs. Now you can point
+    your Python package manager at your enterprise''s package firewall endpoint, and
+    every package it pulls through that endpoint is checked before installation.
+
+    With Python package support, you can:
+
+    * Block packages with known malware advisories.
+
+    * Block packages with vulnerabilities at or above a severity you choose.
+
+    * Set a minimum package age before it can be installed.
+
+    * Block attestation downgrades.
+
+    Packages that fail your policy are blocked automatically. As with npm, enterprise
+    administrators can allow or block specific packages and review exception requests
+    from enterprise settings.
+
+    Package firewall''s Python package support is in public preview for GitHub Enterprise
+    Cloud, including data residency, and is free during the preview period. Learn
+    how to set it up in [Protecting endpoints with GitHub package firewall](https://docs.github.com/enterprise-cloud@latest/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/protecting-endpoints-with-package-firewall).
+
+    Join the discussion in [GitHub Community](https://github.com/orgs/community/discussions/210809).
+
+    * [Supply Chain Security](https://blog.github.com/changelog/?label=supply-chain-security)
+
+    Share Copied
+
+    * [](https://twitter.com/intent/tweet?url=https%3A%2F%2Fblog.github.com%2Fchangelog%2F2026-12-14-package-firewall-now-supports-pypi-packages%2F&text=Package%20firewall%20now%20supports%20Python%20packages)
+
+    * [](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fblog.github.com%2Fchangelog%2F2026-12-14-package-firewall-now-supports-pypi-packages%2F)
+
+    * [](https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fblog.g…'
+- url: https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshooting-github-package-firewall
+  title: Troubleshooting GitHub package firewall - GitHub Docs
+  published_date: null
+  host: docs.github.com
+  kind: secondary
+  excerpt: 'Note
+
+    This feature is currently in public preview and is subject to change.
+
+    ## [A package still installs after a policy change](#a-package-still-installs-after-a-policy-change)
+
+    Package managers and registry proxies can reuse previously downloaded packages
+    from their local caches. If no new request reaches GitHub package firewall, the
+    firewall cannot evaluate the package against your updated policy. This can let
+    a package install after you change a policy or remove an exception.
+
+    ### [Check the local npm cache](#check-the-local-npm-cache)
+
+    **Check:** Does the package still install with an empty npm cache, in a separate
+    test environment, through the same firewall endpoint?
+
+    1. Note the exact package name, version, and scope, if applicable. Check whether
+    the enterprise''s policy or an exception allows that version.
+
+    2. In a temporary project outside the original one, configure npm to use the same
+    enterprise''s GitHub package firewall endpoint and authentication, including default
+    and scope-specific registry settings. Keep the original project and lockfile unchanged,
+    and do not clear a shared npm cache. See
+
+    [Protecting endpoints with GitHub package firewall](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/protecting-endpoints-with-package-firewall#configuring-npm).
+
+    3. Install the exact version using a new, empty cache directory. Replace
+
+    `PACKAGE-NAME`, `EXACT-VERSION`, and `EMPTY-CACHE-DIRECTORY` with the package
+    name, version, and cache directory path. The `--ignore-scripts` option prevents
+    package lifecycle scripts from running.`npm install PACKAGE-NAME@EXACT-VERSION
+    \ --cache EMPTY-CACHE-DIRECTORY --ignore-scripts`
+
+    4. Compare the result with the original project:
+
+    - If the firewall blocks the test, check the original project''s installed packages,
+    cache, registry configuration, and lockfile for differences. The blocked test
+    alone does not identify which difference allowed the original installation.
+
+    - If the test succeeds, verify that requests for that version reached the same
+    enterprise''s firewall endpoint, then recheck the policy and exceptions. Do not
+    assume npm used cached content.
+
+    ### [Artifactory caching](#artifactory-caching)
+
+    Note
+
+    This guidance applies only to the experimental Artifactory integration for npm
+    packages. Even with an empty local npm cache, Artifactory can serve cached content
+    without sending a new request through the firewall.
+
+    If npm retrieves the package from Artifactory, check whether Artifactory served
+    cached content. Also check that the virtual npm repository uses the firewall-backed
+    remote and does not include a remote that retrieves the package directly from
+    the public npm registry. See [Protecting endpoints with GitHub package firewall](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/protecting-endpoints-with-package-firewall#configuring-artifactory).'
+- url: https://github.com/github/roadmap/issues/1430
+  title: 'Package firewall supports Python [Public Preview] #1430 - GitHub'
+  published_date: null
+  host: github.com
+  kind: secondary
+  excerpt: Package firewall now protects your Python packages just like it does your
+    npm packages. You can enforce security policies directly on PyPI
+notes: This is a useful supply-chain security update for teams shipping Python workloads,
+  especially those already using GitHub Actions. It extends a control many organizations
+  had only for npm, so the story can focus on how to apply consistent policy across
+  polyglot pipelines.
+area: DevOps and platform engineering (Azure DevOps, GitHub Actions, supply-chain
+  security)
+code_example_ideas:
+- Set up an enterprise policy for package firewall and test a Python installation
+  from PyPI to confirm the policy is enforced.
+- Compare behavior for a blocked package in a GitHub Actions workflow versus a local
+  install path, then inspect cache-related edge cases.
+- Document a secure CI workflow for Python projects that depends on package firewall
+  and verify the policy with a sample repo.
+article_path: content/posts/2026-12-15-github-package-firewall-ya-protege-pypi-asi-blindaria-yo-una-cadena-de-dependenc.md
+pr_url: null
