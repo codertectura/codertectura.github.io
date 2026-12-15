@@ -1,0 +1,201 @@
+id: fabric-user-data-function-business-events-realtime-hub
+title: Create a User Data Function in Fabric Real-Time hub to publish business events
+slug: donde-poner-el-bus-en-fabric-publicando-eventos-de-negocio-con-user-data-functio
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-15T01:17:51+00:00'
+- status: in_review
+  at: '2026-12-15T01:35:05+00:00'
+discovered_at: '2026-12-15T01:17:51+00:00'
+similarity:
+  max_score: 0.2839
+  closest_match: github-copilot-telemetry-attribution-configurable-capture
+  threshold: 0.82
+sources:
+- url: https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Create-a-User-Data-Function-to-publish-Business-Events-from-Real/ba-p/5410769
+  title: Create a User Data Function to publish Business Events from Real-Time hub
+    (Generally Available)
+  published_date: '2026-12-14'
+  host: community.fabric.microsoft.com
+  kind: primary
+  excerpt: 'Business events are most useful when they represent meaningful application
+    conditions, such as a sales proposal that requires approval, an order that passes
+    validation, or a payment that needs follow-up. With User Data Functions in Microsoft
+    Fabric, application logic can evaluate these conditions and publish a Business
+    Event so downstream consumers can respond independently. You can now create a
+    User Data Function publisher directly from a Business Event in Real-Time hub.
+    From the Publish menu, select the function publisher option, then Create new to
+    start from the event contract. Fabric creates the function and connects it to
+    the Event Schema Set, reducing the setup required to begin publishing schema-aware
+    business events. You can also continue to use an existing function. Figure: Real-Time
+    hub prepares the new User Data Function publisher and its Event Schema Set connection.
+    Start from the event contract A Business Event represents a meaningful occurrence,
+    not every data update. Its schema, defined in an Event Schema Set, establishes
+    the event name, payload fields, data types, and version that publishers and consumers
+    share. Starting from that contract gives the developer a clear target: which event
+    to publish and what information consumers expect. Bringing creation into Real-Time
+    hub reduces context switching and manual setup. Teams can move from a shared business
+    signal to a connected, schema-aware publishing function without rebuilding the
+    integration for every downstream response. Create the publisher from Real-Time
+    hub In Real-Time hub, open Business events and select the event you want to publish.
+    Figure: Selecting a business event in Real-Time hub. Select Publish > Publish
+    from UDF . Figure: Selecting Publish from UDF from the Publish menu. Select Create
+    new , enter a name, choose a workspace that supports User Data Functions, and
+    select Create . Figure: Creating a User Data Function to publish a business event.
+    Fabric handles the event-specific setup: it creates and deploys the item, adds
+    the Event Schema Set connection, generates a publishing function and sample payload
+    from the selected schema, and starts publishing. Once the editor opens, review
+    the generated code and replace the sample values with your application''s data.
+    The built-in User Data Function publisher API accepts the business event name,
+    a payload that matches its schema, and the schema version. Fabric connections
+    provide access to the Event Schema Set, so developers can use native publishing
+    support instead of integrating an external eventing SDK. The new creation path
+    simplifies setup; developers still own the business logic and validation. Publish
+    an event when approval is required Consider a sales application that submits a
+    deal identifier and proposed discount to the function. The function validates
+    the inputs and evaluates an example review policy. A 25% discount crosses a 20%
+    review threshold, so it publishes Sales.Deals.DiscountApprovalRequired with the
+    deal con…'
+- url: https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311
+  title: Fabric November 2026 Feature Summary | Microsoft Fabric Community
+  published_date: null
+  host: community.fabric.microsoft.com
+  kind: secondary
+  images:
+  - url: https://community.fabric.microsoft.com/t5/s/yrjkf47658/images/bS01MzI1ODI1LVNlczY5RA?image-dimensions=999x666&revision=20
+    description: The screenshot displays a detailed view of the Microsoft Fabric platform
+      interface, showcasing various workspace management features, event streams,
+      and real-time event creation options for December 2…
+  - url: https://community.fabric.microsoft.com/t5/s/yrjkf47658/images/bS01MzI1ODI1LWE4dmV5Tg?image-dimensions=999x512&revision=20
+    description: The screenshot displays a user interface for managing business events
+      in Microsoft Fabric, showing options to publish data and configure real-time
+      hub settings for December 2026.
+  - url: https://community.fabric.microsoft.com/t5/s/yrjkf47658/images/bS01MzY3NDAxLTVvTW9DQg?revision=2
+    description: The screenshot displays a detailed interface for managing business
+      events and data in Power BI, featuring a real-time hub, GA official Microsoft
+      Fabric integration, and various filters and workspace o…
+  - url: https://community.fabric.microsoft.com/t5/s/yrjkf47658/images/bS01MTkwNjkwLTEzNTA5NTZpNDhFNkNCRDkxQUNFMTVFNA?image-dimensions=619x387&revision=39
+    description: The Microsoft Fabric platform is displayed, showcasing features like
+      event hubs, data flows, and real-time analytics for December 2026 user data
+      functions, with a focus on publishing business events a…
+  excerpt: '*If you haven’t already, read Arun Ulag’s Ignite blog post to learn how
+    Microsoft is bringing together databases, analytics, and intelligent applications
+    across Azure and Microsoft Fabric.*
+
+    *\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_*
+
+    Welcome to the November 2026 Microsoft Fabric feature summary! This month’s updates
+    bring new ways to build intelligent applications, prepare and connect to data,
+    work with data agents, and manage analytics workloads across Fabric. Highlights
+    include expanded conversational analytics capabilities, new experiences for app
+    development, improvements to Materialized Lake Views, and updates across Data
+    Engineering, Data Warehouse, Real-Time Intelligence, and Data Factory.
+
+    Read on to explore the latest features and see how they can help you build more
+    connected data and AI experiences with Microsoft Fabric.
+
+    Check out the [Fabric November Monthly Update Video](https://youtu.be/Zl4KCAt_uxs)
+    for demos and more information about this month''s updates.
+
+    Events and Announcements
+
+    ### **FabCon + SQLCon Atlanta is back, March 8–12, 2027**
+
+    Join data, analytics, BI and AI professionals from around the world at the Georgia
+    World Congress Center. You get two co-located conferences with one registration,
+    100+ expert-led sessions, and keynotes, breakouts and hands-on learning across
+    Fabric, SQL and Azure AI. You''ll leave with practical takeaways you can use right
+    away.
+
+    **Save $200 with code MSCMTY,** [register now](https://aka.ms/fabcon).
+
+    ### **New in 2027: FabCon + SQLCon is going Down Under!**
+
+    FabCon runs April 6–9, 2027 in Sydney, Australia. **Save AUD$250 with code MSCUST,**
+    [register now](https://aka.ms/fabcon).
+
+    ## OneLake
+
+    ### Preview versions of Domains REST APIs are no longer available
+
+    We previously announced March 31, 2026, as the retirement date for the preview
+    versions of Domains REST APIs. As a next step, we changed the default API behavior
+    in August 2026. Requests that don''t include the preview query parameter now use
+    the Generally Available (GA) version instead of the preview version.
+
+    As of November 2026, the preview APIs have been removed completely. Any call that
+    still explicitly requests the preview version will now fail. If your scripts,
+    applications, or automation still use the preview APIs, update them to the GA
+    API contract. Keep in mind that the GA contract includes breaking changes compared
+    to the preview version.
+
+    This applies to the following APIs: Create Domain, Get Domain, List Domains, and
+    Update Domain. Learn more about these APIs in the [Domains REST API documentation](https://learn.microsoft.com/rest/api/fabric/admin/domains).
+
+    ## Data Engineering
+
+    ### Access data with Power Query in Fabric notebooks (Preview)
+
+    Fabric notebooks now support running Power Query M queries through existing Fabric
+    connections. Using the new notebookutils.powerquery capability, you can execute
+    an M query and load the results directly into your notebook for further analysis.
+
+    Gateway-backed connections also enable notebooks to acce…'
+- url: https://learn.microsoft.com/da-dk/fabric/fundamentals/microsoft-fabric-overview
+  title: Hvad er Microsoft Fabric - Microsoft Fabric | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  images:
+  - url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/media/overview/overview-schematic.png
+    description: A diagram illustrating the integration of legacy systems with Microsoft
+      Fabric's real-time data ingestion, processing, and analytics components such
+      as Eventstream, Eventhouse, Power BI, and OneLake.
+  excerpt: 'Title: Hvad er Microsoft Fabric - Microsoft Fabric | Microsoft Learn
+
+    Du kan prøve at logge på eller ændre mapper. Du kan prøve at ændre mapper. Microsoft
+    Fabric er en analyseplatform, der understøtter end-to-end dataworkflows, herunder
+    dataindlæsning, transformation, realtidsstrømbehandling, analyse og rapportering.
+    Det tilbyder integrerede oplevelser såsom Data Engineering, Data Factory, Data
+    Science, Real-Time Intelligence, data warehouse og databaser, som opererer over
+    en delt compute- og lagringsmodel. Uanset om du er ny til Fabric eller bygger
+    med det hver dag, kan dine indsigter hjælpe med at forbedre oplevelsen. Deltag
+    i Fabric User Panel for at deltage i forskningsstudier og give feedback om fremtidige
+    erfaringer direkte med produktteamet. For mere information om dette panel, se
+    hvordan du tilmelder dig Fabric User Panel. Fabric leveres som en software-as-a-service
+    (SaaS) platform og bruger OneLake som en centraliseret, logisk datalake til lagring
+    og adgang til data på tværs af alle arbejdsbelastninger. Sammen med OneLake giver
+    OneLake-kataloget en centraliseret oplevelse til at opdage, udforske og styre
+    data- og analyseelementer på tværs af lejeren. AI-funktioner er indbygget i platformen
+    for at hjælpe med dataforberedelse, analyse og udviklingsopgaver, hvilket reducerer
+    behovet for manuel serviceintegration og muliggør effektiv analyse af store data.
+    - Deltag i det nye Fabric-brugerpanel for at dele feedback og hjælpe med at forme
+    Fabric og Power BI. - **OneLake (storage):** Alle Fabric arbejdsbelastninger kører
+    over OneLake, en samlet logisk datalake bygget på Azure Data Lake Storage. OneLake
+    muliggør delt adgang til data på tværs af arbejdsbelastninger uden behov for dataflytning
+    eller duplikering. - **Microsoft 365 integration:** Fabric integreres med Microsoft
+    365 applikationer, hvilket gør det muligt at analysere og forbruge data i værktøjer
+    som Excel og dele dem via samarbejdsoverflader som Microsoft Teams. For mere information,
+    se OneLake Catalog og ekstern datadeling i Microsoft Fabric. For mere information,
+    se Hvad er Power BI? For mere information, se SQL-database i Microsoft Fabric
+    og Hvad er spejling i Fabric? For mere information, se Hvad er Data Factory i
+    Microsoft Fabric? For mere information, se Hvad er Real-Time intelligens i Fabric?.
+    For mere information, se Hvad er Data Engineering i Microsoft Fabric? For mere
+    information, se Hvad er Data Science i Microsoft Fabric? For mere information,
+    se Hvad er Fabric data warehouse?'
+notes: This is a clean integration story because it moves event generation closer
+  to data and stream processing. For readers building architectures on Azure and Fabric,
+  the key question is where to place business-rule evaluation so the event pipeline
+  stays simple and maintainable.
+area: Integration and messaging (Service Bus, Event Grid, Logic Apps, API Management)
+code_example_ideas:
+- Model a simple order-approval or payment-escalation rule in a User Data Function
+  and publish a business event when the condition is met.
+- Connect the event to a downstream consumer such as a webhook or workflow and verify
+  end-to-end delivery from the Real-Time hub.
+- Use a sample stream and compare when logic belongs in the Fabric function versus
+  in a downstream integration service.
+article_path: content/posts/2026-12-15-donde-poner-el-bus-en-fabric-publicando-eventos-de-negocio-con-user-data-functio.md
+pr_url: null
