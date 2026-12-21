@@ -1,0 +1,167 @@
+id: github-code-scanning-gets-a-completion-webhook-for-sarif-uploads
+title: GitHub code scanning gets a completion webhook for SARIF uploads
+slug: github-ya-avisa-cuando-termina-tu-sarif-asi-monte-un-pipeline-devsecops-sin-poll
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-21T14:50:53+00:00'
+- status: in_review
+  at: '2026-12-21T15:00:30+00:00'
+discovered_at: '2026-12-21T14:50:53+00:00'
+similarity:
+  max_score: 0.3744
+  closest_match: copilot-usage-metrics-api-now-includes-pull-request-activity
+  threshold: 0.82
+sources:
+- url: https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion
+  title: Code scanning webhook for completed SARIF uploads - GitHub Changelog
+  published_date: '2026-12-21'
+  host: blog.github.com
+  kind: primary
+  excerpt: 'Release
+
+    # Code scanning webhook for completed SARIF uploads
+
+    You can now tell when GitHub code scanning has finished processing a SARIF upload
+    without polling the API. The `code_scanning_analysis` webhook sends a `completed`
+    event when processing ends, whether it succeeds or fails. Your integration can
+    wait for this event instead of reacting to individual alerts before the upload
+    finishes.
+
+    - If processing succeeds, the payload includes an API URL for the analyses from
+    that upload. The resulting alerts are also available through the API.
+
+    - If processing fails, the payload includes sanitized error messages.
+
+    - If the upload came from GitHub Actions, the payload includes workflow run details
+    so you can match the upload to the run that produced it.
+
+    The webhook is in public preview on GitHub.com. To get started, [set up a webhook](https://docs.github.com/webhooks/using-webhooks/creating-webhooks)
+    and subscribe to `code_scanning_analysis`.'
+- url: https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning
+  title: Adding custom CodeQL queries to Code Scanning - The GitHub Blog
+  published_date: '2026-12-18'
+  host: blog.github.com
+  kind: secondary
+  images:
+  - url: https://blog.github.com/media/blog/adding-custom-codeql-queries-to-code-scanning/header.png
+    description: Decorative wallpaper featuring Ducky surrounded by programming language
+      file extensions.
+  excerpt: '# Adding custom CodeQL queries to Code Scanning
+
+    Learn how to configure options in the advanced setup and add custom CodeQL queries.
+
+    ![Decorative wallpaper featuring Ducky surrounded by programming language file
+    extensions.](https://blog.github.com/media/blog/adding-custom-codeql-queries-to-code-scanning/header.png)
+
+    CodeQL is a static code analysis tool that finds vulnerabilities in code and is
+    built into GitHub’s [Code Scanning](https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning).
+    In most cases, the default setting is sufficient, but for others, for example,
+    when you would like to catch bug classes specific to your codebase, it could be
+    beneficial to set up custom CodeQL queries.
+
+    CodeQL finds vulnerabilities by taking the source code of a project, parsing that
+    code into a database of facts about your source code—a CodeQL database—and then
+    running specialized CodeQL queries which spot vulnerable patterns in the code.
+    Maintainers of open source repositories on GitHub can enable [Code Scanning with
+    CodeQL](https://docs.github.com/code-security/concepts/code-scanning/codeql/codeql-code-scanning)
+    for free to detect vulnerabilities in their projects.
+
+    Code Scanning launches a GitHub Actions workflow which runs CodeQL analyses for
+    various vulnerability types and then uploads their results to the Code Scanning
+    tab of your repository.
+
+    You can configure Code Scanning with CodeQL in one of the three ways:
+
+    - [Default setup](https://docs.github.com/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning),
+    which automatically chooses the languages to analyze, query suite to run, and
+    events that trigger scans.
+
+    - [Advanced setup](https://docs.github.com/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-advanced-setup-for-code-scanning#configuring-advanced-setup-for-code-scanning-with-codeql),
+    which adds the CodeQL workflow to your repository. Since CodeQL is run using an
+    actions workflow, it can be customized like any actions workflow to best suit
+    your project’s needs—on every push, pull request, on schedule, etc.
+
+    - [In an external CI system](https://docs.github.com/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system),
+    which runs the CodeQL CLI directly and uploads the results to GitHub.
+
+    Using the default setup is straightforward and can be enabled in several clicks.
+    But, if you want to get even more out of Code Scanning with CodeQL, you may want
+    to configure its options in the advanced setup and add custom CodeQL queries.
+    In this blog, we''ll walk through how to do this.
+
+    ## [Advanced Code Scanning setup](#advanced-code-scanning-setup)
+
+    We will use code scanning configurations from [Exiv2/exiv2](https://github.com/Exiv2/exiv2)
+    and [pypi/warehouse](https://github.com/pypi/warehouse) as examples to make it
+    easier to visualize the options that exist.
+
+    When enabling code scanning with CodeQL on…'
+- url: https://docs.github.com/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+  title: Using code scanning with your existing CI system - GitHub Docs
+  published_date: null
+  host: docs.github.com
+  kind: secondary
+  excerpt: 'As an alternative to running code scanning within GitHub using GitHub
+    Actions, you can analyze code in an external continuous integration or continuous
+    delivery/deployment (CI/CD) system, then upload the results to GitHub.
+
+    Note
+
+    Uploading SARIF data to display as code scanning results in GitHub is supported
+    for organization-owned repositories with GitHub Code Security enabled, and public
+    repositories on GitHub.com. For more information, see [Managing security and analysis
+    settings for your repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository).
+
+    ## [Setting up your analysis tool](#setting-up-your-analysis-tool)
+
+    You will first need to download your analysis tool of choice and set it up with
+    your CI system.
+
+    If you are using the CodeQL CLI, you need to make the full contents of the CodeQL
+    CLI bundle available to every CI server that you want to run CodeQL code scanning
+    analysis on. For more information, see [Setting up the CodeQL CLI](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli).
+
+    Once you''ve made your analysis tool available to servers in your CI system, you''re
+    ready to generate data.
+
+    ## [Analyzing code](#analyzing-code)
+
+    To analyze code with the CodeQL CLI or another analysis tool, you will want to
+    check out the code you want to analyze and set up the codebase environment, making
+    sure that any dependencies are available. You may also want to find the build
+    command for the codebase, typically available in your CI system''s configuration
+    file.
+
+    You can then complete the steps to analyze your codebase and produce results,
+    which will differ based on the static analysis tool you are using.
+
+    If you are using the CodeQL CLI, you will first need to create a CodeQL database
+    from your code, then analyze the database to produce SARIF results. For more information,
+    see [Preparing your code for CodeQL analysis](https://docs.github.com/en/code-security/tutorials/customize-code-scanning/prepare-code-for-analysis)
+    and [Analyzing your code with CodeQL queries](https://docs.github.com/en/code-security/tutorials/customize-code-scanning/analyze-code).
+
+    ## [Generating a token for authentication with GitHub](#generating-a-token-for-authentication-with-github)
+
+    Each CI server needs a GitHub App or personal access token to use to upload results
+    to GitHub, whether you are using the CodeQL CLI, the REST API, or another method.
+    You must use an access token or a GitHub App with the `security_events` write
+    permission. If CI servers already use a token with this scope to checkout repositories
+    from GitHub, you could potentially use the same token. Otherwise, you should create
+    a new token with the `security_events` write permission and add this to the CI
+    system''s secret store. For information, see [About creating GitHub Apps](https://docs.github.com/en/apps/creati…'
+notes: 'This is a clean DevSecOps improvement with immediate operational value: fewer
+  API polls and tighter code scanning automation. It fits well as a tutorial on event-driven
+  security pipelines in GitHub Actions and external CI systems.'
+area: DevOps and platform engineering (Azure DevOps, GitHub Actions, supply-chain
+  security)
+code_example_ideas:
+- Add the code_scanning_analysis webhook to a GitHub App or webhook receiver and stop
+  polling for upload completion.
+- Wire a small automation that waits for the completed event before fetching analysis
+  URLs and posting a PR comment.
+- Test the flow with a sample SARIF upload and confirm success/failure handling paths
+  in the receiver logs.
+article_path: content/posts/2026-12-21-github-ya-avisa-cuando-termina-tu-sarif-asi-monte-un-pipeline-devsecops-sin-poll.md
+pr_url: null
