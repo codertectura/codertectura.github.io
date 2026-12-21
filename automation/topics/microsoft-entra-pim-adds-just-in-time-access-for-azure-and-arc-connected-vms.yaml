@@ -1,0 +1,277 @@
+id: microsoft-entra-pim-adds-just-in-time-access-for-azure-and-arc-connected-vms
+title: Microsoft Entra PIM adds just-in-time access for Azure and Arc-connected VMs
+slug: acceso-jit-a-vms-con-entra-pim-asi-lo-llevaria-a-produccion-sin-privilegios-perm
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-21T14:50:53+00:00'
+- status: in_review
+  at: '2026-12-21T15:12:25+00:00'
+discovered_at: '2026-12-21T14:50:53+00:00'
+similarity:
+  max_score: 0.4669
+  closest_match: azure-linux-on-wsl-dotnet-local-linux-dev-path
+  threshold: 0.82
+sources:
+- url: https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-pim-just-in-time-access-for-the-teams-around-you/4582060
+  title: 'What''s new in Microsoft Entra PIM: just-in-time access for the teams around
+    you | Microsoft Community Hub'
+  published_date: '2026-12-15'
+  host: techcommunity.microsoft.com
+  kind: primary
+  images:
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLVEyUk5MSA?image-dimensions=999x236&revision=12
+    description: The screenshot displays the Microsoft Entra PIM interface, showing
+      a list of users with their access permissions for various Azure services, including
+      just-in-time access and Azure Arc-connected VMs,…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLXdnT3JLdw?image-dimensions=999x346&revision=12
+    description: The screenshot displays a Microsoft Entra PIM interface with a pop-up
+      window for just-in-time access to Azure Arc-connected VMs, featuring tabs for
+      Overview, Access Packages, and Request History, alon…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLUMwYU5FMg?image-dimensions=683x640&revision=12
+    description: The Microsoft Entra PIM interface displays a role activation activation
+      request for Caldova, showing details like role path, start time, duration, and
+      ownership, with options to customize and activate…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTU2NDU2LTBWOWwzZQ?revision=27
+    description: The Microsoft Ignite logo is displayed in white text beside a stylized
+      blue agent icon, set against a dark gradient background with glowing neon lines
+      suggesting digital connectivity and governance th…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLUhOR1RkVA?revision=12&image-dimensions=2000x2000&constrain-image=true
+    description: Two tech workers with beards and long hair are intently focused on
+      multiple computer screens in a dimly lit office, surrounded by various tech
+      equipment including laptops, keyboards, and mice.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLUFxRHpaTQ?image-dimensions=999x349&revision=12
+    description: The screenshot displays a Microsoft Entra PIM interface showing just-in-time
+      access for Azure Arc-connected VMs, with a focus on previewing and managing
+      session recordings for administrative users.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTYyNTIxLU9IU3ZUOQ?revision=28
+    description: The diagram illustrates the journey from source to runtime for Azure
+      Linux 4 security, showing how it transforms from a base image into a hardened,
+      signed, and tested operating system, with various de…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTczMzgxLTY2dUxzMw?revision=4
+    description: The Microsoft Azure Linux 4 advertisement showcases general availability,
+      optimized security, and enterprise-grade features, highlighting its cloud-native
+      capabilities and open-source origins.
+  excerpt: '# What''s new in Microsoft Entra PIM: just-in-time access for the teams
+    around you
+
+    [MattSteele](https://techcommunity.microsoft.com/users/mattsteele/753421)
+
+    ## New Microsoft Entra PIM previews bring just-in-time, least-privilege access
+    to virtual machines, more apps, and AI agents.
+
+    As organizations accelerate cloud and AI adoption, controlling privileged access
+    securely, without slowing work, is a top priority. Microsoft Entra Privileged
+    Identity Management (PIM) helps teams do both, providing time-bound, just-in-time
+    permissions so elevated access is available only when the job requires it.
+
+    PIM isn''t just for the admins who manage Microsoft Entra ID and Microsoft 365.
+    The teams around you need privileged access, too: for example, developers on production
+    virtual machines (VMs), employees with sensitive roles in their apps, and even
+    AI agents. Today, we''re excited to share several new PIM capabilities in public
+    preview, plus the general availability of PIM custom extensions. Together, they
+    bring just-in-time access to your teams, helping them improve security while simplifying
+    their work.
+
+    Preview capabilities are subject to change. See the linked Microsoft Learn documentation
+    for current availability, prerequisites, and licensing information for each capability.
+
+    ## Help your Azure teams improve security and simplify operations
+
+    Teams running Azure workloads want to move fast, whether it''s an operator fixing
+    a production VM or an AI agent deploying resources. With several new features
+    in preview, here''s how PIM helps them do it securely.
+
+    ### Sign in to Azure and Arc-connected VMs with Microsoft Entra ID, just in time
+
+    Secure server access is a core capability that organizations expect from privileged
+    access management, and it''s now available in preview in PIM. With [activation
+    and connectivity to Azure virtual machines from the My Access portal](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-connect-virtual-machine-my-access),
+    now in preview, developers and operators can find an Azure VM or Azure Arc-enabled
+    Linux server in the [My Access portal](https://learn.microsoft.com/en-us/entra/id-governance/my-access-portal-overview),
+    activate just-in-time access, and connect through Azure Bastion or directly with
+    Remote Desktop Protocol or Secure Shell, all in one flow.
+
+    *Figure 1: Choose a connection path and activate everything the connection needs
+    in one request.*
+
+    Because users sign in with Microsoft Entra ID, this connection flow avoids the
+    need to manage shared credentials or local sign-in accounts, and configured Conditional
+    Access policies can apply. When existing eligible role assignments cover the resources
+    and permissions required by the connection, such as access to the Bastion host,
+    PIM includes them in the activation request. This can reduce the need for standing
+    Reader role assignments for those resources.
+
+    With Azure Bastion Premium and recording configured, admins can review recordings
+    of supported con…'
+- url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+  title: What is Privileged Identity Management? - Microsoft Entra ID Governance |
+    Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'This browser is no longer supported.
+
+    Upgrade to Microsoft Edge to take advantage of the latest features, security updates,
+    and technical support.
+
+    Note
+
+    Access to this page requires authorization. You can try [signing in](#) or changing
+    directories.
+
+    Access to this page requires authorization. You can try changing directories.
+
+    # What is Microsoft Entra Privileged Identity Management?
+
+    ## In this article
+
+    ## Overview
+
+    Privileged Identity Management (PIM) is a service in Microsoft Entra ID that enables
+    you to manage, control, and monitor access to important resources in your organization.
+    These resources include resources in Microsoft Entra ID, Azure, and other Microsoft
+    Online Services such as Microsoft 365 or Microsoft Intune. The following video
+    explains important PIM concepts and features.
+
+    ## Reasons to use
+
+    Organizations want to minimize the number of people who have access to secure
+    information or resources, because that reduces the chance of
+
+    However, users still need to carry out privileged operations in Microsoft Entra
+    ID, Azure, Microsoft 365, or SaaS apps. Organizations can give users just-in-time
+    privileged access to Azure and Microsoft Entra resources and can oversee what
+    those users are doing with their privileged access.
+
+    ## License requirements
+
+    Using Privileged Identity Management requires licenses. For more information on
+    licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals)
+    .
+
+    ## What does it do?
+
+    Privileged Identity Management provides time-based and approval-based role activation
+    to mitigate the risks of excessive, unnecessary, or misused access permissions
+    on resources that you care about. Here are some of the key features of Privileged
+    Identity Management:
+
+    ## What can I do with it?
+
+    Once you set up Privileged Identity Management, you''ll see **Tasks**, **Manage**,
+    and **Activity** options in the left navigation menu. As an administrator, you
+    can choose between options such as managing **Microsoft Entra roles**, managing
+    **Azure resource** roles, or PIM for Groups. When you choose what you want to
+    manage, you see the appropriate set of options for that option.
+
+    ![Screenshot of Privileged Identity Management in the Azure portal.](media/pim-configure/pim-quickstart.png)
+
+    ![Screenshot of Privileged Identity Management in the Azure portal.](media/pim-configure/pim-quickstart.png)
+
+    ## Who can do what?
+
+    For Microsoft Entra roles in Privileged Identity Management, only a user who is
+    in the Privileged Role Administrator or Global Administrator role can manage assignments
+    for other administrators. Global Administrators, Security Administrators, Global
+    Readers, and Security Readers can also view assignments to Microsoft Entra roles
+    in Privileged Identity Management.
+
+    For Azure resource roles in Privileged Identity Management, only a subscription
+    administrator, a resource Owner, or a resource User Access Administrator can manage
+    assignments for other administrators. Users who are Privileged Role Administrators,
+    Se…'
+- url: https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459
+  title: 'What''s new in Microsoft Entra: December 2026 | Microsoft Community Hub'
+  published_date: null
+  host: techcommunity.microsoft.com
+  kind: secondary
+  images:
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLVEyUk5MSA?image-dimensions=999x236&revision=12
+    description: The screenshot displays the Microsoft Entra PIM interface, showing
+      a list of users with their access permissions for various Azure services, including
+      just-in-time access and Azure Arc-connected VMs,…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLXdnT3JLdw?image-dimensions=999x346&revision=12
+    description: The screenshot displays a Microsoft Entra PIM interface with a pop-up
+      window for just-in-time access to Azure Arc-connected VMs, featuring tabs for
+      Overview, Access Packages, and Request History, alon…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLUMwYU5FMg?image-dimensions=683x640&revision=12
+    description: The Microsoft Entra PIM interface displays a role activation activation
+      request for Caldova, showing details like role path, start time, duration, and
+      ownership, with options to customize and activate…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTU2NDU2LTBWOWwzZQ?revision=27
+    description: The Microsoft Ignite logo is displayed in white text beside a stylized
+      blue agent icon, set against a dark gradient background with glowing neon lines
+      suggesting digital connectivity and governance th…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLUhOR1RkVA?revision=12&image-dimensions=2000x2000&constrain-image=true
+    description: Two tech workers with beards and long hair are intently focused on
+      multiple computer screens in a dimly lit office, surrounded by various tech
+      equipment including laptops, keyboards, and mice.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDYwLUFxRHpaTQ?image-dimensions=999x349&revision=12
+    description: The screenshot displays a Microsoft Entra PIM interface showing just-in-time
+      access for Azure Arc-connected VMs, with a focus on previewing and managing
+      session recordings for administrative users.
+  excerpt: '# What''s new in Microsoft Entra: December 2026
+
+    [Yina Arenas](https://techcommunity.microsoft.com/users/yina%20arenas/74021)
+
+    ## Learn about generally available and public preview identity and network access
+    capabilities released in the past 30 days.
+
+    Coming out of Microsoft Ignite, one thing is clear to me: identity and access
+    are entering a new chapter. We need to keep strengthening the identity foundations
+    organizations depend on today, while preparing for a world where people and AI
+    agents increasingly work alongside each other and act on behalf of the business.
+
+    I’ve been spending a lot of my time on this as we shape Microsoft’s approach to
+    Secure AI. Agents don’t just sign in. They reason, act, use tools and data, and
+    execute work. As they become more capable, we need to give every agent an identity,
+    govern what it can access and do, and adapt those protections as the agent, its
+    context, and its risk change.
+
+    At the same time, the fundamentals matter more than ever: phishing-resistant authentication,
+    least privilege, resilient identity infrastructure, and simpler governance.
+
+    You can see both sides of that journey in this month’s updates. I’ve organized
+    them around the four outcomes we covered in our Ignite session ([AI is changing
+    access. See how Microsoft Entra helps you stay ahead.](https://ignite.microsoft.com/sessions/1787856625239001E4Y4-1791588197874001CXwR)):
+    maintaining a strong identity foundation, securing access for any identity to
+    any resource, reducing cost and complexity, and enabling AI for your organization.
+    Jump to the outcome that matters most to you, or read on for the full roundup.
+
+    ## **Maintain a strong identity foundation**
+
+    A strong identity foundation has to be resilient by design. This month, we’re
+    strengthening recovery, reducing standing privilege, using AI to proactively close
+    protection gaps, and making it easier to keep identity policy consistent across
+    complex environments.
+
+    ### Use AI to proactively reduce identity risk with Microsoft Perception
+
+    Knowing where identity protections fall short is one challenge. Closing those
+    gaps across an organization without disrupting users is another. [Microsoft Perception](https://techcommunity.microsoft.com/blog/perception-blog/whats-new-with-microsoft-perception-at-ignite-2026/4571834)
+    brings together red, blue, and green team agents that work through playbooks toward
+    specific security outcomes, while your team stays in control of critical decisions.
+
+    At Ignite, we announced the Public Preview of the [***Identity Risk Reduction
+    Agent***](https://learn.microsoft.com/security/agentic-security/identity-risk-reduction-agent),
+    a green team agent that brings Microsoft Entra identity expertise into Perception.
+
+    The Identity Risk Reduction Agent reasons across how users sign in, the Conditional
+    Access policies that protect them, and identity risk observed by Microsoft Security.
+    It identifies gaps, determines which users are affected, and recommends targeted
+    protections with the evidence a…'
+notes: This is a strong identity-and-operations pitch because it addresses privileged
+  access for infrastructure teams with a concrete workflow. It also ties identity
+  governance to day-to-day server access instead of staying at policy level only.
+area: Identity and access (Microsoft Entra ID, managed identities, authorization)
+code_example_ideas:
+- Enable PIM-based JIT access for an Azure VM and confirm activation from the My Access
+  portal.
+- Repeat the setup for an Azure Arc-enabled Linux server and compare the operational
+  flow.
+- Validate least-privilege behavior by checking role activation logs and SSH access
+  expiration.
+article_path: content/posts/2026-12-21-acceso-jit-a-vms-con-entra-pim-asi-lo-llevaria-a-produccion-sin-privilegios-perm.md
+pr_url: null
