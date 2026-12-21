@@ -1,0 +1,145 @@
+id: inside-azure-linux-4-source-to-runtime-security-model
+title: 'Inside Azure Linux 4: from source to runtime security model'
+slug: azure-linux-4-por-dentro-del-codigo-fuente-al-modelo-de-seguridad-en-tiempo-de-e
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-21T14:50:53+00:00'
+- status: in_review
+  at: '2026-12-21T14:55:31+00:00'
+discovered_at: '2026-12-21T14:50:53+00:00'
+similarity:
+  max_score: 0.4561
+  closest_match: azure-linux-on-wsl-dotnet-local-linux-dev-path
+  threshold: 0.82
+sources:
+- url: https://techcommunity.microsoft.com/t5/linux-and-open-source-blog/inside-azure-linux-4-how-we-approach-security-from-source-to/ba-p/4562521
+  title: 'Inside Azure Linux 4: how we approach security from source to runtime'
+  published_date: '2026-12-21'
+  host: techcommunity.microsoft.com
+  kind: primary
+  excerpt: 'Azure Linux 4 is generally available . We build, test, sign, and service
+    its operating system packages. On a general-purpose virtual machine (VM), you
+    decide which services are reachable, what activity to audit, and when to apply
+    updates. From upstream source to a running, serviced system. View the full-size
+    diagram. One operating system, five ways to run it Azure Linux 4 is based on Fedora
+    and the Linux 6.18 kernel, and the same Microsoft-built packages support: Azure
+    Linux for Virtual Machines and Virtual Machine Scale Sets , as a general-purpose,
+    package-based operating system. Azure Linux Container Host for Azure Kubernetes
+    Service (AKS) , where Azure Linux has been a node operating system for production
+    clusters since 2023. Azure Container Linux (ACL) for AKS , an immutable, image-based
+    container host for AKS based on the CNCF Flatcar Container Linux project. Azure
+    Linux for Windows Subsystem for Linux (WSL) . Azure Linux container images , available
+    in standard base and distroless variants. Prebuilt workload images include BusyBox,
+    NGINX, Node.js, PostgreSQL, Python, PyTorch, and Telegraf. These deployments share
+    packages and a build process, but their defaults, servicing, and support differ.
+    We checked the configuration examples below on the general-purpose Azure Linux
+    4 VM image. Source: deciding what gets in Verified intake. We mirror source from
+    Fedora and other upstream projects into Microsoft-managed repositories, check
+    it against its published hashes and signatures, and scan it for malware before
+    anything is built from it. Declared changes. Every change we make to upstream
+    packaging, whether it''s Azure tuning, policy, or a backported fix, is recorded
+    with the reason for it, and you can read those changes in the Azure Linux repository
+    . Small, documented differences from upstream are easier to audit, for us and
+    for you. Isolated builds. We build packages in isolated, Microsoft-controlled
+    environments. Promote, don''t rebuild. Packages and images are validated, published
+    to preview, and then promoted to production. The package you install is the package
+    we tested. Signed delivery. We sign operating system packages. The image''s DNF
+    package manager verifies their signatures by default before installation. Signing
+    Azure Linux packages doesn''t cover dependencies you install from PyPI or npm.
+    Those need their own controls. Records of upstream source and packaging changes
+    help us check whether incidents such as the 2024 xz-utils backdoor affect the
+    distribution. Build: kernel memory protections The Azure Linux 4 kernel includes
+    strong stack protection. Checks in selected functions can detect stack-buffer
+    overwrites before the function returns. Newly allocated kernel memory is cleared
+    by default to reduce the risk of exposing data left behind by a previous allocation.
+    The kernel hardening guide shows how to verify these settings on your VM. Deploy:
+    what''s running on first boot VM default What this means for your workload Secure
+    Shell (SSH): di…'
+- url: https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/
+  title: Strengthening security through modernization
+  published_date: '2026-12-18'
+  host: azure.microsoft.com
+  kind: primary
+  excerpt: Microsoft is accelerating transition to post-quantum cryptography (PQC)
+    across our products and services and working with the industry on standards that
+    protect us all. The post Strengthening security through modernization appeared
+    first on Microsoft Azure Blog .
+- url: https://learn.microsoft.com/en-us/azure/azure-local/security-update/security-update?view=azloc-2611
+  title: Security updates for Azure Local - Azure Local | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    This article lists the security updates that are available for Azure Local.
+
+    ## December OS security out-of-band (OOB) update (KB5143580) for Azure Local
+
+    This section describes the security updates for Azure Local associated with OS
+    build **26100.34034** released on December 10, 2026 ([KB5143580](https://support.microsoft.com/help/5143580)).
+
+    For more information about Windows update terminology, see [Types of Windows updates](https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/standard-terminology-software-updates)
+    and the [monthly quality update types](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/windows-monthly-updates-explained/ba-p/3773544).
+
+    ### Announcements and messages
+
+    This section provides key notifications related to this release, including announcements,
+    change logs, and end-of-support notices.
+
+    ### Improvements
+
+    This security update contains fixes and quality improvements from [KB5134635](https://support.microsoft.com/servicing/os/windows-server/2026/12/kb5134635-windows-server-2025-security-update)
+    (released December 8, 2026). The following summary outlines key issues addressed
+    by this update. Also, included are available new features. The bold text within
+    the brackets indicates the item or area of the change.
+
+    - **\[Internet Information Services (IIS)]** Security: This out-of-band update
+    addresses [CVE-2026-105519](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519),
+    a vulnerability in IIS that could allow an unauthenticated attacker to bypass
+    certain application access restrictions.
+
+    Note: This update is separate from the cumulative update for .NET Framework released
+    on December 8, 2026, which addresses [CVE-2026-142748](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748).
+    Install the latest applicable Windows and .NET Framework security updates for
+    your configuration to ensure both vulnerabilities are addressed.
+
+    To learn more about this vulnerability and recommended actions, see [CVE-2026-105519
+    customer guidance](https://aka.ms/IIS-customer-guidance).
+
+    ### Known issues
+
+    #### Windows Server Update Services (WSUS) doesn''t display error details
+
+    After you install [KB5070881](https://support.microsoft.com/topic/october-23-2025-kb5070881-os-build-26100-6905-out-of-band-8e7ac742-6785-4677-87e4-b73dd8ac0122?preview=true)
+    or later updates, Windows Server Update Services (WSUS) doesn''t display synchronization
+    error details within its error reporting. To address the Remote Code Execution
+    Vulnerability [CVE-2025-59287](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59287),
+    Microsoft temporarily removed this functionality.
+
+    ### To install
+
+    #### Before you install this update
+
+    Microsoft combines the latest servicing stack update (SSU) for your operating
+    system with the latest cumula…'
+notes: Azure Linux 4 is a fresh infrastructure story with a concrete security lifecycle,
+  not just a distro refresh. The best angle is to explain how its source-to-runtime
+  pipeline changes how teams think about trusted base images, patching, and operational
+  hardening on Azure.
+area: Azure infrastructure and IaC (Bicep, Terraform, ARM, deployment stacks)
+code_example_ideas:
+- Deploy an Azure Linux 4 VM and inspect the supported update/audit posture with Azure
+  CLI.
+- Compare a hardened baseline against default services by scripting package and service
+  verification steps.
+- Validate the image provenance story by checking signing/update metadata in a reproducible
+  lab setup.
+article_path: content/posts/2026-12-21-azure-linux-4-por-dentro-del-codigo-fuente-al-modelo-de-seguridad-en-tiempo-de-e.md
+pr_url: null
