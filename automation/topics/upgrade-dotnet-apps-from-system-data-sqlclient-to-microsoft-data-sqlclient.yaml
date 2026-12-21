@@ -1,0 +1,345 @@
+id: upgrade-dotnet-apps-from-system-data-sqlclient-to-microsoft-data-sqlclient
+title: Upgrade .NET apps from System.Data.SqlClient to Microsoft.Data.SqlClient
+slug: pasate-ya-a-microsoft-data-sqlclient-la-migracion-practica-que-te-ahorra-problem
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-21T14:50:53+00:00'
+- status: in_review
+  at: '2026-12-21T15:08:42+00:00'
+discovered_at: '2026-12-21T14:50:53+00:00'
+similarity:
+  max_score: 0.3594
+  closest_match: mssql-python-1-20-native-vectors-tvps-retries-cancellation
+  threshold: 0.82
+sources:
+- url: https://techcommunity.microsoft.com/blog/sqlserver/upgrade-to-microsoft-data-sqlclient-without-stopping-feature-work/4582069
+  title: Upgrade to Microsoft.Data.SqlClient without stopping feature work | Microsoft
+    Community Hub
+  published_date: '2026-12-14'
+  host: techcommunity.microsoft.com
+  kind: primary
+  images:
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDY5LVA0RVdESg?revision=19
+    description: The image displays a computer screen with four open windows showing
+      code related to upgrading Microsoft.Data.SqlClient, featuring syntax highlighting
+      and package references for SQL Server development.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyNDMxLWhkdEV1Tw?image-dimensions=450x600&constrain-image=true
+    description: The sqlsimtools 1.1.0 public preview showcases enhanced capabilities
+      like more platforms, live comparisons, and bigger replays, centered around a
+      glowing database cylinder connected to multiple data v…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyNDMxLVBiMnQ0Yw?revision=1
+    description: A live A/B performance comparison dashboard shows Source B, running
+      SQL2025-Optimized / AdventureWorksLT, achieving 318.8 exec/sec—122.2% higher
+      throughput than Source A’s 143.5 exec/sec—while both ru…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyNDI4LWFqYTVaMA?revision=2
+    description: ''
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgyMDY5LVA0RVdESg?image-dimensions=450x600&constrain-image=true
+    description: Code snippets illustrate the transition from using System.Data.SqlClient
+      to Microsoft.Data.SqlClient.Extensions.Azure for native vector support in Node.js
+      applications connecting to Azure SQL Database…
+  excerpt: '# Upgrade to Microsoft.Data.SqlClient without stopping feature work
+
+    [DavidLevy](https://techcommunity.microsoft.com/users/davidlevy/1754181)
+
+    ## Move .NET apps from System.Data.SqlClient to Microsoft.Data.SqlClient, so you
+    can meet stricter security requirements and start using the database features
+    you''re already paying for.
+
+    Today we added dotnet-sqlclient-upgrade to the Azure SQL skills. It''s an agent
+    skill that migrates .NET apps from System.Data.SqlClient to Microsoft.Data.SqlClient.
+    It also upgrades older Microsoft.Data.SqlClient versions to a current, supported
+    one.
+
+    ## Why move now
+
+    *Dec 18: Edit to add this post from Mark Russinovich on why this is so important:
+    https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography*
+
+    Security requirements for database connections are getting stricter. TLS 1.3,
+    Encrypt=Strict, and managed identity, which gets credentials out of your code,
+    are only in Microsoft.Data.SqlClient. If your organization is raising its bar
+    for security, moving drivers is the first step. It also lets you use database
+    features you''re already paying for, like the native vector and json types.
+
+    Most teams I talk to know they need to move. What stops them is the cost: reading
+    years of release notes, finding every use of the old namespace, and working out
+    which behavior changes affect their app. That''s time taken from the work they''re
+    measured on.
+
+    ## What the skill does
+
+    The skill does that work. You point your agent at the repo and ask it to migrate.
+    It builds and runs your tests first so it has a baseline. It finds which package
+    actually controls the driver version, which matters when that''s an EF Core provider
+    or Central Package Management. It goes through the release notes between your
+    version and the target and checks each change against your code. Then it updates
+    package references, namespaces, config, and provider factory registrations. It
+    rebuilds and reruns the tests and compares against the baseline. At the end you
+    get a table of the changes that affect your app, where they show up, and what
+    you still need to verify yourself.
+
+    A few things it''s careful about. Microsoft.Data.SqlClient encrypts connections
+    by default and System.Data.SqlClient didn''t, so some apps will fail to connect
+    after the upgrade until their certificates are sorted out. The skill flags those
+    connection strings. It won''t turn off certificate validation to get the build
+    passing. It also stops and asks before changing anything to do with authentication,
+    target frameworks, ORMs, or public APIs. If you only want a readiness report,
+    ask for an assessment and it won''t touch any files.
+
+    ## Get started
+
+    Add the Azure SQL skills to your coding agent:
+
+    `npx skills add microsoft/microsoft-sql`
+
+    The [Azure SQL Developer Hub](https://microsoft.github.io/azure-sql-dev-hub/)
+    has setup for GitHub Copilot, Claude Code, Codex, and Cursor.
+
+    Then open your repo and ask your agent to migrate it, for example: "Migrate this
+    app from Syst…'
+- url: https://learn.microsoft.com/en-us/sql/connect/ado-net/microsoft-data-sql-client-release-notes?view=sql-server-ver17
+  title: What's New in Microsoft.Data.SqlClient - ADO.NET Provider for SQL Server
+    | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    Microsoft.Data.SqlClient ships independently of .NET. This article summarizes
+    the significant features, behavior changes, and compatibility changes in each
+    release line. The release tables include every stable package publication, including
+    each hotfix and unlisted package. For every fix and dependency update, see the
+    [complete release notes in the SqlClient repository](https://github.com/dotnet/SqlClient/tree/main/release-notes).
+
+    ## Current releases
+
+    | Release line | Latest version | Release date | Support |
+
+    |---|---|---|---|
+
+    | 8.0 | [8.0.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient/8.0.0)
+    | November 2026 | Standard Term Support (STS) |
+
+    | 7.1 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.1.2)
+    | November 2026 | Standard Term Support (STS) |
+
+    | 7.0 | [7.0.4](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.0.4)
+    | November 2026 | Standard Term Support (STS) |
+
+    | 6.1 | [6.1.8](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.8)
+    | October 2026 | Long Term Support (LTS) |
+
+    Don''t use preview releases in production. Preview APIs and behavior can change
+    before General Availability (GA).
+
+    Release tables and general availability summaries use the NuGet publication month.
+    The lifecycle article lists official release dates, which can differ. For support
+    windows, see [SqlClient driver support lifecycle](https://learn.microsoft.com/en-us/sql/connect/ado-net/microsoft-data-sql-client-release-notes/sqlclient-driver-support-lifecycle?view=sql-server-ver17).
+
+    ## Version timeline
+
+    These releases changed how existing applications connect. They''re listed newest
+    first. Check each one that falls between your current version and the version
+    you''re moving to.
+
+    | Version | Change | What to do |
+
+    |---|---|---|
+
+    | [8.0](#net10-required) | The modern .NET implementation requires .NET 10. .NET
+    Framework 4.6.2 and later versions remain supported. | Retarget .NET 8 and .NET
+    9 applications to .NET 10, or stay on 7.1.2. |
+
+    | [8.0](#multisubnetfailover-default) | `MultiSubnetFailover` defaults to `true`
+    for TCP connections. On .NET Framework, `TransparentNetworkIPResolution` defaults
+    to `false`. | Test failover and protocol selection. Set the keyword explicitly
+    or use the compatibility switches to keep the earlier defaults. |
+
+    | [8.0](#pool-wait-timeout-default) | Time spent waiting for a pooled connection
+    counts against `Connect Timeout`. | Under pool contention, raise `Connect Timeout`
+    or `Max Pool Size`, or turn off the switch. |
+
+    | [8.0](#windows-pool-identity) | On Windows, the connection pool key includes
+    the Windows logon session. | Reuse a logon token when you impersonate, and don''t
+    rely on `Min Pool Size` across impersonation boundaries. |
+
+    | [8.0](#type-system-version-2005-removed) | SQL Server 2005 connectivity and
+    `Type System Version=SQL Serv…'
+- url: https://learn.microsoft.com/en-us/sql/connect/ado-net/sqlclient-driver-support-lifecycle?view=sql-server-ver17
+  title: SqlClient Driver Support Lifecycle - ADO.NET Provider for SQL Server | Microsoft
+    Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    Microsoft.Data.SqlClient ships independently of .NET. A supported application
+    uses a supported driver release on a supported .NET or .NET Framework runtime
+    and operating system.
+
+    ## Support levels
+
+    - Long-Term Support (LTS) releases receive support for three years after their
+    initial release.
+
+    - Standard-Term Support (STS) releases receive support for three months after
+    a subsequent STS or LTS release.
+
+    - Preview releases aren''t supported for production use.
+
+    - Only supported release lines receive servicing fixes.
+
+    ## Actively supported Microsoft.Data.SqlClient releases
+
+    | Version | Initial release | Latest patch | Patch release | Support level | End
+    of support |
+
+    |---|---|---|---|---|---|
+
+    | 8.0 | November 26, 2026 | [8.0.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient/8.0.0)
+    | November 26, 2026 | STS | To be determined by the next release |
+
+    | 7.1 | September 17, 2026 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.1.2)
+    | November 12, 2026 | STS | February 26, 2027 |
+
+    | 7.0 | March 17, 2026 | [7.0.4](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.0.4)
+    | November 12, 2026 | STS | December 17, 2026 |
+
+    | 6.1 | August 14, 2025 | [6.1.8](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.8)
+    | October 28, 2026 | LTS | August 14, 2028 |
+
+    Use the latest patch in the selected release line. Patch releases contain fixes
+    and don''t intentionally add breaking features.
+
+    ## Out-of-support Microsoft.Data.SqlClient releases
+
+    | Version | Initial release | Last patch | Patch release | Support level | Support
+    ended |
+
+    |---|---|---|---|---|---|
+
+    | 6.0 | January 9, 2025 | 6.0.5 | January 16, 2026 | STS | February 14, 2026 |
+
+    | 5.2 | February 28, 2024 | 5.2.3 | April 29, 2025 | STS | August 28, 2025 |
+
+    | 5.1 | January 19, 2023 | 5.1.9 | January 13, 2026 | LTS | January 20, 2026 |
+
+    | 5.0 | July 29, 2022 | 5.0.2 | March 31, 2023 | STS | July 19, 2023 |
+
+    | 4.1 | January 31, 2022 | 4.1.1 | September 13, 2022 | STS | January 29, 2023
+    |
+
+    | 4.0 | November 18, 2021 | 4.0.6 | August 21, 2024 | LTS | November 19, 2024
+    |
+
+    | 3.1 | March 30, 2022 | 3.1.7 | August 20, 2024 | LTS | March 30, 2025 |
+
+    | 3.0 | June 9, 2021 | 3.0.1 | September 24, 2021 | STS | May 18, 2022 |
+
+    | 2.1 | November 19, 2020 | 2.1.7 | January 9, 2024 | LTS | November 20, 2023
+    |
+
+    | 2.0 | June 16, 2020 | 2.0.1 | August 25, 2020 | STS | May 19, 2021 |
+
+    | 1.1 | November 20, 2019 | 1.1.4 | March 10, 2021 | LTS | November 21, 2022 |
+
+    | 1.0 | August 28, 2019 | 1.0.19269.1 | September 26, 2019 | STS | May 20, 2020
+    |
+
+    Upgrade applications on an out-of-support line. Review [What''s new in Microsoft.Data.SqlClient](https://learn.microsoft.com/en-us/sql/connect/ado-net/sqlclient-driver-support-lifecycle/microsoft-data-sql-client-release-notes?view=sql-server-ver17)
+    and [Migrate from System.Data.SqlClient to Microsof…'
+- url: https://learn.microsoft.com/en-us/sql/connect/ado-net/download-microsoft-sqlclient-data-provider?view=sql-server-ver17
+  title: Install, Update, and Deploy Microsoft.Data.SqlClient - ADO.NET Provider for
+    SQL Server | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    Microsoft.Data.SqlClient is the supported .NET data provider for SQL Server, Azure
+    SQL Database, Azure SQL Managed Instance, Azure Synapse Analytics, SQL database
+    in Microsoft Fabric, and Warehouse in Microsoft Fabric. The driver ships as NuGet
+    packages independently of the .NET runtime.
+
+    ## Choose a release
+
+    Use a supported General Availability (GA) release for production applications.
+    The latest GA release is [Microsoft.Data.SqlClient 8.0.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient/8.0.0).
+    Version 8.0 supports .NET 10 and later versions, and .NET Framework 4.6.2 and
+    later versions. For applications that target .NET 8 or .NET 9, the latest compatible
+    release is 7.1.2. The 6.1 Long Term Support (LTS) line also supports those versions.
+
+    | Release line | Latest version | Support level | Choose it when |
+
+    |---|---|---|---|
+
+    | 8.0 | [8.0.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient/8.0.0)
+    | Standard Term Support (STS) | You target .NET 10 or .NET Framework and need
+    current driver features. |
+
+    | 7.1 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.1.2)
+    | Standard Term Support (STS) | You target .NET 8 or .NET 9, or you need time
+    to prepare for the 8.0 changes before support ends on February 26, 2027. |
+
+    | 7.0 | [7.0.4](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.0.4)
+    | Standard Term Support (STS) | You need servicing fixes while you prepare to
+    upgrade before support ends on December 17, 2026. |
+
+    | 6.1 | [6.1.8](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.8)
+    | Long Term Support (LTS) | You prefer a longer support period and don''t need
+    features introduced in 7.x. |
+
+    For current patch versions, support dates, target frameworks, and database compatibility,
+    see [SqlClient driver support lifecycle](https://learn.microsoft.com/en-us/sql/connect/ado-net/download-microsoft-sqlclient-data-provider/sqlclient-driver-support-lifecycle?view=sql-server-ver17).
+
+    ## Install the core package
+
+    Run the following command from the directory that contains your project file:
+
+    `dotnet add package Microsoft.Data.SqlClient`
+
+    The command selects the latest stable version that NuGet considers compatible
+    with the project. Because the package contains a .NET Standard 2.0 asset, NuGet
+    selects version 8.0.0 for a project that targets .NET 8 or .NET 9, and the application
+    fails at run time with `PlatformNotSupportedException`. For those projects, pin
+    version 7.1.2. To pin a version for repeatable builds, specify the version:
+
+    `dotnet add package Microsoft.Data.SqlClient --version <version>`
+
+    The command adds a package reference to your project file. For version 8.0.0,
+    the project file contains this line:
+
+    `<PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />`
+
+    If you also add `Microsoft.Data.SqlClient.Extensions.Azure`, i…'
+notes: 'This is a practical upgrade story with a clear reason to act now: supported
+  packages, new SQL features, and fewer security headaches. It also gives a good angle
+  for showing how Microsoft’s agentic tooling can assist a dependency migration without
+  derailing feature work.'
+area: Developer tooling (Visual Studio, the Azure SDKs, CLI, PowerShell, TypeScript)
+code_example_ideas:
+- Run the Azure SQL skill that migrates a sample .NET app and inspect the package
+  changes.
+- Show how to align `Microsoft.Data.SqlClient` family packages and rebuild for binding
+  redirect changes.
+- Verify the migration with a connection test against Azure SQL and a targeted smoke
+  test suite.
+article_path: content/posts/2026-12-21-pasate-ya-a-microsoft-data-sqlclient-la-migracion-practica-que-te-ahorra-problem.md
+pr_url: null
