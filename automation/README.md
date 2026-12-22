@@ -2,6 +2,39 @@
 
 El *ledger de temas* es la memoria persistente del pipeline de artículos asistido por IA de este blog. Es git-nativo: un fichero YAML pequeño por tema bajo `automation/topics/`, versionado junto al resto del repositorio.
 
+## Shared comment counts
+
+The existing [Pages workflow](../.github/workflows/github-pages.yml) captures public Discussions before each build and runs every four hours at minute 17 UTC. It uses only the built-in `GITHUB_TOKEN`, with `contents: read` and `discussions: read`. Access to the existing comments repository with the **Actions token remains unverified until the first Actions run**; local authentication does not prove that access.
+
+[The generator](scripts/generate_comment_counts.js) paginates all discussions in Announcements, all top-level comments and every comment's replies. It rejects HTTP/GraphQL errors, inaccessible repositories/categories, missing nodes, duplicate IDs/titles, stalled cursors, changing totals and incomplete pagination. Only successful capture atomically replaces `static/comment-counts.json`. Generation failure stops build, artifact upload and deployment, leaving the previously published site intact. There is no empty-data or stale-snapshot fallback in CI.
+
+[The JSON schema](comment-counts.schema.json) defines every field: version, repository, category, mapping, completeness, actual UTC capture timestamp and discussion IDs/titles with comment, reply and combined counts. Titles match the rendered `og:title` exactly (`article title | CODERTECTURA`), without trimming or substring searches. Only absence from a complete snapshot means zero. Counts are periodic, not live, and can lag the last successful scheduled publication; Giscus on article pages remains unchanged.
+
+Local previews work without credentials: a missing or invalid JSON response displays `-` (unavailable), never an invented zero. To optionally capture real data using an **already authenticated** GitHub CLI account, run this from the repository root in PowerShell:
+
+```powershell
+$previousToken = $env:GITHUB_TOKEN
+try {
+  $env:GITHUB_TOKEN = gh auth token --hostname github.com
+  if ($LASTEXITCODE -ne 0) { throw 'Existing GitHub CLI authentication is unavailable' }
+  node automation/scripts/generate_comment_counts.js
+  if ($LASTEXITCODE -ne 0) { throw 'Comment capture failed; do not publish this build' }
+} finally {
+  $env:GITHUB_TOKEN = $previousToken
+}
+```
+
+The token is captured in memory, never printed, embedded in JavaScript or saved in JSON. The generated snapshot is ignored by Git and Hugo serves it from the site root. Alternatively, once a successful deployment actually exposes the public snapshot, use that real file locally, retaining its capture timestamp; do not fabricate one. If Actions proves access is denied, keep publication blocked and investigate the returned permissions error. A separately authorized credential mechanism or moving the discussions would require a new scope decision; neither is configured here.
+
+Run the focused checks from the repository root:
+
+```powershell
+node --test tests/test_comment_counts.js tests/test_generate_comment_counts.js
+python -m unittest discover -s tests -p test_hugo_pages.py
+```
+
+The checks cover complete empty/nonempty captures, pagination, failure without partial output, exact title mapping, one JSON request per listing, unavailable states and preserved article comment anchors.
+
 ## Propósito
 
 El ledger cumple tres funciones:

@@ -9,14 +9,25 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: "17 */4 * * *"
 
 permissions:
   contents: read
+
+# Serialize the build and deploy together without cancelling an active run.
+# GitHub does not guarantee dispatch order; a new pending run replaces an older pending run.
+concurrency:
+  group: github-pages-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     name: Build and test Hugo site
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      discussions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +43,15 @@ jobs:
         with:
           hugo-version: latest
           extended: true
+
+      - name: Test comment counts
+        run: node --test tests/test_comment_counts.js tests/test_generate_comment_counts.js
+
+      - name: Generate complete comment snapshot
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node automation/scripts/generate_comment_counts.js
 
       - name: Build Hugo site
         run: hugo --gc --minify
@@ -53,9 +73,6 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
     permissions:
       contents: read
       pages: write

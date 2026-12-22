@@ -774,6 +774,7 @@ p {
 }
 
 .post-card__terms a,
+.post-card__comments,
 .term-list a,
 .post__meta span,
 .post__meta time,
@@ -789,6 +790,41 @@ p {
     padding: 0.24rem 0.48rem;
     text-decoration: none;
     text-transform: uppercase;
+}
+
+.post-card__comments {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.35rem;
+    text-decoration: none;
+}
+
+.post-card__comments:hover,
+.post-card__comments:focus-visible {
+    border-color: var(--border-strong);
+    color: var(--accent);
+}
+
+.post-card__comments i {
+    color: var(--accent-strong);
+}
+
+.post-card__comments [data-comment-count-value] {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: inherit;
+    letter-spacing: 0;
+    padding: 0;
+}
+
+.comment-count-transport {
+    height: 1px;
+    left: -10000px;
+    overflow: hidden;
+    position: absolute;
+    top: auto;
+    width: 1px;
 }
 
 .post__meta .category-badge {

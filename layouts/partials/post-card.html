@@ -13,6 +13,14 @@
         <div class="post-card__meta" aria-label="Metadatos">
             {{ with .Date }}<time datetime="{{ .Format `2006-01-02` }}">{{ .Format "2 Jan 2006" }}</time>{{ end }}
             {{ with .ReadingTime }}<span>{{ . }} min</span>{{ end }}
+            <a class="post-card__comments" href="{{ .RelPermalink }}#comments" data-comment-count
+                data-comment-state="pending" data-comment-title="{{ .Title }}"
+                data-comment-term="{{ printf `%s | %s` .Title site.Title }}"
+                data-comment-counts-url="{{ `comment-counts.json` | relURL }}"
+                aria-label="Cargando comentarios: {{ .Title }}">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                <span data-comment-count-value aria-live="polite" aria-atomic="true">...</span>
+            </a>
         </div>
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         <p>{{ .Summary | plainify | truncate 150 }}</p>
