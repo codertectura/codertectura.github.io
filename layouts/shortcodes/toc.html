@@ -1,0 +1,12 @@
+{{- /*
+  Table of contents for the current post, built from its ## and ### headings
+  (Hugo's markup.tableOfContents defaults). Usage: {{< toc >}} or
+  {{< toc title="En este artículo" >}}. Renders nothing if the page has no headings.
+*/ -}}
+{{- $title := or (.Get "title") "Contenido" -}}
+{{- with .Page.TableOfContents -}}
+<nav class="toc" aria-label="{{ $title }}">
+    <strong class="toc__title">{{ $title }}</strong>
+    {{ . }}
+</nav>
+{{- end -}}

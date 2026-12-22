@@ -124,5 +124,6 @@ Usa los shortcodes reutilizables de [`layouts/shortcodes/`](../layouts/shortcode
 | `gallery` | Cuadrícula de imágenes adaptable. Admite `images` o `src` separado por comas, `id` de front matter, `caption`, `alt`, `class` y `lightbox` (predeterminado `true`). |
 | `video` | Video adaptable: usa el reproductor nativo para `.mp4`, `.webm` y `.ogg`; otras fuentes usan un iframe. Admite `src` o `url`, `poster`, `title` o `caption`, `class`, `ratio` (predeterminado `16 / 9`) y `referrerpolicy`. |
 | `responsive-embed` | Iframe adaptable. Admite `src` o `url`, `title` o `caption`, `ratio` (predeterminado `16 / 9`), `allow`, `referrerpolicy`, `style` y `class`; sin `src`, envuelve el contenido interior. |
+| `toc` | Tabla de contenidos del artículo, generada a partir de sus encabezados `##` y `###`. Admite `title` (predeterminado `Contenido`). Colócala justo después de `<!-- more -->` para que no aparezca en el resumen. |
 
 `notice`, `callout` y `republished` comparten estilos en [`assets/css/main.css`](../assets/css/main.css); `type` cambia el color de acento. Evita los estilos en línea en los artículos. Los enlaces externos usan actualmente etiquetas `<a>` con `target="_blank"` y `rel="noopener noreferrer"`.
