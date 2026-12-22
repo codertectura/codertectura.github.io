@@ -1,5 +1,5 @@
 ---
-title: 'Azure Cosmos DB con Aspire: del emulador al AppHost (parte 2)'
+title: 'Azure Cosmos DB con Aspire: del emulador al AppHost'
 date: '2026-11-02T10:51:45.8644598+01:00'
 draft: false
 slug: azure-cosmos-db-con-aspire-del-emulador-al-apphost
