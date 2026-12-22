@@ -1425,6 +1425,41 @@ body.is-lightbox-open {
 }
 
 /* ============================================
+   COMPONENTS - TABLE OF CONTENTS
+   ============================================ */
+
+.toc {
+    background: linear-gradient(145deg, rgba(94, 234, 212, 0.08), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(94, 234, 212, 0.24);
+    border-left: 0.36rem solid var(--accent);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+    color: var(--muted-strong);
+    margin: 1.6rem 0;
+    padding: 1rem 1.15rem;
+}
+
+.toc__title {
+    color: var(--text);
+    display: block;
+    margin-bottom: 0.45rem;
+}
+
+.toc nav > ul,
+.toc ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+
+.toc ul ul {
+    padding-left: 1.1rem;
+}
+
+.toc li {
+    margin: 0.25rem 0;
+}
+
+/* ============================================
    COMPONENTS - EMBEDS
    ============================================ */
 
