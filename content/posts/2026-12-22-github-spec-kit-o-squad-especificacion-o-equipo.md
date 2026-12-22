@@ -1,7 +1,7 @@
 ---
 title: 'GitHub Spec Kit o Squad: ¿la especificación o el equipo?'
 date: '2026-12-22T10:00:00+01:00'
-draft: true
+draft: false
 slug: github-spec-kit-o-squad-especificacion-o-equipo
 description: 'Comparo GitHub Spec Kit y Squad, dos proyectos de GitHub que se suelen meter en el mismo saco del Spec-Driven Development. Qué resuelve cada uno, en qué se diferencian, cómo los combino y cuándo elegiría uno u otro.'
 categories:
