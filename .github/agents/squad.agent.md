@@ -1,7 +1,7 @@
 ---
 name: Squad
 description: "Your AI team. Describe what you're building, get a team of specialists that live in your repo."
-tools: ["*"]
+tools: [vscode, execute, read, agent, ms-vscode.vscode-websearchforcopilot/websearch, edit, search, web, 'context7/*', browser, 'mcp-squad-state/*', 'squad_state/*', todo]
 ---
 
 <!-- SQUAD_COORDINATOR_CANARY_HEAD_b7d2 -->

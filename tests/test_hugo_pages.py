@@ -15,6 +15,7 @@ BASE_URL = "https://codertectura.github.io/"
 PREFIX = "/"
 OLD_PROJECT_PATH = "CODERTECTURA-Blog"
 HUGO = shutil.which("hugo") or str(ROOT / ".tools" / "hugo" / "hugo.exe")
+NODE = shutil.which("node")
 
 
 class ArticleImageTests(unittest.TestCase):
@@ -52,6 +53,56 @@ class UrlCollector(HTMLParser):
         if tag == "link" and attributes.get("rel") == "canonical":
             self.canonicals.append(attributes.get("href"))
         self.urls.extend(re.findall(r"url\(\s*['\"]?([^)'\"]+)", attributes.get("style", "")))
+
+
+class PostCardCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cards = []
+        self.current = None
+        self.reading_title = False
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        classes = attributes.get("class", "").split()
+        if tag == "article" and "post-card" in classes:
+            self.current = {"title": "", "term": None, "comment_title": None, "href": None, "icon": False, "count": False}
+            self.cards.append(self.current)
+            return
+        if not self.current:
+            return
+        if tag == "h2":
+            self.reading_title = True
+        elif tag == "a" and "post-card__comments" in classes:
+            self.current["term"] = attributes.get("data-comment-term")
+            self.current["comment_title"] = attributes.get("data-comment-title")
+            self.current["href"] = attributes.get("href")
+        elif tag == "i" and "fa-comments" in classes:
+            self.current["icon"] = True
+        elif tag == "span" and "data-comment-count-value" in attributes:
+            self.current["count"] = True
+
+    def handle_data(self, data):
+        if self.current and self.reading_title:
+            self.current["title"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "h2":
+            self.reading_title = False
+        elif tag == "article":
+            self.current = None
+
+
+@unittest.skipUnless(NODE, "Node.js executable not available")
+class CommentCountBehaviorTests(unittest.TestCase):
+    def test_javascript_behavior(self):
+        result = subprocess.run(
+            [NODE, "--test", str(ROOT / "tests" / "test_comment_counts.js")],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 @unittest.skipUnless(Path(HUGO).is_file(), "Hugo executable not available")
@@ -115,6 +166,24 @@ class GitHubPagesBuildTests(unittest.TestCase):
         video_path = "images/2022-11-17-propulsion-lab-4-dublin/bracito.mp4"
         self.assertIn(PREFIX + video_path, video.urls)
         self.assertTrue((self.site / video_path).is_file())
+
+    def test_comment_counts_render_with_giscus_mapping_on_home_and_posts(self):
+        for page in (self.site / "index.html", self.site / "posts" / "index.html"):
+            markup = page.read_text(encoding="utf-8")
+            parser = PostCardCollector()
+            parser.feed(markup)
+            self.assertTrue(parser.cards, f"No article cards rendered in {page}")
+            self.assertIn("comment-counts.", markup)
+
+            for card in parser.cards:
+                self.assertEqual(card["term"], f"{card['title']} | CODERTECTURA")
+                self.assertEqual(card["comment_title"], card["title"])
+                self.assertTrue(card["href"].endswith("#comments"))
+                self.assertTrue(card["icon"])
+                self.assertTrue(card["count"])
+
+        article = (self.site / "posts" / "aop-parte-1" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(article, r"\bid=(?:\"comments\"|comments)(?:\s|>)")
 
     def test_legacy_links_aliases_search_and_feeds(self):
         article = self.parse(self.site / "posts" / "pages-migration-check" / "index.html")

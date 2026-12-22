@@ -11,6 +11,8 @@ public-hugo-preview/
 resources/
 .hugo_build.lock
 assets/css/*.tmp
+/static/comment-counts.json
+/static/.comment-counts-*/
 
 # Share the Graphify graph, not its local build artifacts
 /graphify-out/*

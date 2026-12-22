@@ -8,3 +8,9 @@
 <script defer src="{{ $searchJs.RelPermalink }}" integrity="{{ $searchJs.Data.Integrity }}"></script>
 {{ end }}
 {{ end }}
+{{ if or .IsHome (eq .Section "posts") }}
+{{ with resources.Get "js/comment-counts.js" }}
+{{ $commentCounts := . | minify | fingerprint }}
+<script defer src="{{ $commentCounts.RelPermalink }}" integrity="{{ $commentCounts.Data.Integrity }}"></script>
+{{ end }}
+{{ end }}

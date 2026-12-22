@@ -1,0 +1,79 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "CODERTECTURA complete comment snapshot",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schemaVersion",
+        "repository",
+        "categoryId",
+        "mapping",
+        "complete",
+        "capturedAt",
+        "discussions"
+    ],
+    "properties": {
+        "schemaVersion": {
+            "const": 1
+        },
+        "repository": {
+            "const": "codertectura/codertectura.github.io-comments"
+        },
+        "categoryId": {
+            "const": "DIC_kwDOKn145M4CameH"
+        },
+        "mapping": {
+            "const": "og:title"
+        },
+        "complete": {
+            "const": true
+        },
+        "capturedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$",
+            "description": "Actual UTC completion time of a successful API capture, not a build or commit date."
+        },
+        "discussions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "id",
+                    "title",
+                    "comments",
+                    "replies",
+                    "total"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Exact discussion title; matched to the article og:title without normalization."
+                    },
+                    "comments": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                    },
+                    "replies": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                    },
+                    "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                    }
+                }
+            },
+            "description": "All discussions in the configured category. IDs and titles must each be unique; total must equal comments plus replies. Generator and client enforce these cross-field constraints."
+        }
+    }
+}
