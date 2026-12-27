@@ -35,6 +35,24 @@ python -m unittest discover -s tests -p test_hugo_pages.py
 
 The checks cover complete empty/nonempty captures, pagination, failure without partial output, exact title mapping, one JSON request per listing, unavailable states and preserved article comment anchors.
 
+## News page
+
+The [news page](../layouts/_default/news.html) (`/noticias/`) lists what the feeds in [rss-feeds.yaml](rss-feeds.yaml) published during the last 90 days. [fetch_news.py](scripts/fetch_news.py) builds `static/news.json`, and [the `news-update` workflow](../.github/workflows/news-update.yml) runs it daily, commits the file to `main` without a pull request and starts the Pages deployment. It needs no secrets besides the built-in `GITHUB_TOKEN`.
+
+- **History**: most feeds expose only their latest entries, so each run adds to the stored file and drops entries older than 90 days. Do not delete the file: that history cannot be fetched again.
+- **Duplicates**: entries with the same address (ignoring tracking parameters), or with the same title published within three days, become one article.
+- **Excluded**: forum messages and replies, entries without a date and entries dated in the future.
+- **Images**: taken from the feed, or else from the social preview tag of the article page. They are linked, never copied. Sites that refuse the request get the generic cover.
+- **Tags**: the categories in the feed, or else the area names from the catalog. Add a label to `AREA_LABELS` in the script when you add an area.
+
+Run it from the repository root. It needs network access and no credentials:
+
+```powershell
+python automation/scripts/fetch_news.py
+python automation/scripts/fetch_news.py --dry-run
+python -m pytest -q tests/test_fetch_news.py
+```
+
 ## Propósito
 
 El ledger cumple tres funciones:
