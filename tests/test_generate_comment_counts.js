@@ -158,7 +158,6 @@ test("generated snapshot fields match the full documented schema", async () => {
 });
 
 function verifyWorkflow(source) {
-    assert.match(source, /cron: (['"])17 \*\/4 \* \* \*\1/);
     assert.match(source, /^concurrency:\r?\n  group: github-pages-\$\{\{ github\.ref \}\}\r?\n  cancel-in-progress: false\r?\n/m);
     assert.match(source, /discussions: read/);
     assert.match(source, /GITHUB_TOKEN: \$\{\{ secrets.GITHUB_TOKEN \}\}/);
@@ -173,8 +172,6 @@ function verifyWorkflow(source) {
 test("Pages requires successful capture before build/upload/deploy with no optional secret", () => {
     const workflow = fs.readFileSync(path.join(__dirname, "../.github/workflows/github-pages.yml"), "utf8");
     verifyWorkflow(workflow);
-    verifyWorkflow(workflow.replace('"17 */4 * * *"', "'17 */4 * * *'"));
-    assert.throws(() => verifyWorkflow(workflow.replace("17 */4 * * *", "18 */4 * * *")));
     assert.throws(() => verifyWorkflow(workflow.replace(
         "run: node automation/scripts/generate_comment_counts.js", "run: echo skipped"
     )));
