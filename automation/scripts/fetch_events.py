@@ -123,7 +123,18 @@ def find_image(slug: str, website: str) -> str | None:
     return "" if image and "favicon" in image.lower() else image
 
 
-def add_details(selected: dict[str, list[dict]], stored: dict[str, list[dict]], speaker: str) -> None:
+def link_talks(talks: list[dict], stored: list[dict], sessions: list[dict]) -> list[dict]:
+    """Add the link of each talk by title: the stored one, or else its Sessionize page."""
+    urls = {talk["title"].casefold(): talk["url"] for talk in stored if talk.get("url")}
+    for session in sessions:
+        if session["sessionUrl"].startswith("https://"):
+            urls.setdefault(" ".join(session["title"].split()).casefold(), session["sessionUrl"])
+    return [{**talk, "url": urls.get(talk["title"].casefold(), "")} for talk in talks]
+
+
+def add_details(
+    selected: dict[str, list[dict]], stored: dict[str, list[dict]], speaker: str, sessions: list[dict]
+) -> None:
     """Fill ``image`` and ``talks``, keeping the stored values when a site does not provide them."""
     known = {item["name"]: item for group in stored.values() for item in group}
     for item in [*selected["upcoming"], *selected["recent"]]:
@@ -131,7 +142,8 @@ def add_details(selected: dict[str, list[dict]], stored: dict[str, list[dict]], 
         slug = event_slug(item["name"])
         image = find_image(slug, item["url"])
         item["image"] = previous.get("image", "") if image is None else image
-        item["talks"] = find_talks(slug, speaker) or previous.get("talks", [])
+        known_talks = previous.get("talks", [])
+        item["talks"] = link_talks(find_talks(slug, speaker) or known_talks, known_talks, sessions)
 
 
 def main() -> int:
@@ -152,7 +164,7 @@ def main() -> int:
         return 1
 
     stored = json.loads(OUTPUT_FILE.read_text(encoding="utf-8")) if OUTPUT_FILE.exists() else {}
-    add_details(selected, stored, speaker)
+    add_details(selected, stored, speaker, profile["sessions"])
     OUTPUT_FILE.parent.mkdir(exist_ok=True)
     content = json.dumps(selected, ensure_ascii=False, indent=2) + "\n"
     OUTPUT_FILE.write_text(content, encoding="utf-8", newline="\n")

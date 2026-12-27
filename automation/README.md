@@ -68,7 +68,9 @@ If you reset the address in Sessionize, run the command again.
 - **Talks**: the speaker API does not link talks to events. The script reads the public schedule that Sessionize hosts for each event (`https://<event>.sessionize.com`) and selects the talks by speaker name. That source is undocumented, and its address is derived from the event name. If the organizer has not published it, the card shows no talk.
 - **Images**: each run takes the event banner from Sessionize, or else the social preview tag of the event website. They are linked, never copied. A favicon or a missing image gets the generic cover.
 - **Stored values**: if a site stops providing the talks or does not answer, the event keeps the stored ones.
-- **Source of truth**: each run replaces the file, so fix a wrong event in Sessionize, not in the file.
+- **Links**: each card and talk title opens the Sessionize page of the talk, found by title among the sessions of the speaker API. To use another address, such as the recording, change the `url` of the talk in `data/events.json`: the daily run keeps it. Without a talk page, the card opens the event website.
+- **Manual talks**: when an event has no public schedule, add its `talks` to `data/events.json` by hand. Each talk needs `title` and `summary`, and accepts its own `date` and `image`. The daily run keeps them until a schedule with your talks appears. The page shows one card per talk.
+- **Source of truth**: each run overwrites everything except those manual talks and the talk links, so fix a wrong name, date, place or link in Sessionize, not in the file.
 - **Failures**: if Sessionize does not answer or returns no events, the run fails and the stored file stays.
 
 To run it locally, set the same variable first. Then run these commands from the repository root:
