@@ -30,11 +30,12 @@
 name: ai-article-weekly
 
 on:
-  # Lunes 06:00 UTC. Cambia la cadencia aquí si hace falta.
   schedule:
-    - cron: "0 6 * * 1"
-  # Disparo manual. dry_run=false por defecto: descubre, abre PRs y escribe
-  # el ledger. Usa dry_run=true sólo para previsualizar candidatos.
+    # Every Monday at 00:00, Europe/Madrid time.
+    - cron: "0 0 * * 1"
+      timezone: "Europe/Madrid"
+  # Manual trigger. dry_run=false by default: discovers, opens PRs and writes
+  # the ledger. Use dry_run=true only to preview candidates.
   workflow_dispatch:
     inputs:
       focus:
