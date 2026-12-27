@@ -4,11 +4,11 @@ El *ledger de temas* es la memoria persistente del pipeline de artículos asisti
 
 ## Shared comment counts
 
-The existing [Pages workflow](../.github/workflows/github-pages.yml) captures public Discussions before each build and runs every four hours at minute 17 UTC. It uses only the built-in `GITHUB_TOKEN`, with `contents: read` and `discussions: read`. Access to the existing comments repository with the **Actions token remains unverified until the first Actions run**; local authentication does not prove that access.
+The existing [Pages workflow](../.github/workflows/github-pages.yml) captures public Discussions before each build. It has no schedule of its own: it runs on pushes and pull requests to `main`, on manual dispatch, and when [the `news-update` workflow](../.github/workflows/news-update.yml) starts it after committing new news. Pull request runs do not deploy. It uses only the built-in `GITHUB_TOKEN`, with `contents: read` and `discussions: read`. Access to the existing comments repository with the **Actions token remains unverified until the first Actions run**; local authentication does not prove that access.
 
 [The generator](scripts/generate_comment_counts.js) paginates all discussions in Announcements, all top-level comments and every comment's replies. It rejects HTTP/GraphQL errors, inaccessible repositories/categories, missing nodes, duplicate IDs/titles, stalled cursors, changing totals and incomplete pagination. Only successful capture atomically replaces `static/comment-counts.json`. Generation failure stops build, artifact upload and deployment, leaving the previously published site intact. There is no empty-data or stale-snapshot fallback in CI.
 
-[The JSON schema](comment-counts.schema.json) defines every field: version, repository, category, mapping, completeness, actual UTC capture timestamp and discussion IDs/titles with comment, reply and combined counts. Titles match the rendered `og:title` exactly (`article title | CODERTECTURA`), without trimming or substring searches. Only absence from a complete snapshot means zero. Counts are periodic, not live, and can lag the last successful scheduled publication; Giscus on article pages remains unchanged.
+[The JSON schema](comment-counts.schema.json) defines every field: version, repository, category, mapping, completeness, actual UTC capture timestamp and discussion IDs/titles with comment, reply and combined counts. Titles match the rendered `og:title` exactly (`article title | CODERTECTURA`), without trimming or substring searches. Only absence from a complete snapshot means zero. Counts are a snapshot taken at publication, not live, and can be out of date: a new comment does not trigger a publication, and no scheduled refresh exists. This staleness is accepted. The daily news update normally publishes a fresh snapshot, except on days without new news; run the Pages workflow by hand to refresh the counts sooner. Giscus on article pages remains unchanged.
 
 Local previews work without credentials: a missing or invalid JSON response displays `-` (unavailable), never an invented zero. To optionally capture real data using an **already authenticated** GitHub CLI account, run this from the repository root in PowerShell:
 
@@ -34,6 +34,24 @@ python -m unittest discover -s tests -p test_hugo_pages.py
 ```
 
 The checks cover complete empty/nonempty captures, pagination, failure without partial output, exact title mapping, one JSON request per listing, unavailable states and preserved article comment anchors.
+
+## News page
+
+The [news page](../layouts/_default/news.html) (`/noticias/`) lists what the feeds in [rss-feeds.yaml](rss-feeds.yaml) published during the last 90 days. [fetch_news.py](scripts/fetch_news.py) builds `static/news.json`, and [the `news-update` workflow](../.github/workflows/news-update.yml) runs it daily, commits the file to `main` without a pull request and starts the Pages deployment. It needs no secrets besides the built-in `GITHUB_TOKEN`.
+
+- **History**: most feeds expose only their latest entries, so each run adds to the stored file and drops entries older than 90 days. Do not delete the file: that history cannot be fetched again.
+- **Duplicates**: entries with the same address (ignoring tracking parameters), or with the same title published within three days, become one article.
+- **Excluded**: forum messages and replies, entries without a date and entries dated in the future.
+- **Images**: taken from the feed, or else from the social preview tag of the article page. They are linked, never copied. Sites that refuse the request get the generic cover.
+- **Tags**: the categories in the feed, or else the area names from the catalog. Add a label to `AREA_LABELS` in the script when you add an area.
+
+Run it from the repository root. It needs network access and no credentials:
+
+```powershell
+python automation/scripts/fetch_news.py
+python automation/scripts/fetch_news.py --dry-run
+python -m pytest -q tests/test_fetch_news.py
+```
 
 ## Propósito
 

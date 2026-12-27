@@ -8,6 +8,12 @@
 <script defer src="{{ $searchJs.RelPermalink }}" integrity="{{ $searchJs.Data.Integrity }}"></script>
 {{ end }}
 {{ end }}
+{{ if eq .Layout "news" }}
+{{ with resources.Get "js/news.js" }}
+{{ $newsJs := . | minify | fingerprint }}
+<script defer src="{{ $newsJs.RelPermalink }}" integrity="{{ $newsJs.Data.Integrity }}"></script>
+{{ end }}
+{{ end }}
 {{ if or .IsHome (eq .Section "posts") }}
 {{ with resources.Get "js/comment-counts.js" }}
 {{ $commentCounts := . | minify | fingerprint }}

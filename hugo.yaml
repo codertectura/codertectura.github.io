@@ -67,6 +67,9 @@ menus:
     - name: "Posts"
       pageRef: "/posts"
       weight: 20
+    - name: "Noticias"
+      pageRef: "/news"
+      weight: 25
     - name: "Categorías"
       pageRef: "/categories"
       weight: 30

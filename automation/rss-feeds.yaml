@@ -2,6 +2,14 @@
   feeds:
     - https://blogs.microsoft.com/feed
     - https://devblogs.microsoft.com/landing
+    - https://devblogs.microsoft.com/feed/
+    - https://news.microsoft.com/source/feed/
+    - https://www.microsoft.com/research/feed/
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Community
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Community?interaction.style=blog&feeds.replies=false
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=DrivingAdoption&interaction.style=blog&feeds.replies=false
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=mvp&interaction.style=blog&feeds.replies=false
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=MicrosoftforNonprofits&interaction.style=blog&feeds.replies=false
 
 - area: azure-platform
   feeds:
@@ -9,13 +17,14 @@
     - https://www.microsoft.com/releasecommunications/api/v2/azure/rss
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=Azure
     - https://devblogs.microsoft.com/all-things-azure/feed/
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=Azure&interaction.style=blog&feeds.replies=false
+    - https://devblogs.microsoft.com/azuregov/feed/
 
 - area: azure-infrastructure
   feeds:
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureInfrastructureBlog
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureCompute
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureNetworkingBlog
-    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureArcBlog
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureMigrationBlog
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=ITOpsTalkBlog
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureStorageBlog
@@ -30,13 +39,13 @@
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=FinOpsBlog
     - https://devblogs.microsoft.com/aspire/feed/
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=IntegrationsonAzureBlog
+    - https://devblogs.microsoft.com/microsoft-frontier-company-engineering/feed/
 
 - area: azure-data
   feeds:
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureDataBlog
     - https://devblogs.microsoft.com/azure-sql/feed/
     - https://devblogs.microsoft.com/cosmosdb/feed/
-    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=ADforPostgreSQL
     - https://community.fabric.microsoft.com/t5/s/rss/board?board.id=fbc_fabricupdatesblogs
     - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=SQLServer
 
@@ -48,9 +57,11 @@
     - https://devblogs.microsoft.com/typescript/feed/
     - https://devblogs.microsoft.com/powershell/feed/
     - https://devblogs.microsoft.com/commandline/feed/
-    - https://devblogs.microsoft.com/cppblog/feed/
-    - https://devblogs.microsoft.com/java/feed/
     - https://code.visualstudio.com/feed.xml
+    - https://devblogs.microsoft.com/dotnet/category/ai/feed
+    - https://devblogs.microsoft.com/dotnet/category/aspnet/feed/
+    - https://devblogs.microsoft.com/dotnet/category/nuget/feed/
+    - https://devblogs.microsoft.com/dotnet/category/aspire/feed
 
 - area: devops-and-github
   feeds:
@@ -62,22 +73,19 @@
   feeds:
     - https://www.microsoft.com/en-us/security/blog/feed/
     - https://damienbod.com/feed/
-
-- area: windows-engineering
-  feeds:
-    - https://devblogs.microsoft.com/oldnewthing/feed/
-    - https://devblogs.microsoft.com/insidemsix/feed/
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=microsoft-security&interaction.style=blog&feeds.replies=false
 
 - area: business-applications
   feeds:
     - https://devblogs.microsoft.com/microsoft365dev/feed/
     - https://www.microsoft.com/en-us/power-platform/blog/feed/
-    - https://www.microsoft.com/en-us/dynamics-365/blog/feed/
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=microsoft-copilot&interaction.style=blog&feeds.replies=false
 
 - area: ai-platform
   feeds:
     - https://devblogs.microsoft.com/foundry/feed/
     - https://devblogs.microsoft.com/agent-framework/feed/
+    - https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=azure-ai-foundry&interaction.style=blog&feeds.replies=false
 
 - area: community-dotnet
   feeds:

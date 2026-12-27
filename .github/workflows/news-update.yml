@@ -1,0 +1,57 @@
+# Daily capture of the feeds in automation/rss-feeds.yaml into static/news.json,
+# committed straight to main (no pull request).
+name: news-update
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit static/news.json
+  actions: write # start the Pages deployment
+
+concurrency:
+  group: news-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update news
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check --no-input -r automation/scripts/requirements.txt
+
+      - name: Fetch feeds
+        run: python automation/scripts/fetch_news.py
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- static/news.json
+          if git diff --cached --quiet; then
+            echo "No news changes."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore - content: update news feed"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with GITHUB_TOKEN does not trigger the Pages workflow.
+          gh workflow run github-pages.yml --ref main
