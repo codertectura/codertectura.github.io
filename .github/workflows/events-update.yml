@@ -1,0 +1,59 @@
+# Daily capture of the Sessionize speaker events into data/events.json,
+# committed straight to main (no pull request).
+name: events-update
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit data/events.json
+  actions: write # start the Pages deployment
+
+concurrency:
+  group: events-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update events
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check --no-input -r automation/scripts/requirements.txt
+
+      - name: Fetch events
+        env:
+          SESSIONIZE_API_URL: ${{ secrets.SESSIONIZE_API_URL }}
+        run: python automation/scripts/fetch_events.py
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- data/events.json
+          if git diff --cached --quiet; then
+            echo "No event changes."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore - content: update events"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with GITHUB_TOKEN does not trigger the Pages workflow.
+          gh workflow run github-pages.yml --ref main

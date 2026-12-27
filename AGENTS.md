@@ -85,6 +85,7 @@ The scripts in `automation/scripts/` run the AI-assisted article pipeline. They 
 | `python automation/scripts/refresh_cover_prompt.py` | Generates a new cover prompt for an existing draft. | `AOAI_ENDPOINT`, `AOAI_TOKEN`, `ARTICLE_PATH` |
 | `python automation/scripts/topic_ledger.py update --topic-file <file> --status <status>` | Moves a topic in the ledger to a new status. Other subcommands: `stage-review`, `prepare-build`. | None |
 | `python automation/scripts/fetch_news.py` | Updates `static/news.json`, the data of the news page, from the RSS feeds. `--dry-run` writes nothing. | None |
+| `python automation/scripts/fetch_events.py` | Updates `data/events.json`, the data of the events page, from Sessionize. | `SESSIONIZE_API_URL` |
 | `node automation/scripts/generate_comment_counts.js` | Writes `static/comment-counts.json` from GitHub Discussions, and only after a complete capture. | `GITHUB_TOKEN` |
 
 ### Azure authentication

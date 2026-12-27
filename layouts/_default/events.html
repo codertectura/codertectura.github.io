@@ -1,0 +1,55 @@
+{{ define "main" }}
+<header class="page-header">
+    <p class="eyebrow">CODERTECTURA</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+</header>
+
+{{ $events := hugo.Data.events }}
+{{ $groups := slice
+    (dict "id" "upcoming-events" "title" "Próximos" "items" $events.upcoming)
+    (dict "id" "recent-events" "title" "Recientes" "items" $events.recent)
+}}
+{{ range $groups }}
+{{ if .items }}
+<section class="section" aria-labelledby="{{ .id }}">
+    <h2 id="{{ .id }}">{{ .title }}</h2>
+    <div class="post-grid">
+        {{ range .items }}
+        <article class="post-card event-card">
+            <a class="post-card__media" {{ with .url }}href="{{ . }}" target="_blank" rel="noopener noreferrer" {{ end }}
+                tabindex="-1" aria-hidden="true">
+                {{ with .image }}
+                <img class="post-card__image" src="{{ . }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                {{ else }}
+                <span class="news-card__placeholder"><i class="fa-solid fa-person-chalkboard"></i></span>
+                {{ end }}
+            </a>
+            <div class="post-card__body">
+                <div class="post-card__meta">
+                    <time datetime="{{ .start }}">{{ time.Format ":date_long" .start }}</time>
+                    {{ if ne .start .end }}– <time datetime="{{ .end }}">{{ time.Format ":date_long" .end }}</time>{{ end }}
+                </div>
+                <h3>
+                    {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+                    {{ else }}{{ .name }}{{ end }}
+                </h3>
+                {{ with .location }}<p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ . }}</p>{{ end }}
+                {{ range .talks }}
+                <div class="event-card__talk">
+                    <h4>{{ .title }}</h4>
+                    {{ with .summary }}<p class="news-card__summary">{{ . }}</p>{{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </article>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
+{{ end }}
+
+{{ if not (or $events.upcoming $events.recent) }}
+<p class="section">No hay eventos en los últimos seis meses.</p>
+{{ end }}
+{{ end }}

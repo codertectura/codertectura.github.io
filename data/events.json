@@ -1,0 +1,78 @@
+{
+  "upcoming": [],
+  "recent": [
+    {
+      "name": "Azure Cloud Lab 2026",
+      "start": "2026-11-30",
+      "end": "2026-12-04",
+      "location": "",
+      "url": "https://www.azurecloudlab.net/",
+      "image": "",
+      "talks": []
+    },
+    {
+      "name": "Dev Days Students | Madrid",
+      "start": "2026-11-06",
+      "end": "2026-11-06",
+      "location": "Madrid, Spain",
+      "url": "https://githubcopilotdevdaysmadrid.techriders.es/",
+      "image": "https://githubcopilotdevdaysmadrid.techriders.es/img/events/2026-11-06/gallery/1600/evento-01.webp",
+      "talks": []
+    },
+    {
+      "name": "DataSaturday Madrid 2026 (SQLSatMadrid)",
+      "start": "2026-11-05",
+      "end": "2026-11-07",
+      "location": "Madrid, Spain",
+      "url": "",
+      "image": "https://cdn.sessionize.com/image/a271-1140o400o3-wTwMC6WhHAhZ5Dkads3BZa.png",
+      "talks": [
+        {
+          "title": "De modelos a IA gobernada: AI Gateways con Azure API Management, Microsoft Foundry y Databricks",
+          "summary": "Construir una aplicación con Inteligencia Artificial puede ser relativamente sencillo. El verdadero reto aparece cuando queremos llevarla a un entorno empresarial y necesitamos controlar quién accede a los modelos, controlar el consumo, observar su comportamiento, evaluar sus respuestas y aplicar…"
+        },
+        {
+          "title": "Los usuarios ya escribieron tus tests: datasets de evaluación continua a partir de trazas de agentes",
+          "summary": "Evaluar agentes de Inteligencia Artificial Generativa con datasets inventados o sintéticos tiene un límite: nunca se parecen del todo a lo que los usuarios reales hacen en producción. En esta charla exploraremos cómo cerrar el ciclo de observabilidad en agentes construidos sobre Microsoft Foundry…"
+        }
+      ]
+    },
+    {
+      "name": "Azure Tour 2026 - Zaragoza",
+      "start": "2026-10-17",
+      "end": "2026-10-17",
+      "location": "Zaragoza, Spain",
+      "url": "https://globalazure.es",
+      "image": "https://cdn.sessionize.com/image/7840-1140o400o3-Bhg8Xt8jswsEgptEqu1Kj4.png",
+      "talks": [
+        {
+          "title": "Squad Gateway: resiliencia regional, control de consumo y failover inteligente para inferencia de IA",
+          "summary": "En esta charla, un Squad muestra cómo diseñar una capa de acceso inteligente para inferencia de IA con Azure API Management (APIM) y Microsoft Foundry, integrando resiliencia regional, seguridad y observabilidad en una sola solución. Se presenta una arquitectura en la que APIM actúa como puerta de…"
+        }
+      ]
+    },
+    {
+      "name": "Bizz Summit ES 2026",
+      "start": "2026-10-02",
+      "end": "2026-10-03",
+      "location": "Madrid, Spain",
+      "url": "https://bizzsummit.es",
+      "image": "https://cdn.sessionize.com/image/81e3-1140o400o3-aukkBgLfLq43RFJtgUByWN.png",
+      "talks": [
+        {
+          "title": "Extender Copilot Cowork con plugins y MCP: skills, conectores",
+          "summary": "En esta charla veremos cómo extender Microsoft 365 Copilot Cowork mediante plugins que combinan Skills y Connectors, conectándolos con servidores MCP para consumir herramientas, APIs y sistemas empresariales. A través de una demo práctica, construiremos un plugin para Cowork con una SKILL.md que…"
+        }
+      ]
+    },
+    {
+      "name": "Tenerife Summer Sessions 2026",
+      "start": "2026-07-04",
+      "end": "2026-07-04",
+      "location": "",
+      "url": "https://www.youtube.com/@GuarandingaTECH",
+      "image": "https://cdn.sessionize.com/image/3cb1-1140o400o3-hfJJmhKYmQbbKpUMmkVjzm.png",
+      "talks": []
+    }
+  ]
+}

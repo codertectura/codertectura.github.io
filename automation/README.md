@@ -53,6 +53,31 @@ python automation/scripts/fetch_news.py --dry-run
 python -m pytest -q tests/test_fetch_news.py
 ```
 
+## Events page
+
+The [events page](../layouts/_default/events.html) (`/eventos/`) lists the upcoming speaking engagements and those of the last six months. [fetch_events.py](scripts/fetch_events.py) builds `data/events.json` from the Sessionize speaker JSON API, and [the `events-update` workflow](../.github/workflows/events-update.yml) runs it daily, commits the file to `main` without a pull request and starts the Pages deployment.
+
+The workflow needs the `SESSIONIZE_API_URL` Actions secret. Its value is the address shown under **Simple JSON API** in the **Embed** page of the Sessionize speaker account. Sessionize treats that address as secret, so do not commit it. The following command asks for the value and stores it:
+
+```powershell
+gh secret set SESSIONIZE_API_URL
+```
+
+If you reset the address in Sessionize, run the command again.
+
+- **Talks**: the speaker API does not link talks to events. The script reads the public schedule that Sessionize hosts for each event (`https://<event>.sessionize.com`) and selects the talks by speaker name. That source is undocumented, and its address is derived from the event name. If the organizer has not published it, the card shows no talk.
+- **Images**: each run takes the event banner from Sessionize, or else the social preview tag of the event website. They are linked, never copied. A favicon or a missing image gets the generic cover.
+- **Stored values**: if a site stops providing the talks or does not answer, the event keeps the stored ones.
+- **Source of truth**: each run replaces the file, so fix a wrong event in Sessionize, not in the file.
+- **Failures**: if Sessionize does not answer or returns no events, the run fails and the stored file stays.
+
+To run it locally, set the same variable first. Then run these commands from the repository root:
+
+```powershell
+python automation/scripts/fetch_events.py
+python -m pytest -q tests/test_fetch_events.py
+```
+
 ## Propósito
 
 El ledger cumple tres funciones:
