@@ -1,0 +1,16 @@
+{{- /*
+  Main section titles of an article: the top level it actually uses, without
+  subsections. Call with .Fragments.Headings. Hugo fills skipped levels with
+  empty headings (no ID), so those are replaced by their children.
+*/ -}}
+{{- $found := slice -}}
+{{- range . -}}
+    {{- if .ID -}}
+        {{- $found = $found | append . -}}
+    {{- else -}}
+        {{- range partial "main-headings.html" .Headings -}}
+            {{- $found = $found | append . -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $found -}}

@@ -25,6 +25,19 @@
     <div class="post__layout{{ if ne .Section `posts` }} post__layout--page{{ end }}">
         {{ if eq .Section `posts` }}
         <aside class="post__aside" aria-label="Información del artículo" data-reveal>
+            {{ $headings := partial "main-headings.html" .Fragments.Headings }}
+            {{ if ge (len $headings) 2 }}
+            <div class="post-toc">
+                <span class="post-toc__title">En este artículo</span>
+                <nav aria-label="Índice del artículo">
+                    <ul>
+                        {{ range $headings }}
+                        <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>
+                        {{ end }}
+                    </ul>
+                </nav>
+            </div>
+            {{ end }}
             <a class="back-link" href="{{ relURL `posts/` }}">← Todos los posts</a>
             {{ with .GetTerms "categories" }}
             <div class="term-list" aria-label="Categorías">

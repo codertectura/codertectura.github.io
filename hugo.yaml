@@ -64,12 +64,15 @@ menus:
     - name: "Inicio"
       pageRef: "/"
       weight: 10
-    - name: "Posts"
+    - name: "Artículos"
       pageRef: "/posts"
       weight: 20
     - name: "Noticias"
       pageRef: "/news"
       weight: 25
+    - name: "Eventos"
+      pageRef: "/events"
+      weight: 27
     - name: "Categorías"
       pageRef: "/categories"
       weight: 30

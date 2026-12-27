@@ -893,5 +893,3 @@ Estas diez fuentes oficiales sustentan el ejemplo y te permiten ampliar cada dec
 - [Transacciones y concurrencia optimista en Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/database-transactions-optimistic-concurrency): relación entre `_etag`, `If-Match` y el rechazo `412`; fundamento de la prueba que evita actualizaciones perdidas.
 - [Validación en Minimal APIs](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-10.0#validation-support-in-minimal-apis): `AddValidation`, atributos de DataAnnotations en records y respuestas `400` con ProblemDetails, novedad de ASP.NET Core en .NET 10.
 - [Escribir la primera prueba con Aspire](https://aspire.dev/testing/write-your-first-test/): ciclo de vida del host de pruebas, descubrimiento de endpoints y espera de salud, con ejemplos para xUnit y otros frameworks.
-
-Imagen de cabecera: generada con IA a partir de una descripción propia.
