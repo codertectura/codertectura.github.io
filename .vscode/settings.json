@@ -18,5 +18,10 @@
     "*.instructions.md": "markdown",
     "*.prompt.md": "markdown",
     "SKILL.md": "markdown"
-  }
+  },
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "file": ".github/instructions/wow-conventional-commits.instructions.md"
+    }
+  ]
 }
