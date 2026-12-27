@@ -109,7 +109,26 @@ def test_add_details_keeps_the_stored_values_when_sites_do_not_answer(monkeypatc
     selected = {"upcoming": [{"name": "New", "url": ""}], "recent": [{"name": "Known", "url": ""}]}
     stored = {"upcoming": [{"name": "Known", "image": "https://x.example/a.png", "talks": talks}], "recent": []}
 
-    fetch_events.add_details(selected, stored, "Ada Lovelace")
+    sessions = [
+        {"title": "Engines", "sessionUrl": "https://sessionize.com/s/ada/engines/2"},
+        {"title": "Engines", "sessionUrl": "https://sessionize.com/s/ada/engines/1"},
+    ]
 
+    fetch_events.add_details(selected, stored, "Ada Lovelace", sessions)
+
+    talks = [{"title": "Engines", "summary": "", "url": "https://sessionize.com/s/ada/engines/2"}]
     assert selected["recent"][0] == {"name": "Known", "url": "", "image": "https://x.example/a.png", "talks": talks}
     assert selected["upcoming"][0] == {"name": "New", "url": "", "image": "", "talks": []}
+
+
+def test_link_talks_prefers_the_stored_link_over_sessionize():
+    sessions = [{"title": title, "sessionUrl": f"https://sessionize.com/s/ada/{title}"} for title in ("Engines", "Notes")]
+    stored = [{"title": "Engines", "url": "https://video.example/engines"}]
+
+    linked = fetch_events.link_talks([{"title": "Engines"}, {"title": "Notes"}, {"title": "Other"}], stored, sessions)
+
+    assert [talk["url"] for talk in linked] == [
+        "https://video.example/engines",
+        "https://sessionize.com/s/ada/Notes",
+        "",
+    ]

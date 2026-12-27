@@ -1,6 +1,6 @@
 ---
 title: "Eventos"
-description: "Las citas de la comunidad técnica en las que participo como ponente: las próximas y las de los últimos seis meses."
+description: "Aquí podrás ver las citas con la comunidad técnica: las próximas charlas y sesiones, así como las de los últimos meses."
 layout: "events"
 url: "/eventos/"
 ---

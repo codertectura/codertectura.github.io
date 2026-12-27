@@ -556,6 +556,16 @@ p {
     color: #010c0e;
 }
 
+.button--violet {
+    background: linear-gradient(90deg, #8f7be8, #b9a9f7 48%, #8f7be8);
+    box-shadow: 0 0 24px rgba(143, 123, 232, 0.24), 0 0 40px rgba(185, 169, 247, 0.12);
+    color: #010c0e;
+}
+
+.button--violet:hover {
+    color: #010c0e;
+}
+
 .button--ghost {
     background: rgba(1, 12, 18, 1);
     border-color: rgba(0, 255, 159, 0.44);
@@ -1901,19 +1911,20 @@ body.is-lightbox-open {
 
 .scroll-cue {
     align-items: center;
+    /* Out of the button row: centered above it, whatever buttons it holds. */
+    bottom: 100%;
     color: var(--accent);
     display: inline-flex;
     flex-direction: column;
-    flex-shrink: 0;
     gap: 0.34rem;
-    /* Taller than the buttons: keep it from stretching their row, even while hidden. */
-    margin-block: -1.65rem;
+    left: 50%;
     opacity: 0.92;
     pointer-events: auto;
-    position: relative;
+    position: absolute;
     text-decoration: none;
     text-shadow: 0 0 18px rgba(0, 255, 159, 0.92), 0 0 44px rgba(0, 229, 255, 0.72);
-    transform: translateX(-131px) translateY(-75px) scale(0.9);
+    transform: translateX(-50%) scale(0.9);
+    transform-origin: bottom;
     transition: opacity 300ms ease, transform 300ms ease, visibility 300ms ease;
     visibility: visible;
 }
@@ -1947,8 +1958,15 @@ body.is-lightbox-open {
 .scroll-cue.is-hidden {
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-12px);
+    transform: translate(-50%, -12px);
     visibility: hidden;
+}
+
+/* Below this width there is no gap between the title and the buttons. */
+@media (max-width: 1279px) {
+    .scroll-cue {
+        display: none;
+    }
 }
 
 /* ============================================
@@ -2198,13 +2216,16 @@ body.is-about .site-footer {
     margin-top: 0.95rem;
 }
 
-.event-card h3 a {
+.event-card h3 a,
+.event-card h4 a {
     color: var(--text);
     text-decoration: none;
 }
 
 .event-card h3 a:hover,
-.event-card h3 a:focus-visible {
+.event-card h3 a:focus-visible,
+.event-card h4 a:hover,
+.event-card h4 a:focus-visible {
     color: var(--accent);
 }
 
