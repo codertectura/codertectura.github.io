@@ -226,6 +226,17 @@ class GitHubPagesBuildTests(unittest.TestCase):
             self.assertNotIn("codertectura.com", content)
             self.assertNotIn("rliberoff.github.io", content)
 
+    def test_home_feed_lists_only_articles_and_is_announced(self):
+        links = [item.findtext("link") for item in ET.parse(self.site / "index.xml").iter("item")]
+        self.assertTrue(links)
+        self.assertEqual([link for link in links if not link.startswith(BASE_URL + "posts/")], [])
+        for page in ("index.html", "privacy/index.html", "posts/pages-migration-check/index.html"):
+            with self.subTest(page=page):
+                markup = (self.site / page).read_text(encoding="utf-8")
+                tags = re.findall(r"<link[^>]*application/rss\+xml[^>]*>", markup)
+                self.assertEqual(len(tags), 1)
+                self.assertIn(BASE_URL + "index.xml", tags[0])
+
     def test_local_root_build_remains_usable(self):
         home = self.parse(self.local / "index.html")
         self.assertEqual(home.canonicals, ["http://localhost:1313/"])
