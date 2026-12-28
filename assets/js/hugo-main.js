@@ -6,6 +6,7 @@
     const scrollCue = document.querySelector('[data-scroll-cue]');
     const featuredPosts = document.querySelector('#latest-posts');
     const contentEmbeds = [...document.querySelectorAll('.content > iframe, .content > video, .content p > iframe, .content p > video')];
+    const codeBlocks = [...document.querySelectorAll('.content pre')];
     const lightboxLinks = [...document.querySelectorAll('[data-lightbox-image]')];
 
     // Third-party embeds keep their URL in data-consent-src until the reader accepts cookies.
@@ -91,6 +92,50 @@
         embed.parentNode.insertBefore(wrapper, embed);
         wrapper.appendChild(embed);
     });
+
+    // navigator.clipboard only exists over HTTPS or on localhost.
+    if (codeBlocks.length && navigator.clipboard) {
+        const status = document.createElement('p');
+        status.className = 'sr-only';
+        status.setAttribute('role', 'status');
+        document.body.append(status);
+
+        codeBlocks.forEach((pre) => {
+            const block = document.createElement('div');
+            block.className = 'code-block';
+            pre.before(block);
+            block.append(pre);
+            block.insertAdjacentHTML('beforeend', `
+                <button class="code-block__copy" type="button" aria-label="Copiar código" title="Copiar código">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                        <path d="M9 4H5v17h14V4h-4" />
+                        <path d="M9 2h6v4H9z" />
+                        <path class="code-block__check" d="m8.5 13.5 2.5 2.5 4.5-5" pathLength="1" />
+                    </svg>
+                </button>
+            `);
+
+            const button = block.querySelector('button');
+            let resetTimer = 0;
+            button.addEventListener('click', async () => {
+                window.clearTimeout(resetTimer);
+                button.classList.remove('is-copied');
+                status.textContent = '';
+                try {
+                    // Without the final line break, a pasted command does not run by itself.
+                    await navigator.clipboard.writeText(pre.textContent.trimEnd());
+                    button.classList.add('is-copied');
+                    status.textContent = 'Código copiado';
+                } catch {
+                    status.textContent = 'No se ha podido copiar el código';
+                }
+                resetTimer = window.setTimeout(() => {
+                    button.classList.remove('is-copied');
+                    status.textContent = '';
+                }, 2000);
+            });
+        });
+    }
 
     if (lightboxLinks.length) {
         let lastFocusedElement = null;
