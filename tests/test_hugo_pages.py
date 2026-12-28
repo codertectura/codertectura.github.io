@@ -185,6 +185,23 @@ class GitHubPagesBuildTests(unittest.TestCase):
         article = (self.site / "posts" / "aop-parte-1" / "index.html").read_text(encoding="utf-8")
         self.assertRegex(article, r"\bid=(?:\"comments\"|comments)(?:\s|>)")
 
+    def test_third_party_embeds_wait_for_cookie_consent(self):
+        for page in self.site.rglob("*.html"):
+            markup = page.read_text(encoding="utf-8")
+            with self.subTest(page=page.relative_to(self.site).as_posix()):
+                self.assertNotRegex(markup, r"<iframe[^>]*\ssrc=")
+                self.assertNotIn("fonts.googleapis.com", markup)
+                self.assertNotIn("fonts.gstatic.com", markup)
+                if "http-equiv=refresh" not in markup:
+                    self.assertNotRegex(markup, r"class=\"?(?:cookie-banner|footer__cookies)", "Brave hides these classes")
+                    self.assertRegex(markup, r"data-cookie-choice=\"?accepted")
+                    self.assertRegex(markup, r"data-cookie-choice=\"?rejected")
+        article = (self.site / "posts" / "netcoreconf-2023-madrid-planificando-para-el-exito" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(article, r"data-consent-src=\"?https://www\.youtube-nocookie\.com/embed/oE1NIXiq-hE")
+        self.assertRegex(article, r"data-consent-src=\"?https://www\.slideshare\.net/")
+        for font in ("inter-latin.woff2", "inter-latin-ext.woff2"):
+            self.assertTrue((self.site / "fonts" / font).is_file())
+
     def test_legacy_links_aliases_search_and_feeds(self):
         article = self.parse(self.site / "posts" / "pages-migration-check" / "index.html")
         self.assertEqual(article.urls.count(PREFIX + "posts/aop-parte-1/?view=full#details"), 2)

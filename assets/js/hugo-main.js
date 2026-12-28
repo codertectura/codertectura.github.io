@@ -5,20 +5,81 @@
     const header = document.querySelector('[data-site-header]');
     const scrollCue = document.querySelector('[data-scroll-cue]');
     const featuredPosts = document.querySelector('#latest-posts');
-    const cookieBanner = document.querySelector('[data-cookie-banner]');
-    const cookieAccept = document.querySelector('[data-cookie-accept]');
     const contentEmbeds = [...document.querySelectorAll('.content > iframe, .content > video, .content p > iframe, .content p > video')];
     const lightboxLinks = [...document.querySelectorAll('[data-lightbox-image]')];
+
+    // Third-party embeds keep their URL in data-consent-src until the reader accepts cookies.
+    const cookieBanner = document.querySelector('[data-cookie-banner]');
+    const cookieSettings = document.querySelector('[data-cookie-settings]');
+    const consentEmbeds = [...document.querySelectorAll('iframe[data-consent-src]')];
     const cookieConsentKey = 'codertectura-cookie-consent';
+    const cookieConsentMaxAge = 730 * 24 * 60 * 60 * 1000;
 
-    if (cookieBanner && window.localStorage?.getItem(cookieConsentKey) !== 'accepted') {
-        cookieBanner.hidden = false;
-    }
+    const readCookieChoice = () => {
+        try {
+            const { choice, date } = JSON.parse(window.localStorage.getItem(cookieConsentKey));
+            return Date.now() - date < cookieConsentMaxAge ? choice : null;
+        } catch {
+            // Nothing stored, storage blocked, or a value from the previous banner: ask again.
+            return null;
+        }
+    };
 
-    cookieAccept?.addEventListener('click', () => {
-        window.localStorage?.setItem(cookieConsentKey, 'accepted');
-        cookieBanner?.setAttribute('hidden', '');
+    const createConsentNotice = ({ dataset, title }) => {
+        const notice = document.createElement('div');
+        notice.className = 'consent-notice';
+        notice.innerHTML = `
+            <p class="consent-notice__title"></p>
+            <p></p>
+            <div class="consent-notice__actions">
+                <button class="button button--primary" type="button">Aceptar cookies y ver</button>
+                <a class="button button--ghost" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        `;
+        const [heading, text] = notice.querySelectorAll('p');
+        const link = notice.querySelector('a');
+        heading.textContent = title;
+        text.textContent = `Para verlo aquí, acepta las cookies de terceros (${dataset.provider}).`;
+        link.href = dataset.link;
+        link.textContent = `Abrir en ${dataset.provider}`;
+        notice.querySelector('button').addEventListener('click', () => saveCookieChoice('accepted'));
+        return notice;
+    };
+
+    const applyCookieChoice = (choice) => {
+        cookieBanner.hidden = Boolean(choice);
+        consentEmbeds.forEach((iframe) => {
+            const notice = iframe.parentElement.querySelector('.consent-notice');
+            if (choice === 'accepted') {
+                notice?.remove();
+                iframe.src = iframe.dataset.consentSrc;
+            } else {
+                iframe.removeAttribute('src');
+                if (!notice) {
+                    iframe.before(createConsentNotice(iframe));
+                }
+            }
+        });
+    };
+
+    const saveCookieChoice = (choice) => {
+        try {
+            window.localStorage.setItem(cookieConsentKey, JSON.stringify({ choice, date: Date.now() }));
+        } catch {
+            // Storage blocked: the choice applies to this page only.
+        }
+        applyCookieChoice(choice);
+    };
+
+    cookieBanner.querySelectorAll('[data-cookie-choice]').forEach((button) => {
+        button.addEventListener('click', () => saveCookieChoice(button.dataset.cookieChoice));
     });
+    cookieSettings.hidden = false;
+    cookieSettings.addEventListener('click', () => {
+        cookieBanner.hidden = false;
+        cookieBanner.focus();
+    });
+    applyCookieChoice(readCookieChoice());
 
     contentEmbeds.forEach((embed) => {
         if (embed.closest('.responsive-embed, .legacy-embed')) {

@@ -1,4 +1,22 @@
-﻿/* ============================================
+﻿@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================
    CODERTECTURA Blog - Main Stylesheet
    Refactored and optimized for maintainability
    ============================================ */
@@ -1857,10 +1875,10 @@ body.is-lightbox-open {
 }
 
 /* ============================================
-   COMPONENTS - COOKIE BANNER
+   COMPONENTS - COOKIE CHOICE
    ============================================ */
 
-.cookie-banner {
+.embed-choice {
     background:
         linear-gradient(135deg, rgba(0, 255, 159, 0.12), rgba(0, 229, 255, 0.08) 42%, rgba(1, 9, 13, 0.96)),
         rgba(1, 9, 13, 0.96);
@@ -1877,32 +1895,103 @@ body.is-lightbox-open {
     z-index: 30;
 }
 
-.cookie-banner[hidden] {
+.embed-choice[hidden] {
     display: none;
 }
 
-.cookie-banner__content {
+.embed-choice__content {
     align-items: center;
     display: flex;
     gap: 1rem;
     justify-content: space-between;
 }
 
-.cookie-banner__content p {
+.embed-choice__content p {
     color: var(--muted-strong);
     margin: 0;
 }
 
-.cookie-banner__actions {
+.embed-choice__actions {
     display: flex;
     flex: 0 0 auto;
     flex-wrap: wrap;
     gap: 0.75rem;
 }
 
-.cookie-banner__actions .button {
+.embed-choice__actions .button {
     margin-top: 0;
     padding: 0.75rem 1rem;
+}
+
+.footer__settings {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    margin-left: 1rem;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Shown in place of an embed until the reader accepts cookies. */
+.consent-notice {
+    align-items: center;
+    background: var(--glass-gradient), var(--card);
+    color: var(--muted-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.consent-notice p {
+    margin: 0;
+}
+
+.consent-notice__title {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.consent-notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.consent-notice__actions .button {
+    align-items: center;
+    font: inherit;
+    font-weight: 800;
+    margin-top: 0;
+    padding: 0.75rem 1rem;
+}
+
+iframe[data-consent-src]:not([src]) {
+    display: none;
+}
+
+/* The box keeps the embed ratio, but grows when the notice needs more room. */
+.responsive-embed:has(> .consent-notice) {
+    aspect-ratio: auto;
+    display: grid;
+    min-width: min(100%, 20rem);
+}
+
+.responsive-embed:has(> .consent-notice)::before {
+    align-self: start;
+    aspect-ratio: var(--embed-ratio, 16 / 9);
+    content: "";
+}
+
+.responsive-embed:has(> .consent-notice)::before,
+.responsive-embed > .consent-notice {
+    grid-area: 1 / 1;
 }
 
 /* ============================================
@@ -2419,7 +2508,7 @@ body.is-about .site-footer {
         margin-top: 0;
     }
 
-    .cookie-banner__content {
+    .embed-choice__content {
         align-items: flex-start;
         flex-direction: column;
     }

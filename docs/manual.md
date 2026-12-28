@@ -111,6 +111,10 @@ Los 90 días son solo para comprobar que el canal está activo; el semanal selec
 
 Los comentarios usan Giscus sobre GitHub Discussions. El repositorio público de discusiones, el ID del repositorio y el ID de la categoría están configurados en [`layouts/partials/comments.html`](../layouts/partials/comments.html). El repositorio seleccionado debe ser público, tener Discussions habilitado y tener instalada la aplicación Giscus.
 
+## Cookies y contenido externo
+
+El aviso de cookies permite aceptar o rechazar, y la elección se guarda 24 meses en el navegador. Los vídeos y presentaciones externos no se cargan hasta que el lector acepta. Insértalos con `video` o `responsive-embed`, nunca con un `<iframe>` directo: el parcial [`consent-embed.html`](../layouts/partials/consent-embed.html) retiene la URL hasta entonces. Si añades otro servicio externo, actualiza también el aviso y la [política de cookies](../content/privacy.md).
+
 ## Shortcodes de Hugo
 
 Usa los shortcodes reutilizables de [`layouts/shortcodes/`](../layouts/shortcodes) en lugar de repetir HTML en los artículos.

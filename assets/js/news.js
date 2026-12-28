@@ -7,6 +7,8 @@
 
     // Six rows of four cards.
     const batchSize = 24;
+    // Browsers accept cookies from these image hosts, so their cards keep the generic cover.
+    const cookieImageHosts = new Set(['blogs.microsoft.com', 'blogs.windows.com', 'commandline.microsoft.com']);
     const grid = root.querySelector('[data-news-grid]');
     const filters = root.querySelector('[data-news-filters]');
     const status = root.querySelector('[data-news-status]');
@@ -48,7 +50,7 @@
             terms.appendChild(label);
         });
 
-        if (item.image) {
+        if (item.image && !cookieImageHosts.has(new URL(item.image).hostname)) {
             const placeholder = media.firstElementChild;
             const image = document.createElement('img');
             image.className = 'post-card__image';

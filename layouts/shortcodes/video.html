@@ -15,10 +15,8 @@
             Tu navegador no puede reproducir este vídeo.
         </video>
         {{- else -}}
-        <iframe src="{{ $src | safeURL }}" title="{{ $title | plainify }}" loading="lazy"
-            referrerpolicy="{{ $referrerPolicy }}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen></iframe>
+        {{ partial "consent-embed.html" (dict "src" $src "title" $title "referrerPolicy" $referrerPolicy
+        "allow" "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share") }}
         {{- end -}}
     </div>
     {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end -}}

@@ -75,14 +75,15 @@
     <main id="main-content" class="site-main" tabindex="-1">
         {{ block "main" . }}{{ end }}
     </main>
-    <aside class="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" data-cookie-banner
-        hidden>
-        <div class="cookie-banner__content">
-            <p>Este sitio utiliza cookies propias y de terceros para ofrecer una mejor experiencia y servicio.</p>
-            <div class="cookie-banner__actions">
-                <button class="button button--primary cookie-banner__accept" type="button"
-                    data-cookie-accept>Aceptar</button>
-                <a class="button button--ghost cookie-banner__more" href="{{ relURL `privacy/` }}">Más información</a>
+    {{- /* Brave and other blockers hide classes such as "cookie-banner", so this notice uses a neutral name. */}}
+    <aside class="embed-choice" aria-label="Aviso de cookies" tabindex="-1" data-cookie-banner hidden>
+        <div class="embed-choice__content">
+            <p>Los vídeos y las presentaciones de este blog son de YouTube y SlideShare, que pueden usar cookies de
+                terceros para medir el uso o mostrar publicidad. Si las rechazas, podrás leer todo lo demás.
+                <a href="{{ relURL `privacy/` }}">Política de cookies</a></p>
+            <div class="embed-choice__actions">
+                <button class="button button--primary" type="button" data-cookie-choice="rejected">Rechazar</button>
+                <button class="button button--primary" type="button" data-cookie-choice="accepted">Aceptar</button>
             </div>
         </div>
     </aside>

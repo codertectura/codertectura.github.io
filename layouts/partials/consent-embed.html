@@ -1,0 +1,20 @@
+{{- /*
+  Third-party iframe that waits for cookie consent. The URL stays in data-consent-src, and
+  assets/js/hugo-main.js copies it to src once the reader accepts cookies.
+  Context: dict with "src", "title", "allow" and "referrerPolicy".
+*/ -}}
+{{- /* Same YouTube player, on the domain where it sets no cookies on load. */ -}}
+{{- $src := replaceRE `^(https?:)?//(www\.)?youtube\.com/embed/` "https://www.youtube-nocookie.com/embed/" .src -}}
+{{- $url := urls.Parse $src -}}
+{{- $provider := strings.TrimPrefix "www." $url.Host -}}
+{{- $link := $src -}}
+{{- if eq $provider "youtube-nocookie.com" -}}
+{{- $provider = "YouTube" -}}
+{{- $link = printf "https://www.youtube.com/watch?v=%s" (path.Base $url.Path) -}}
+{{- else if eq $provider "slideshare.net" -}}
+{{- $provider = "SlideShare" -}}
+{{- end -}}
+{{- $title := .title | default "Contenido embebido" | plainify -}}
+<iframe data-consent-src="{{ $src }}" data-provider="{{ $provider }}" data-link="{{ $link }}" title="{{ $title }}"
+    frameborder="0" loading="lazy" referrerpolicy="{{ .referrerPolicy }}" allow="{{ .allow }}" allowfullscreen></iframe>
+<noscript><a href="{{ $link | safeURL }}">{{ $title }}</a></noscript>
