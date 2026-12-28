@@ -427,6 +427,7 @@ p {
 
 .hero__content {
     align-self: start;
+    container-type: inline-size;
     position: relative;
     z-index: 1;
 }
@@ -447,7 +448,9 @@ p {
     margin-bottom: 0.55rem;
 }
 
+/* The title is a single word about 7.5em wide: size it to the space beside the logo. */
 .hero__brand-copy h1 {
+    font-size: min(5rem, calc((100cqi - 190px - 3vw) / 7.5));
     margin-bottom: 0;
 }
 
@@ -2051,10 +2054,10 @@ iframe[data-consent-src]:not([src]) {
     visibility: hidden;
 }
 
-/* Below this width there is no gap between the title and the buttons. */
+/* Below this width the title reaches the buttons: make room for the cue between them. */
 @media (max-width: 1279px) {
-    .scroll-cue {
-        display: none;
+    .hero__actions {
+        margin-top: 5rem;
     }
 }
 
@@ -2497,6 +2500,11 @@ body.is-about .site-footer {
     .hero__brand-lockup {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    /* The logo is above the title here, so the title has the full width. */
+    .hero__brand-copy h1 {
+        font-size: min(4.6rem, calc(100cqi / 7.5));
     }
 
     .search-form__row {

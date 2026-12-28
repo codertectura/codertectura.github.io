@@ -384,29 +384,28 @@
     const showScrollCue = () => scrollCue?.classList.remove('is-hidden');
 
     if (scrollCue && featuredPosts) {
-        // Show the cue only when no meaningful card content is visible on first
-        // paint. "Meaningful" = at least 20 % of the first card is in the
-        // viewport.  A card whose top edge barely creeps into the bottom of the
-        // screen (e.g. at 125 % browser zoom) does NOT count.
+        // Show the cue unless the reader already sees at least half of the first
+        // card. The hero is short, so on common screens the top of the card is
+        // visible on first paint, but not its title.
+        const visibleCardRatio = 0.5;
         setTimeout(() => {
             const firstCard = featuredPosts.querySelector('.post-card') || featuredPosts;
             const rect = firstCard.getBoundingClientRect();
             const visiblePx = Math.max(0, Math.min(window.innerHeight, rect.bottom) - Math.max(0, rect.top));
-            const postsInView = rect.height > 0 && (visiblePx / rect.height) >= 0.2;
+            const postsInView = rect.height > 0 && (visiblePx / rect.height) >= visibleCardRatio;
 
             if (!postsInView) {
                 showScrollCue();
 
-                // Hide once 20 % of the first card enters the viewport (mirrors
-                // the threshold used above so the observer never fires on the
-                // first paint that triggered the cue).
+                // Same threshold as above, so the observer never fires on the first
+                // paint that triggered the cue.
                 if ('IntersectionObserver' in window) {
                     const io = new IntersectionObserver((entries) => {
                         if (entries[0].isIntersecting) {
                             hideScrollCue();
                             io.disconnect();
                         }
-                    }, { threshold: 0.2 });
+                    }, { threshold: visibleCardRatio });
                     io.observe(firstCard);
                 }
 
