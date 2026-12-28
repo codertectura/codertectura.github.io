@@ -1,0 +1,158 @@
+id: secure-ai-apps-and-agents-with-entra-suite
+title: Secure access to AI apps and agents with Microsoft Entra Suite
+slug: microsoft-entra-suite-quien-puede-entrar-en-tu-aplicacion-de-ia
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-28T18:29:53+00:00'
+- status: in_review
+  at: '2026-12-28T18:53:02+00:00'
+discovered_at: '2026-12-28T18:29:53+00:00'
+similarity:
+  max_score: 0.521
+  closest_match: aspire-entra-id-without-hard-coded-secrets
+  threshold: 0.82
+sources:
+- url: https://techcommunity.microsoft.com/t5/microsoft-entra-blog/holiday-how-to-part-3-secure-access-to-ai-apps-and-agents-in/ba-p/4583090
+  title: 'Holiday how-to, Part 3: Secure access to AI apps and agents in 2027 with
+    Microsoft Entra Suite'
+  published_date: '2026-12-28'
+  host: techcommunity.microsoft.com
+  kind: primary
+  excerpt: This is the final post in the Microsoft Entra Suite Holiday How-To Series.
+    If you missed them, start with Part 1 on least-privilege access and Part 2 on
+    VPN replacement . Every prompt is a chance for data to leave. Employees paste
+    confidential tables into chatbots, try AI apps IT never approved, and connect
+    agents to tools nobody vetted. Microsoft's 2026 Secure Access report found that
+    leaders attribute 70% of their access incidents to AI. Data exfiltration through
+    AI models (21%) and prompt injection attacks (13%) were among the top AI incidents.
+    Blocking AI outright can push the same work to personal devices, where security
+    sees even less. In the final part of the series, Violet Martinez, an employee
+    at Zava, a fictional company, wants to analyze the pricing data with AI on her
+    work laptop and her personal one. We configure the Secure Web and AI Gateway in
+    Microsoft Entra Internet Access so she can, from discovering shadow AI to setting
+    separate rules for agents. Adopt AI confidently, without the data leaks Violet
+    uses the AI tools she needs, and guardrails help keep Zava's confidential data
+    inside Zava. The same report found 78% of leaders are working to make generative
+    AI tools available in a secure and scalable way. On her personal laptop, she opens
+    the team's FY27 deck in Microsoft Edge. Conditional Access prompts her to switch
+    to her Microsoft Edge for Business work profile, and the deck loads there with
+    work data protected, even though IT doesn't manage the device. Her personal profile
+    stays personal, while a work profile is secured. On her work laptop, AI apps work
+    as usual, and guardrails appear only when Zava's data is at risk. When she pastes
+    a Confidential pricing table into a public AI chatbot, the upload is blocked and
+    a policy tip tells her why. The same label stops her from sending her analysis
+    to a contractor through a personal email service, so she doesn't have to remember
+    which data can go where. In Zava Assistant, the AI tool her manager approved in
+    Part 1, hidden instructions in a competitor's blog can be blocked before they
+    reach the model, so she can still get a clean summary. An in-house agent she runs
+    from her local Claude app can read the team's Dropbox folder but can't delete
+    anything. What admins configure in the Microsoft Entra admin center Before you
+    start, you need the Global Secure Access Administrator and Conditional Access
+    Administrator roles, Microsoft Intune and Microsoft Purview access for jobs 2
+    and 5, and the Internet Access traffic forwarding profile turned on. Job to be
+    done What you configure Outcome 1. See which AI apps and agents are in use Shadow
+    AI and agent discovery Helps make AI apps in use visible and risk-ranked 2. Protect
+    work data on personal devices Microsoft Edge app protection with Conditional Access
+    Work data stays in a protected Microsoft Edge work profile on personal devices
+    3. See inside encrypted traffic TLS inspection Network DLP and prompt inspection
+    can see inside HTTPS 4. Block ris…
+- url: https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459
+  title: 'What''s new in Microsoft Entra: December 2026 | Microsoft Community Hub'
+  published_date: '2026-12-03'
+  host: techcommunity.microsoft.com
+  kind: secondary
+  images:
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgzMDkwLWloS3I0Yg?revision=4
+    description: A Microsoft Entra Suite Holiday How-To Series banner promotes securing
+      access to AI apps and agents in 2027, featuring a glowing shield lock, digital
+      code and chat icons, flowing blue-and-gold ribbons…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgxOTc4LXl1bkFXbQ?revision=14
+    description: A Microsoft Entra Suite Holiday How-To Series banner reads “Cut access
+      sprawl by automating least privilege with Microsoft Entra Suite,” alongside
+      a glowing gift box featuring an identity badge and ke…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgzMDkxLUVYbkhMdw?image-dimensions=450x600&constrain-image=true
+    description: A Microsoft Entra VPN holiday how-to banner promotes “Swaps your
+      VPN for Zero Trust access with Microsoft Entra Suite,” alongside wintry glowing
+      illustrations of a globe, a lock, and secure digital bu…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTU2NDU2LTBWOWwzZQ?image-dimensions=450x600&constrain-image=true
+    description: A Microsoft Ignite graphic features white text on a dark blue background
+      beside a blue abstract logo and colorful curved neon lines.
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgwMDQ2LVZaVzA4dg?image-dimensions=450x600&constrain-image=true
+    description: A diagram titled “Entra resource policy lifecycle” outlines seven
+      stages—from defining and assessing policies to enforcing and preventing noncompliant
+      Microsoft Graph writes—with steps for configurati…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgzMDY1LW9PR3R3Rw?image-dimensions=864x592&revision=1
+    description: A “Medallion Architecture” diagram shows IT-managed monitoring, data
+      ingestion, orchestration/transformation, gold serving, and data storage layers,
+      with BU-managed AI and Copilot, data science, and r…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgzMDY1LWx6STdseg?image-dimensions=864x574&revision=1
+    description: A Microsoft Fabric architecture diagram shows workspace-to-workspace
+      private access using managed private endpoints, Azure Private Link, Direct Lake
+      mode, and conditional access between a protected Wo…
+  - url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTgzMDY1LTlqVU40RA?image-dimensions=864x486&revision=1
+    description: A Microsoft Fabric governance architecture diagram shows medallion
+      layers—Bronze, Silver, and Gold lakehouses—connecting ingestion, transformation,
+      serving, data science, AI and Copilot, reporting, an…
+  excerpt: '# What''s new in Microsoft Entra: December 2026
+
+    [Yina Arenas](https://techcommunity.microsoft.com/users/yina%20arenas/74021)
+
+    ## Learn about generally available and public preview identity and network access
+    capabilities released in the past 30 days.
+
+    Coming out of Microsoft Ignite, one thing is clear to me: identity and access
+    are entering a new chapter. We need to keep strengthening the identity foundations
+    organizations depend on today, while preparing for a world where people and AI
+    agents increasingly work alongside each other and act on behalf of the business.
+
+    I’ve been spending a lot of my time on this as we shape Microsoft’s approach to
+    Secure AI. Agents don’t just sign in. They reason, act, use tools and data, and
+    execute work. As they become more capable, we need to give every agent an identity,
+    govern what it can access and do, and adapt those protections as the agent, its
+    context, and its risk change.
+
+    At the same time, the fundamentals matter more than ever: phishing-resistant authentication,
+    least privilege, resilient identity infrastructure, and simpler governance.
+
+    You can see both sides of that journey in this month’s updates. I’ve organized
+    them around the four outcomes we covered in our Ignite session ([AI is changing
+    access. See how Microsoft Entra helps you stay ahead.](https://ignite.microsoft.com/sessions/1787856625239001E4Y4-1791588197874001CXwR)):
+    maintaining a strong identity foundation, securing access for any identity to
+    any resource, reducing cost and complexity, and enabling AI for your organization.
+    Jump to the outcome that matters most to you, or read on for the full roundup.
+
+    ## **Maintain a strong identity foundation**
+
+    A strong identity foundation has to be resilient by design. This month, we’re
+    strengthening recovery, reducing standing privilege, using AI to proactively close
+    protection gaps, and making it easier to keep identity policy consistent across
+    complex environments.
+
+    ### Use AI to proactively reduce identity risk with Microsoft Perception
+
+    Knowing where identity protections fall short is one challenge. Closing those
+    gaps across an organization without disrupting users is another. [Microsoft Perception](https://techcommunity.microsoft.com/blog/perception-blog/whats-new-with-microsoft-perception-at-ignite-2026/4571834)
+    brings together red, blue, and green team agents that work through playbooks toward
+    specific security outcomes, while your team stays in control of critical decisions.
+
+    At Ignite, we announced the Public Preview of the [***Identity Risk Reduction
+    Agent***](https://learn.microsoft.com/security/agentic-security/identity-risk-reduction-agent),
+    a green team agent that brings Microsoft Entra identity expertise into Perception.
+
+    The Identity Risk Reduction Agent reasons across how users sign in, the Conditional
+    Access policies that protect them, and identity risk observed by Microsoft Security.
+    It identifies gaps, determines which users are affected, and recommends targeted
+    protections with the evidence a…'
+notes: Treat AI app access as an identity and access problem rather than a separate
+  security stack, and use the how-to’s demo-led approach to examine the controls teams
+  can test.
+area: Identity and access (Microsoft Entra ID, managed identities, authorization)
+code_example_ideas:
+- Reproduce the documented Entra Suite scenario for controlling employee access to
+  an AI app or agent, using a test user and a narrowly scoped access policy.
+- Verify the allowed and denied access paths with separate test identities and review
+  the resulting access signals before applying the pattern to broader groups.
+article_path: content/posts/2026-12-28-microsoft-entra-suite-quien-puede-entrar-en-tu-aplicacion-de-ia.md
+pr_url: null
