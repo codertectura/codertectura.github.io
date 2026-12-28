@@ -1,0 +1,212 @@
+id: azure-monitor-otel-ingestion-ids
+title: Send OpenTelemetry data to Azure Monitor using ingestion IDs
+slug: opentelemetry-en-azure-monitor-con-un-id-de-ingesta-menos-piezas-mas-responsabil
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-28T18:29:53+00:00'
+- status: in_review
+  at: '2026-12-28T18:45:45+00:00'
+discovered_at: '2026-12-28T18:29:53+00:00'
+similarity:
+  max_score: 0.7384
+  closest_match: azure-monitor-ingestion-id-opentelemetry-ga
+  threshold: 0.82
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/otel-ingestion-with-id
+  title: Configure anonymous OTLP ingestion with ingestion IDs - Azure Monitor | Microsoft
+    Learn
+  published_date: '2026-12-10'
+  host: learn.microsoft.com
+  kind: primary
+  images:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/app-insights-overview/app-insights-overview.png
+    description: A detailed application map visualizes the telemetry and performance
+      data of a retail application, highlighting dependencies, metrics, and potential
+      issues.
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/app-insights-overview/app-insights-overview-blowout.svg
+    description: ''
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/opentelemetry/server-requests.png
+    description: The image shows a dashboard from Azure Monitor for an application
+      called CH1-RetailAppAPI, displaying graphs of failed requests, server response
+      time, and server requests, with data visualizations rel…
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/data-model-complete/application-insights-data-model.png
+    description: The image illustrates a flow diagram of application telemetry and
+      access control for Microsoft Foundry July 2026, featuring components such as
+      a browser, server, dependency services like database and…
+  - url: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/media/azure-tracing.png
+    description: The image displays a detailed Azure Monitor dashboard illustrating
+      OpenTelemetry telemetry data for a .NET application, including transaction traces,
+      response times, and internal properties related to…
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    Important
+
+    This feature is in preview. Preview features are provided without a service-level
+    agreement and aren''t recommended for production workloads. For more information,
+    see [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
+
+    Azure Monitor OTLP ingestion can now accept data using an ingestion ID header
+    instead of Microsoft Entra ID authentication. You don''t need to deploy and maintain
+    your own OpenTelemetry Collector with the Entra authentication extension to send
+    data.
+
+    Note
+
+    OTLP ingestion using ingestion IDs supports logs and traces only. Metrics aren''t
+    supported.
+
+    This approach is especially useful for third-party exporters, such as coding agents,
+    that can export OTLP directly but have no Entra identity that can be authorized.
+
+    Important
+
+    Ingestion with an ingestion ID is more flexible than the Entra authentication
+    path, with the tradeoff of being less secure. Continue to use Entra authentication
+    whenever your exporter supports it.
+
+    In this tutorial, you:
+
+    - Enable OTLP ingestion using ingestion IDs on an Application Insights resource
+    or a data collection rule (DCR)
+
+    - Find the generated ingestion ID
+
+    - Configure your OTLP exporter to send the ingestion ID
+
+    - Apply security best practices for the ingestion ID
+
+    ## Prerequisites
+
+    - An Application Insights resource or a data collection rule (DCR) that you manage
+    yourself.
+
+    ## Register the preview feature
+
+    1. Sign in and select the target subscription. Replace
+
+    `<subscription-name>` with your subscription name.`az login az account set --subscription
+    "<subscription-name>"`
+
+    2. Register for the feature flag for API version 2026-11-01-preview:
+
+    `az feature register --namespace Microsoft.Insights --name OtlpEnableUnauthenticatedIngestion`
+
+    3. Check the registration state:
+
+    `az feature show --namespace Microsoft.Insights --name OtlpEnableUnauthenticatedIngestion
+    --query "properties.state" -o tsv`
+
+    4. Re-register the provider so the change takes effect:
+
+    `az provider register --namespace Microsoft.Insights`
+
+    ## Enable ingestion by using ingestion IDs with Application Insights
+
+    If you use Application Insights, enable OTLP ingestion by using ingestion IDs
+    on the resource. This change updates the DCRs used for ingestion with a new property.
+
+    Set the `enableUnauthenticatedOtlpIngestion` property to `true`. This property
+    is `false` by default. When this property is `true`, the DCR `enableUnauthenticatedIngestion`
+    property stays in sync with the Application Insights disable local authentication
+    setting.
+
+    Preserve the existing Application Insights configuration and add the following
+    properties by using your preferred tool, such as the REST API, Azure CLI, ARM
+    templates, Bicep, or Terraform.
+
+    `"properties": { "DisableLocalAuth": false, "EnableUnauthenticatedOtlpIngestion":…'
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/pipeline-open-telemetry
+  title: Collect OpenTelemetry with Azure Monitor pipeline - Azure Monitor | Microsoft
+    Learn
+  published_date: '2026-12-01'
+  host: learn.microsoft.com
+  kind: secondary
+  images:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/app-insights-overview/app-insights-overview.png
+    description: A detailed application map visualizes the telemetry and performance
+      data of a retail application, highlighting dependencies, metrics, and potential
+      issues.
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/app-insights-overview/app-insights-overview-blowout.svg
+    description: ''
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/opentelemetry/server-requests.png
+    description: The image shows a dashboard from Azure Monitor for an application
+      called CH1-RetailAppAPI, displaying graphs of failed requests, server response
+      time, and server requests, with data visualizations rel…
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/media/data-model-complete/application-insights-data-model.png
+    description: The image illustrates a flow diagram of application telemetry and
+      access control for Microsoft Foundry July 2026, featuring components such as
+      a browser, server, dependency services like database and…
+  - url: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/media/azure-tracing.png
+    description: The image displays a detailed Azure Monitor dashboard illustrating
+      OpenTelemetry telemetry data for a .NET application, including transaction traces,
+      response times, and internal properties related to…
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    Azure Monitor pipeline receives OpenTelemetry (OTel) logs, metrics, and traces
+    over OTLP/gRPC. Native OTel collection through DCR-based configuration is in preview
+    on Arc-enabled Kubernetes, Linux VMs and Virtual Machine Scale Sets (VMSS) in
+    Azure, and Arc-enabled Linux servers.
+
+    | Signal | Data source | Azure Monitor destination |
+
+    |---|---|---|
+
+    | Logs | `otelLogs` with `Microsoft-OTel-Logs` | `OTelLogs` or a compatible custom
+    table in a Log Analytics workspace |
+
+    | Metrics | `otelMetrics` with a stream named `Custom-Metrics-*` | An Azure Monitor
+    workspace |
+
+    | Traces | `otelTraces` with the OTel trace streams | `OTelSpans`, `OTelEvents`,
+    and `OTelResources` in a Log Analytics workspace |
+
+    ## Configure collection
+
+    - **Arc-enabled Kubernetes:** Use the [OTel DCR and ARM template example](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/pipeline-open-telemetry/pipeline-configure-cli#collect-otel-logs-metrics-and-traces)
+    to configure one OTLP/gRPC listener and route each signal to its destination.
+    This example requires mutual TLS (mTLS) by default. Clients must trust the server
+    CA and present a trusted client certificate. See [Gateway and TLS](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/pipeline-open-telemetry/pipeline-security).
+
+    - **Linux VMs and VMSS in Azure and Arc-enabled Linux servers:** Follow [Add OpenTelemetry
+    collection](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/pipeline-open-telemetry/pipeline-configure-vm#add-opentelemetry-collection)
+    for DCR associations, host identity permissions, and file-based TLS configuration.
+    For scale sets, also follow the [VMSS deployment differences](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/pipeline-open-telemetry/pipeline-configure-vm#virtual-machine-scale-sets).
+
+    ## Process and verify data
+
+    - Set `enrichWithResourceAttributes` to an array of resource-attribute names on
+    native `otelLogs` and `otelTraces` data sources to populate `OTelLogs.ResourceAttributes`
+    and `OTelSpans.ResourceAttributes`. Use `["*"]` to select all resource attributes.
+
+    - KQL transformations can filter or reshape OTel logs. They don''t apply to OTel
+    metrics or traces. See [Filter OpenTelemetry logs](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/pipeline-open-telemetry/pipeline-transformations#filter-opentelemetry-logs).
+
+    - You can configure persistent buffering independently for OTel logs, metrics,
+    and traces. See [Persistence](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/pipeline-open-telemetry/pipeline-persistent-storage).
+
+    - Use the queries in the [OTel verification guidance](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/pipeline-open-telemetry/pipeline-configure-cli#verify-otel-routing)
+    t…'
+notes: Explain the trade-off of a simpler ingestion credential for telemetry pipelines,
+  including what teams should verify before adopting this preview in a production
+  path.
+area: Observability and reliability (Azure Monitor, Application Insights, OpenTelemetry,
+  SRE practices)
+code_example_ideas:
+- Configure a small OpenTelemetry workload to send OTLP data with an ingestion ID
+  header rather than a Microsoft Entra credential.
+- Verify that logs, metrics, or traces arrive in the intended Azure Monitor destination,
+  and document the preview limitations before using the pattern beyond a test.
+article_path: content/posts/2026-12-28-opentelemetry-en-azure-monitor-con-un-id-de-ingesta-menos-piezas-mas-responsabil.md
+pr_url: null
