@@ -22,8 +22,9 @@ _SCRIPTS_DIR = os.path.abspath(
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
+import _foundry  # noqa: E402
 import discover_topics as dt  # noqa: E402
-from _foundry import EmbeddingsClient, cosine_similarity  # noqa: E402
+from _foundry import EmbeddingsClient, FoundryChatClient, cosine_similarity  # noqa: E402
 
 # Fixed "now" so date assertions are deterministic.
 NOW = datetime(2026, 6, 24, tzinfo=timezone.utc)
@@ -50,7 +51,7 @@ class FakeEmbeddings(EmbeddingsClient):
 class FakeChatClient:
     """Scripted, network-free chat client for the discovery ReAct loop.
 
-    ``complete`` pops the next scripted ``{"message", "finish_reason"}`` turn and
+    ``complete`` pops the next scripted ``FoundryChatClient.complete`` result and
     records the messages/tools/response_format it was called with, so tests can
     assert what the orchestrator fed back to the model (e.g. the budget-exhausted
     tool error) and that the forced-final call used ``response_format``.
@@ -65,9 +66,8 @@ class FakeChatClient:
         messages,
         *,
         tools=None,
-        tool_choice=None,
         response_format=None,
-        max_completion_tokens=8000,
+        max_output_tokens=32000,
     ):
         self.calls.append(
             {
@@ -81,27 +81,33 @@ class FakeChatClient:
         return self._queue.pop(0)
 
 
-def _tool_turn(call_id, name, arguments):
-    """A scripted assistant turn that issues exactly one tool call."""
+def _turn(output, *, text="", incomplete_reason=""):
     return {
-        "message": {
-            "role": "assistant",
-            "content": "",
-            "tool_calls": [
-                {
-                    "id": call_id,
-                    "type": "function",
-                    "function": {"name": name, "arguments": arguments},
-                }
-            ],
-        },
-        "finish_reason": "tool_calls",
+        "output": output,
+        "text": text,
+        "tool_calls": [item for item in output if item["type"] == "function_call"],
+        "incomplete_reason": incomplete_reason,
     }
 
 
+def _tool_turn(call_id, name, arguments):
+    """A scripted turn that reasons and then issues exactly one tool call."""
+    return _turn(
+        [
+            {"type": "reasoning", "id": f"rs_{call_id}", "encrypted_content": "opaque"},
+            {"type": "function_call", "call_id": call_id, "name": name, "arguments": arguments},
+        ]
+    )
+
+
 def _final_turn(content):
-    """A scripted assistant turn with the final JSON answer (no tool calls)."""
-    return {"message": {"role": "assistant", "content": content}, "finish_reason": "stop"}
+    """A scripted turn with the final JSON answer (no tool calls)."""
+    message = {
+        "type": "message",
+        "role": "assistant",
+        "content": [{"type": "output_text", "text": content}],
+    }
+    return _turn([message], text=content)
 
 
 class _SearchSpy:
@@ -857,7 +863,7 @@ def test_weekly_tavily_health_and_rss_fallback(
     assert trace["searches_done"] == len(turns)
     if news:
         assert trace["searches"][0]["status"] == status
-        assert f'"status": "{status}"' in chat.calls[1]["messages"][-1]["content"]
+        assert f'"status": "{status}"' in chat.calls[1]["messages"][-1]["output"]
     if news == "unauthorized":
         assert trace["searches"][0]["strategies"]["news"] == {"status": "failed", "http_status": 401}
     assert (f"Tavily: **{label}**. Peticiones correctas: {successful}; fallidas: {failed}; "
@@ -1227,6 +1233,86 @@ def test_collect_rss_candidates_isolates_failures_and_deduplicates_urls():
 # -----------------------------------------------------------------------------
 
 
+def _chat_client(monkeypatch, envelope):
+    """Real client over a fake transport; returns it with the captured requests."""
+    requests = []
+
+    def fake_post(url, payload, *, headers, timeout):
+        requests.append((url, payload))
+        if isinstance(envelope, Exception):
+            raise envelope
+        return envelope
+
+    monkeypatch.setattr(_foundry, "http_post_json", fake_post)
+    client = FoundryChatClient(endpoint="https://example.test/", deployment="m", token="t")
+    return client, requests
+
+
+def test_chat_client_reasons_and_returns_tool_calls(monkeypatch):
+    output = _tool_turn("c1", "tavily_search", '{"query":"a"}')["output"]
+    client, requests = _chat_client(monkeypatch, {"status": "completed", "output": output})
+
+    result = client.complete([{"role": "user", "content": "hi"}], tools=[dt.TAVILY_TOOL])
+
+    url, body = requests[0]
+    assert url == "https://example.test/openai/v1/responses"
+    assert body["reasoning"] == {"effort": "medium"}
+    assert body["store"] is False and body["include"] == ["reasoning.encrypted_content"]
+    assert body["tools"][0]["name"] == "tavily_search"
+    assert result["output"] == output
+    assert [call["call_id"] for call in result["tool_calls"]] == ["c1"]
+
+
+def test_chat_client_returns_final_text_without_commentary(monkeypatch):
+    def message(phase, text):
+        return {"type": "message", "phase": phase, "content": [{"type": "output_text", "text": text}]}
+
+    client, requests = _chat_client(monkeypatch, {
+        "status": "completed",
+        "output": [message("commentary", "Thinking"), message("final_answer", "{}")],
+    })
+    result = client.complete([], response_format={"type": "json_object"})
+    assert requests[0][1]["text"] == {"format": {"type": "json_object"}}
+    assert result["text"] == "{}" and result["incomplete_reason"] == ""
+
+
+def test_chat_client_reports_incomplete_failed_and_timed_out_responses(monkeypatch):
+    client, _ = _chat_client(monkeypatch, {
+        "status": "incomplete", "incomplete_details": {"reason": "max_output_tokens"}, "output": [],
+    })
+    assert client.complete([])["incomplete_reason"] == "max_output_tokens"
+
+    client, _ = _chat_client(monkeypatch, {"status": "failed", "error": {"message": "boom"}})
+    with pytest.raises(dt.FoundryError, match="boom"):
+        client.complete([])
+
+    client, _ = _chat_client(monkeypatch, TimeoutError())
+    with pytest.raises(dt.FoundryError, match="timed out"):
+        client.complete([])
+
+
+def test_run_discovery_loop_replays_reasoning_items():
+    first = _tool_turn("c1", "tavily_search", '{"query":"a"}')
+    chat = FakeChatClient([first, _final_turn('{"candidates":[{"title":"X"}]}')])
+    _run_loop(chat, spy=_SearchSpy())
+    replayed = chat.calls[1]["messages"][2:]
+    assert replayed[:2] == first["output"]
+    assert replayed[2]["type"] == "function_call_output" and replayed[2]["call_id"] == "c1"
+
+
+def test_run_discovery_loop_recovers_from_an_incomplete_turn():
+    truncated = _turn(
+        [{"type": "reasoning", "id": "rs_1"}], incomplete_reason="max_output_tokens"
+    )
+    chat = FakeChatClient([truncated, _final_turn('{"candidates":[{"title":"X"}]}')])
+    assert _run_loop(chat, spy=_SearchSpy()) == [{"title": "X"}]
+    assert all(item.get("type") != "reasoning" for item in chat.calls[1]["messages"])
+
+    chat = FakeChatClient([truncated, truncated])
+    with pytest.raises(dt.FoundryError, match="max_output_tokens"):
+        _run_loop(chat, spy=_SearchSpy())
+
+
 def test_run_discovery_loop_search_then_final_candidates():
     # One tavily_search call, then a final JSON message -> candidates returned.
     chat = FakeChatClient(
@@ -1300,8 +1386,9 @@ def test_run_discovery_loop_search_budget_exhausted():
     assert candidates == [{"title": "Y"}]
     assert spy.queries == ["a"]  # only the first search ran; the second was blocked
     budget_msg = chat.calls[2]["messages"][-1]
-    assert budget_msg["role"] == "tool"
-    assert "budget exhausted" in budget_msg["content"]
+    assert budget_msg["type"] == "function_call_output"
+    assert budget_msg["call_id"] == "c2"
+    assert "budget exhausted" in budget_msg["output"]
 
 
 def test_run_discovery_loop_malformed_arguments():
@@ -1318,7 +1405,7 @@ def test_run_discovery_loop_malformed_arguments():
     assert candidates == [{"title": "Z"}]
     assert spy.queries == []
     err = chat.calls[1]["messages"][-1]
-    assert err["role"] == "tool" and "empty or invalid 'query'" in err["content"]
+    assert err["type"] == "function_call_output" and "empty or invalid 'query'" in err["output"]
 
 
 def test_run_discovery_loop_unknown_tool():
@@ -1334,7 +1421,7 @@ def test_run_discovery_loop_unknown_tool():
     assert candidates == [{"title": "W"}]
     assert spy.queries == []
     err = chat.calls[1]["messages"][-1]
-    assert err["role"] == "tool" and "unknown tool" in err["content"]
+    assert err["type"] == "function_call_output" and "unknown tool" in err["output"]
 
 
 def test_run_discovery_loop_forces_final_after_max_iterations():

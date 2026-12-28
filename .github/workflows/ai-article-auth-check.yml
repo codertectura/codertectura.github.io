@@ -97,15 +97,14 @@ jobs:
 
           VERBOSE="${VERBOSE:-false}"
           ENDPOINT="${AOAI_ENDPOINT%/}"                 # tolerate optional trailing slash
-          URL="${ENDPOINT}/openai/v1/chat/completions"  # Foundry Models v1 GA inference surface
+          URL="${ENDPOINT}/openai/v1/responses"         # Foundry Models v1 GA inference surface
           DEPLOYMENT="${AOAI_TEXT_DEPLOYMENT}"
           RESPONSE_FILE="${RUNNER_TEMP}/aoai_response.json"
 
           # Smallest valid request: a one-word user message and a tiny token cap.
-          # gpt-5.x are reasoning models -> they require "max_completion_tokens"
-          # ("max_tokens" is rejected). A 200 proves auth + RBAC + endpoint +
-          # deployment even if finish_reason ends up being "length".
-          REQUEST_BODY="{\"model\":\"${DEPLOYMENT}\",\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_completion_tokens\":16}"
+          # The cap includes reasoning tokens. A 200 proves auth + RBAC +
+          # endpoint + deployment even if the response status is "incomplete".
+          REQUEST_BODY="{\"model\":\"${DEPLOYMENT}\",\"input\":\"ping\",\"max_output_tokens\":16,\"store\":false}"
 
           echo "Endpoint  : ${URL}"
           echo "Deployment: ${DEPLOYMENT}"

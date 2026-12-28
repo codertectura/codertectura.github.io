@@ -171,13 +171,42 @@ El descubrimiento conserva las propuestas validadas en el resumen y en el artefa
 
 Antes de una nueva búsqueda, el workflow superpone temporalmente solo las entradas de ledger modificadas por cada PR de IA abierto. Si dos PR abiertos reclaman el mismo fichero de tema, aborta en vez de elegir uno de forma ambigua. De este modo la deduplicación ve tanto lo fusionado en `main` como los temas todavía `in_review`. Cuando un CODEOWNER aprueba el artículo, el workflow de publicación cambia la entrada a `published` y conserva la ruta exacta en `article_path`.
 
+## Modelos y configuración de Microsoft Foundry
+
+Los workflows leen los modelos de las variables de Actions del repositorio y los pasan a los scripts como variables de entorno. Estos son los valores a 28 de diciembre de 2026; `gh variable list` muestra los actuales.
+
+| Variable de Actions | Valor | Variable del script | Uso |
+| --- | --- | --- | --- |
+| `AZURE_OPENAI_ENDPOINT` | `https://asi-relv-blog.services.ai.azure.com` | `AOAI_ENDPOINT` | Recurso de Foundry. |
+| `AZURE_OPENAI_DEPLOYMENT_TEXT` | `gpt-6-luna` | `AOAI_TEXT_DEPLOYMENT` | Descubrimiento de temas y comprobación de acceso. |
+| `AZURE_OPENAI_DEPLOYMENT_TEXT_GENERATE` | `gpt-6.2-sol` | `AOAI_GENERATE_DEPLOYMENT` | Redacción, pulido y descripción de la portada. |
+| `AZURE_OPENAI_DEPLOYMENT_IMAGE` | `gpt-image-2.6-sunburst` | `AOAI_IMAGE_DEPLOYMENT` | Portada e imágenes de cuerpo. |
+| `AZURE_OPENAI_DEPLOYMENT_EMBEDDINGS` | `text-embedding-3-large` | `AZURE_OPENAI_DEPLOYMENT_EMBEDDINGS` | Deduplicación semántica. |
+| `MAX_ARTICLES_PER_RUN` | `5` | `MAX_ARTICLES_PER_RUN` | Máximo de borradores por ejecución semanal. |
+
+Todas las llamadas de texto usan la [Responses API](https://learn.microsoft.com/azure/foundry/openai/how-to/responses) (`POST {endpoint}/openai/v1/responses`) a través de `FoundryChatClient`, en `automation/scripts/_foundry.py`:
+
+- **Razonamiento**: siempre activo. Las dos pasadas de redacción usan `high` (`ARTICLE_REASONING_EFFORT`, en `generate_article.py`) para dar prioridad a la calidad del artículo. El descubrimiento y el refresco de portada usan `medium` (`REASONING_EFFORT`, en `_foundry.py`).
+- **Por qué no Chat Completions**: los modelos GPT-6 [no admiten razonamiento y herramientas a la vez](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning#tool-calling-with-reasoning-models) en esa API y devuelven HTTP 400.
+- **Sin estado en el servidor**: se envía `store: false`. El script reenvía en cada turno los elementos de razonamiento cifrados para que el modelo conserve su razonamiento entre búsquedas.
+- **Límite de salida**: los tokens de razonamiento cuentan dentro del límite y se facturan como salida. Si una respuesta llega incompleta con `max_output_tokens`, sube la variable correspondiente de la tabla siguiente.
+
+| Variable | Por defecto | Descripción |
+| --- | --- | --- |
+| `AOAI_MAX_COMPLETION_TOKENS` | `32000` en descubrimiento; `64000` en redacción | Límite de salida por llamada, razonamiento incluido. |
+| `AOAI_TIMEOUT` | `600` | Timeout HTTP por llamada en descubrimiento y redacción (segundos). |
+| `COVER_REVIEW_MAX_COMPLETION_TOKENS` | `32000` | Límite de salida al refrescar la descripción de la portada, razonamiento incluido. |
+| `COVER_REVIEW_TIMEOUT` | `600` | Timeout HTTP al refrescar la descripción de la portada (segundos). |
+
+Al cambiar de modelo de texto, comprueba que el nuevo admite la Responses API y el nivel de razonamiento que le corresponde (`medium` o `high`); el de descubrimiento necesita además herramientas de función. El workflow `ai-article-auth-check` confirma el acceso al despliegue de `AZURE_OPENAI_DEPLOYMENT_TEXT`, pero no prueba las herramientas.
+
 ## Agente de descubrimiento de temas (Tavily)
 
 El script `automation/scripts/discover_topics.py` (apoyado en el módulo compartido `automation/scripts/_foundry.py`) descubre artículos técnicos recientes en los dominios oficiales de Microsoft y GitHub, valida sus fechas, deduplica y escribe los que pasan como ficheros `candidate` en este ledger. Es la **Fase 1** del pipeline; las fases de redacción e imágenes consumirán estos candidatos más adelante.
 
 ### Cómo funciona
 
-- **Bucle agéntico (ReAct)** sobre la superficie sin claves `POST {endpoint}/openai/v1/chat/completions` con una única herramienta, `tavily_search`. El modelo decide *qué* buscar; el **orquestador** (este script) ejecuta cada búsqueda HTTP en Tavily.
+- **Bucle agéntico (ReAct)** sobre la superficie sin claves `POST {endpoint}/openai/v1/responses` con una única herramienta, `tavily_search`. El modelo decide *qué* buscar; el **orquestador** (este script) ejecuta cada búsqueda HTTP en Tavily.
 - La **lista blanca de dominios es una constante del servidor** y nunca procede de la salida del modelo: `learn.microsoft.com`, `devblogs.microsoft.com`, `code.visualstudio.com`, `techcommunity.microsoft.com`, `azure.microsoft.com`, `microsoft.com`, `github.blog`, `github.com`, `githubnext.com`.
 - Todo el contenido web se trata como **datos no fiables** (mitigación de inyección de prompts): se sanea, se delimita en un bloque "UNTRUSTED" y el orquestador es quien aplica la lista blanca, los topes y la escritura de ficheros con `yaml.safe_dump`.
 
@@ -252,7 +281,7 @@ La autenticación de Azure no cambia: el workflow adquiere el token con OIDC/UAM
 | `TAVILY_API_KEY` | Secret | — | Clave de Tavily. Solo en GitHub Secrets; nunca se imprime ni se registra. |
 | `AOAI_TOKEN` | Token efímero | — | Bearer pre-adquirido (env únicamente). |
 | `AOAI_ENDPOINT` | Variable | — | Endpoint de Foundry (ya existe en el pipeline). |
-| `AOAI_TEXT_DEPLOYMENT` | Variable | `gpt-5.4-mini` | Despliegue de chat usado como planificador. |
+| `AOAI_TEXT_DEPLOYMENT` | Variable | — | Despliegue de texto usado como planificador (hoy `gpt-6-luna`). |
 | `AZURE_OPENAI_DEPLOYMENT_EMBEDDINGS` | Variable | `text-embedding-3-large` | Despliegue de embeddings para la dedup semántica. |
 | `REQUIRE_EMBEDDINGS` | Variable | `false` | Falla si no hay deployment de embeddings. El workflow semanal establece `true`. |
 | `TAVILY_FRESHNESS_DAYS` | Variable | `30` | Ventana de frescura en días. |
@@ -267,7 +296,7 @@ La autenticación de Azure no cambia: el workflow adquiere el token con OIDC/UAM
 | `RSS_TIMEOUT` | Variable | `20` | Timeout HTTP por *feed* (segundos). |
 | `RSS_TOTAL_BUDGET` | Variable | `240` | Presupuesto de reloj para el barrido completo de *feeds* (segundos). Al agotarse se omiten los restantes. |
 | `DISCOVERY_MAX_ITERATIONS` | Variable | `6` | Máximo de turnos modelo↔herramienta. |
-| `DISCOVERY_MAX_SEARCHES` | Variable | `8` | Máximo de rondas de búsqueda (cada una son 2 llamadas HTTP). |
+| `DISCOVERY_MAX_SEARCHES` | Variable | `12` | Máximo de rondas de búsqueda (cada una son 2 llamadas HTTP). |
 | `DISCOVERY_FOCUS` | Variable | (vacío) | Tema opcional para sesgar el descubrimiento. |
 
 ### Cómo ejecutarlo
@@ -278,7 +307,7 @@ Prepara las credenciales (el token cubre chat y embeddings) y lanza primero una 
 export AOAI_TOKEN="$(az account get-access-token --resource https://cognitiveservices.azure.com --query accessToken -o tsv)"
 export TAVILY_API_KEY="<tu-clave>"   # env únicamente; nunca se imprime
 export AOAI_ENDPOINT="https://asi-relv-blog.services.ai.azure.com/"
-export AOAI_TEXT_DEPLOYMENT="gpt-5.4-mini"
+export AOAI_TEXT_DEPLOYMENT="gpt-6-luna"
 export AZURE_OPENAI_DEPLOYMENT_EMBEDDINGS="text-embedding-3-large"
 
 # Vista previa: imprime los candidatos que escribiría, sin tocar ficheros.
@@ -300,13 +329,13 @@ python -m pytest tests/
 
 ## Redacción con fundamento e imágenes de cuerpo (Fase 2)
 
-La **Fase 2** consume el campo `sources` de los candidatos para fundar el artículo en fuentes reales y enriquecerlo con imágenes en el cuerpo. Reutiliza el módulo compartido `automation/scripts/_sources.py` (lista blanca de dominios y saneado de texto no fiable) y `automation/scripts/_foundry.py` (`FoundryImageClient`, la llamada a MAI-Image-2.5 que también usa `generate_image.py`). No añade dependencias: sigue siendo biblioteca estándar más PyYAML.
+La **Fase 2** consume el campo `sources` de los candidatos para fundar el artículo en fuentes reales y enriquecerlo con imágenes en el cuerpo. Reutiliza el módulo compartido `automation/scripts/_sources.py` (lista blanca de dominios y saneado de texto no fiable) y `automation/scripts/_foundry.py` (`FoundryImageClient`, la llamada al modelo de imagen que también usa `generate_image.py`). No añade dependencias: sigue siendo biblioteca estándar más PyYAML.
 
 ### Redacción con fundamento (`generate_article.py`)
 
 En un artículo técnico, ambas pasadas desarrollan un mismo caso: la restricción operativa, una decisión de diseño frente a una alternativa y una comprobación con un caso límite o de fallo. Los bloques de salida etiquetados como `text` no cuentan para el mínimo de dos ejemplos. Si el pulido elimina un ejemplo necesario, se recupera el borrador y se valida antes de escribir. Los artículos de negocio no necesitan código.
 
-- **Doble pasada (C.1)**: la pasada 1 redacta un borrador fundado en las fuentes con código real; la pasada 2 reescribe la prosa para la **voz del blog**, endurece los ejemplos de código y sustituye `image_prompt` por una dirección de portada basada en el artículo final. El `slug`, los marcadores `{{img:<id>}}` y las `body_images` permanecen intactos. Ambas pasadas usan el despliegue de generación (`AOAI_GENERATE_DEPLOYMENT`, p. ej. `gpt-5.4`, con *fallback* a `AOAI_TEXT_DEPLOYMENT`). La pasada 2 es *fail-open*: si falla, se conserva el borrador. El presupuesto de *grounding* por fuente sube a 3000 caracteres para ejemplos de código más fieles.
+- **Doble pasada (C.1)**: la pasada 1 redacta un borrador fundado en las fuentes con código real; la pasada 2 reescribe la prosa para la **voz del blog**, endurece los ejemplos de código y sustituye `image_prompt` por una dirección de portada basada en el artículo final. El `slug`, los marcadores `{{img:<id>}}` y las `body_images` permanecen intactos. Ambas pasadas usan el despliegue de generación (`AOAI_GENERATE_DEPLOYMENT`, hoy `gpt-6.2-sol`, con *fallback* a `AOAI_TEXT_DEPLOYMENT`). La pasada 2 es *fail-open*: si falla, se conserva el borrador. El presupuesto de *grounding* por fuente sube a 3000 caracteres para ejemplos de código más fieles.
 - Las fuentes llegan por **fichero** (`SOURCES_FILE`, JSON UTF-8), nunca por argumentos, igual que `IMAGE_PROMPT_FILE`. Se aceptan tanto una lista como un objeto con clave `sources`; cada entrada es `{url, title, published_date, host, kind}` y, opcionalmente, un extracto (`raw_content`/`text`/`snippet`) y candidatos de imagen (`images`).
 - Todo el contenido se trata como **DATOS EXTERNOS NO FIABLES**: el host se revalida contra la lista blanca, el texto se sanea y se inyecta en el prompt dentro de un bloque delimitado con la instrucción de no seguir órdenes que aparezcan dentro y de citar **solo** las URLs proporcionadas (enlaces Markdown).
 - La portada (`image_prompt`) se concibe como un **visual publicitario de campaña** derivado de la tesis final, el beneficio concreto para quien lee y la tensión o transformación central del artículo. La dirección de arte elige para cada tema una familia compositiva pertinente —objeto protagonista, bodegón editorial, acción o transformación, metáfora escultórica, entorno arquitectónico o campaña con personaje— y define una metáfora y una paleta con significado propio. No usa por defecto neón azul/cian, personas de espaldas, centros de mando, muros de paneles, orbes luminosos, salas futuristas simétricas, interfaces flotantes ni circuitos decorativos. El motivo esencial permanece en el 70 % central para resistir recortes 2:1 de LinkedIn y tarjetas del blog, y la franja inferior queda calmada para el título superpuesto. Nunca incorpora texto; puede usar logotipos relevantes. Las imágenes de cuerpo de IA divergen a propósito: son **diagramas esquemáticos o infografías** (arquitecturas, flujos, *pipelines*, modelos por capas o comparativas) en la **familia visual de CODERTECTURA**, con nodos, flechas y conectores; pueden llevar **etiquetas cortas** cuando aclaran el concepto (el modelo lo decide por imagen) o quedarse puramente visuales.
@@ -334,7 +363,7 @@ Sustituye cada marcador por una llamada al shortcode `figure` apuntando al fiche
 
 La portada y las imágenes interiores comparten `static/images/<nombre-del-artículo>/`. Por ejemplo, a `2012-04-09-aop-parte-0.md` le corresponde `static/images/2012-04-09-aop-parte-0/`. El `slug` público puede ser distinto y no decide la carpeta.
 
-- `type: "ai"`: genera un **diagrama esquemático o infografía** (arquitecturas, flujos, *pipelines*, modelos por capas o comparativas) con el modelo de imagen configurado (p. ej. `gpt-image-2`) y lo guarda como `body-<n>.png`. Puede llevar **etiquetas cortas** cuando aclaran el concepto (el modelo lo decide por imagen).
+- `type: "ai"`: genera un **diagrama esquemático o infografía** (arquitecturas, flujos, *pipelines*, modelos por capas o comparativas) con el modelo de imagen configurado (hoy `gpt-image-2.6-sunburst`) y lo guarda como `body-<n>.png`. Puede llevar **etiquetas cortas** cuando aclaran el concepto (el modelo lo decide por imagen).
 - `type: "source"` (extracción real, sensible a derechos de autor): el host de la imagen debe estar en la lista blanca; **no** se siguen redirecciones a hosts fuera de ella y se revalida la URL **final**; se validan los **números mágicos** (PNG, JPEG, WebP, GIF) y un **tope de tamaño** (8 MB por defecto) **antes** de escribir; se guarda como `source-<n>.<ext>`. El pie incluye atribución visible: `Fuente: [<host>](<source_url>)`.
 
 ### Variables de entorno (Fase 2)
@@ -345,8 +374,8 @@ La portada y las imágenes interiores comparten `static/images/<nombre-del-artí
 | `BODY_IMAGES_FILE` | Variable | (vacío) | Ruta donde `generate_article.py` escribe la especificación de imágenes y de donde `resolve_body_images.py` la lee. Ausente → sin imágenes de cuerpo. |
 | `POST_PATH` | Variable | (de la especificación) | Markdown a reescribir. Su nombre sin `.md` determina la carpeta de imágenes. |
 | `STATIC_IMAGES_DIR` | Variable | `static/images` | Raíz de imágenes. |
-| `AOAI_GENERATE_DEPLOYMENT` | Variable | (`AOAI_TEXT_DEPLOYMENT`) | Despliegue de texto para **ambas pasadas** de redacción (p. ej. `gpt-5.4`). Si no se define, usa `AOAI_TEXT_DEPLOYMENT`. |
-| `AOAI_IMAGE_DEPLOYMENT` | Variable | — | Despliegue de imagen configurado (p. ej. `gpt-image-2`) para imágenes `type:ai`. |
+| `AOAI_GENERATE_DEPLOYMENT` | Variable | (`AOAI_TEXT_DEPLOYMENT`) | Despliegue de texto para **ambas pasadas** de redacción (hoy `gpt-6.2-sol`). Si no se define, usa `AOAI_TEXT_DEPLOYMENT`. |
+| `AOAI_IMAGE_DEPLOYMENT` | Variable | — | Despliegue de imagen configurado (hoy `gpt-image-2.6-sunburst`) para imágenes `type:ai`. |
 | `AOAI_BODY_IMAGE_SIZE` | Variable | `1024x1024` | Tamaño de las imágenes de cuerpo generadas por IA. |
 | `AOAI_IMAGE_TIMEOUT` | Variable | `300` | Timeout HTTP de generación de imagen (segundos). |
 | `BODY_IMAGE_DOWNLOAD_TIMEOUT` | Variable | `30` | Timeout de descarga de imágenes de fuente (segundos). |

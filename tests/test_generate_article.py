@@ -37,7 +37,7 @@ def test_cover_folder_matches_dated_filename_without_changing_permalink_slug():
                "AOAI_TOKEN": "offline", "AOAI_ENDPOINT": "https://example.invalid",
                "AOAI_TEXT_DEPLOYMENT": "offline", "ARTICLE_TOPIC": article["title"]}
         with patch.dict(os.environ, env, clear=True), patch.object(sys, "argv", ["generate_article"]), \
-             patch.object(ga, "_http_chat_json", return_value=(article, "stop", json.dumps(article))):
+             patch.object(ga, "_http_chat_json", return_value=(article, "", json.dumps(article))):
             ga.main()
 
         outputs = dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
@@ -951,6 +951,7 @@ def test_technical_code_requirement_mandates_the_hands_on_contract():
     assert "IN SPANISH" in fragment
     assert "stay in English" in fragment
     assert "FORBIDDEN" in fragment
+    assert "Before answering, review the code" in fragment
 
 
 def test_call_foundry_injects_technical_requirement_only_for_technical():
@@ -960,7 +961,7 @@ def test_call_foundry_injects_technical_requirement_only_for_technical():
         captured["user_content"] = kwargs["user_content"]
         return (
             {"title": "t", "description": "d", "body_markdown": "b"},
-            "stop",
+            "",
             '{"title": "t"}',
         )
 
@@ -1061,6 +1062,21 @@ def test_validate_technical_code_fails_when_blocks_are_missing():
     assert any("at least 2" in error for error in errors)
 
 
+def test_article_passes_use_high_reasoning(monkeypatch):
+    calls = []
+
+    def complete(self, messages, **kwargs):
+        calls.append(kwargs)
+        return {"output": [], "text": "{}", "tool_calls": [], "incomplete_reason": ""}
+
+    monkeypatch.setattr(ga.FoundryChatClient, "complete", complete)
+    options = dict(endpoint="https://example.invalid", deployment="offline", token="offline",
+                   max_completion_tokens=100, timeout=1.0)
+    ga.call_foundry(**options, topic="Tema")
+    ga.polish_article(**options, draft={"title": "Tema", "body_markdown": "Texto"})
+    assert [call["reasoning_effort"] for call in calls] == ["high", "high"]
+
+
 def test_polish_cannot_replace_the_technical_implementation_with_terminal_output(monkeypatch):
     draft = {"title": "Despliegue", "body_markdown": _CLEAN_TECHNICAL_BODY}
     command_and_output = "```bash\naz group list\n```\n\n```text\n[]\n```"
@@ -1070,7 +1086,7 @@ def test_polish_cannot_replace_the_technical_implementation_with_terminal_output
 
     def polish(**kwargs):
         messages.append(kwargs["user_content"])
-        return {"body_markdown": command_and_output}, "stop", "{}"
+        return {"body_markdown": command_and_output}, "", "{}"
 
     monkeypatch.setattr(ga, "_http_chat_json", polish)
     options = dict(endpoint="https://example.invalid", deployment="offline", token="offline",

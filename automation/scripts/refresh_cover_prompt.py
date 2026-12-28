@@ -25,8 +25,8 @@ MIN_COVER_PROMPT_CHARS = 80
 MAX_COVER_PROMPT_CHARS = 2400
 MAX_ARTICLE_EXCERPT_CHARS = 2000
 MAX_CHANGE_REQUEST_CHARS = 600
-DEFAULT_TIMEOUT = 180.0
-DEFAULT_MAX_COMPLETION_TOKENS = 1200
+DEFAULT_TIMEOUT = 600.0
+DEFAULT_MAX_COMPLETION_TOKENS = 32000  # includes reasoning tokens
 
 SYSTEM_PROMPT = f"""\
 You revise ONLY the cover-image brief for an existing CODERTECTURA article draft.
@@ -264,12 +264,12 @@ def main() -> None:
                 {"role": "user", "content": user_prompt},
             ],
             response_format={"type": "json_object"},
-            max_completion_tokens=max_completion_tokens,
+            max_output_tokens=max_completion_tokens,
         )
     except FoundryError as exc:
         fail(str(exc))
 
-    content = (response.get("message") or {}).get("content")
+    content = response["text"]
     try:
         image_prompt = parse_image_prompt(content)
     except ValueError as exc:

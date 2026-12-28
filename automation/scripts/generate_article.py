@@ -26,15 +26,15 @@ ARTICLE_TOPIC / --topic       Required. The topic to write about. May be in
 AOAI_ENDPOINT / --endpoint    Foundry endpoint, e.g.
                               https://asi-relv-blog.services.ai.azure.com/
 AOAI_GENERATE_DEPLOYMENT      Optional. Article-writing deployment used for BOTH
-                              generation passes (e.g. full gpt-5.4). Falls back to
+                              generation passes (e.g. gpt-6.2-sol). Falls back to
                               AOAI_TEXT_DEPLOYMENT when unset.
-AOAI_TEXT_DEPLOYMENT          Text deployment name, e.g. gpt-5.4-mini. Used as the
+AOAI_TEXT_DEPLOYMENT          Text deployment name, e.g. gpt-6-luna. Used as the
   / --deployment              generation fallback (and by topic discovery).
 AOAI_TOKEN                    Required. Pre-acquired bearer token (env ONLY).
 POSTS_DIR / --posts-dir       Output directory. Default: content/posts.
-AOAI_MAX_COMPLETION_TOKENS    Output budget. Default: 16000 (gpt-5.x reasoning
-                              models bill reasoning + completion against this).
-AOAI_TIMEOUT                  HTTP timeout in seconds. Default: 300.
+AOAI_MAX_COMPLETION_TOKENS    Output budget, including reasoning tokens.
+                              Default: 64000.
+AOAI_TIMEOUT                  HTTP timeout in seconds. Default: 600.
 SOURCES_FILE                  Optional. Path to a UTF-8 JSON file with the
                               grounding sources (a ``sources`` list, or a bare
                               list) of ``{url, title, published_date, host, kind}``
@@ -74,14 +74,13 @@ import json
 import os
 import re
 import sys
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from typing import NoReturn
 
 import yaml
 
 from _cover_style import COVER_BRIEF_SPEC
+from _foundry import FoundryChatClient, FoundryError
 from _sources import (
     extract_host,
     host_is_allowed,
@@ -94,7 +93,7 @@ from _text import slugify
 
 # Version of the editorial prompt below. Stored in the post's `ai.prompt_version`
 # for provenance/auditing. Bump it whenever the prompt/voice changes.
-PROMPT_VERSION = "2026-12-04.1"
+PROMPT_VERSION = "2026-12-28.1"
 
 MIN_COVER_PROMPT_CHARS = 80
 MAX_COVER_PROMPT_CHARS = 2400
@@ -254,6 +253,14 @@ functions, classes, resource names) stay in English.
 - Placeholders are FORBIDDEN inside code: never TODO, FIXME, "your-...", <YOUR_...>, \
 REPLACE_ME, INSERT_..., foo/bar/baz, "placeholder" or "dummy" values. Use realistic, \
 concrete names and values tied to the article's narrative.
+- Technical quality comes first. The word target applies to prose only: code does not \
+count, so never shorten or drop a step to fit it.
+- Before answering, review the code as a demanding senior engineer would, following the \
+walkthrough from a clean environment. Check that every variable, file, resource and \
+import is defined before its use; that commands, flags, API names and versions exist and \
+agree with the sources; that errors are handled where the example can fail; that no \
+secret is hard-coded; and that each expected output matches what the code produces. Fix \
+what fails, and remove any claim or call you cannot support.
 """
 
 STYLE_EXEMPLARS = """\
@@ -1186,12 +1193,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--endpoint", default=os.environ.get("AOAI_ENDPOINT"))
     parser.add_argument(
         "--deployment",
-        # Article writing prefers a dedicated deployment (e.g. full gpt-5.4) and falls
-        # back to the shared text deployment (e.g. gpt-5.4-mini) used by topic discovery.
+        # Article writing prefers a dedicated deployment (e.g. gpt-6.2-sol) and falls
+        # back to the shared text deployment (e.g. gpt-6-luna) used by topic discovery.
         default=os.environ.get("AOAI_GENERATE_DEPLOYMENT") or os.environ.get("AOAI_TEXT_DEPLOYMENT"),
     )
     parser.add_argument("--posts-dir", default=os.environ.get("POSTS_DIR", "content/posts"))
     return parser.parse_args()
+
+
+# Both writing passes favour article quality over cost and latency.
+ARTICLE_REASONING_EFFORT = "high"
 
 
 class _ChatError(Exception):
@@ -1209,84 +1220,50 @@ def _http_chat_json(
     max_completion_tokens: int,
     timeout: float,
 ) -> "tuple[dict, str, str]":
-    """POST one chat-completions request; return ``(article, finish_reason, content)``.
+    """Request one JSON object; return ``(article, incomplete_reason, content)``.
 
     ``article`` is the JSON object the model returned in its message content. Raises
     :class:`_ChatError` (never calls :func:`fail`) on any transport/HTTP/parse error so
     the caller decides whether to abort or degrade. The bearer token is only ever used
     in the Authorization header; it is never printed or returned.
     """
-    url = f"{endpoint.rstrip('/')}/openai/v1/chat/completions"
-    request_body = {
-        "model": deployment,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_content},
-        ],
-        # gpt-5.x are reasoning models: they require max_completion_tokens
-        # (max_tokens is rejected).
-        "max_completion_tokens": max_completion_tokens,
-        # Force a strict JSON object response.
-        "response_format": {"type": "json_object"},
-    }
-    request = urllib.request.Request(
-        url,
-        data=json.dumps(request_body).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "User-Agent": "codertectura-article-bot/1.0",
-        },
-        method="POST",
+    client = FoundryChatClient(
+        endpoint=endpoint, deployment=deployment, token=token, timeout=timeout
     )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            raw = response.read().decode("utf-8")
-    except urllib.error.HTTPError as exc:
-        try:
-            # The response body is model/API output (no secrets) -> safe to show
-            # a short snippet for diagnostics.
-            body = exc.read().decode("utf-8", "replace")[:800]
-        except Exception:  # noqa: BLE001 - diagnostics only, never fatal here
-            body = "(no response body)"
-        raise _ChatError(
-            f"Foundry inference failed with HTTP {exc.code}. "
-            f"Endpoint/deployment: {url} / {deployment}. Response snippet: {body}"
-        ) from exc
-    except urllib.error.URLError as exc:
-        raise _ChatError(f"could not reach Foundry endpoint {url}: {exc.reason}") from exc
+        result = client.complete(
+            [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+            # Force a strict JSON object response.
+            response_format={"type": "json_object"},
+            max_output_tokens=max_completion_tokens,
+            reasoning_effort=ARTICLE_REASONING_EFFORT,
+        )
+    except FoundryError as exc:
+        raise _ChatError(f"Foundry inference failed for '{deployment}': {exc}") from exc
 
-    try:
-        envelope = json.loads(raw)
-    except json.JSONDecodeError as exc:
+    content = result["text"]
+    incomplete_reason = result["incomplete_reason"]
+    if not content.strip():
         raise _ChatError(
-            "Foundry returned a non-JSON HTTP body (could not decode the envelope)"
-        ) from exc
-
-    choices = envelope.get("choices") or []
-    if not choices:
-        raise _ChatError("Foundry response contained no choices")
-
-    first = choices[0]
-    finish_reason = first.get("finish_reason")
-    content = (first.get("message") or {}).get("content")
-    if not isinstance(content, str) or not content.strip():
-        raise _ChatError(
-            "Foundry response had empty message content "
-            f"(finish_reason={finish_reason!r}); try a larger AOAI_MAX_COMPLETION_TOKENS"
+            "Foundry response had no text "
+            f"(incomplete_reason={incomplete_reason!r}); try a larger AOAI_MAX_COMPLETION_TOKENS"
         )
 
     try:
         article = json.loads(content)
     except json.JSONDecodeError as exc:
         raise _ChatError(
-            "the model did not return valid JSON in its message content"
+            "the model did not return valid JSON in its message content "
+            f"(incomplete_reason={incomplete_reason!r})"
         ) from exc
 
     if not isinstance(article, dict):
         raise _ChatError("the model JSON was not an object")
 
-    return article, finish_reason or "", content
+    return article, incomplete_reason, content
 
 
 def call_foundry(
@@ -1337,14 +1314,15 @@ def call_foundry(
         debug["system_prompt"] = SYSTEM_PROMPT_DRAFT
         debug["user_prompt"] = user_content
         debug["foundry_request"] = {
-            "url": f"{endpoint.rstrip('/')}/openai/v1/chat/completions",
+            "url": f"{endpoint.rstrip('/')}/openai/v1/responses",
             "model": deployment,
-            "max_completion_tokens": max_completion_tokens,
-            "response_format": {"type": "json_object"},
+            "reasoning": {"effort": ARTICLE_REASONING_EFFORT},
+            "max_output_tokens": max_completion_tokens,
+            "text": {"format": {"type": "json_object"}},
         }
 
     try:
-        article, finish_reason, content = _http_chat_json(
+        article, incomplete_reason, content = _http_chat_json(
             endpoint=endpoint,
             deployment=deployment,
             token=token,
@@ -1356,16 +1334,16 @@ def call_foundry(
     except _ChatError as exc:
         fail(str(exc))
 
-    if finish_reason == "length":
+    if incomplete_reason:
         warn(
-            "the model output was truncated (finish_reason=length); the article may be "
+            f"the model output was truncated ({incomplete_reason}); the article may be "
             "incomplete. Consider increasing AOAI_MAX_COMPLETION_TOKENS."
         )
 
     if debug is not None:
         debug["model_response_content"] = content
         debug["model_response_json"] = article
-        debug["finish_reason"] = finish_reason
+        debug["incomplete_reason"] = incomplete_reason
 
     return article
 
@@ -1420,7 +1398,7 @@ def polish_article(
         debug["polish_user_prompt"] = user_content
 
     try:
-        refined, finish_reason, content = _http_chat_json(
+        refined, incomplete_reason, content = _http_chat_json(
             endpoint=endpoint,
             deployment=deployment,
             token=token,
@@ -1433,9 +1411,9 @@ def polish_article(
         warn(f"voice/code polish pass failed ({exc}); keeping the draft unchanged")
         return draft
 
-    if finish_reason == "length":
+    if incomplete_reason:
         warn(
-            "the voice/code polish output was truncated (finish_reason=length); keeping "
+            f"the voice/code polish output was truncated ({incomplete_reason}); keeping "
             "the draft unchanged"
         )
         return draft
@@ -1631,11 +1609,11 @@ def main() -> None:
         fail("no bearer token provided (set AOAI_TOKEN; never pass it on the command line)")
 
     try:
-        max_completion_tokens = int(os.environ.get("AOAI_MAX_COMPLETION_TOKENS", "16000"))
+        max_completion_tokens = int(os.environ.get("AOAI_MAX_COMPLETION_TOKENS", "64000"))
     except ValueError:
         fail("AOAI_MAX_COMPLETION_TOKENS must be an integer")
     try:
-        timeout = float(os.environ.get("AOAI_TIMEOUT", "300"))
+        timeout = float(os.environ.get("AOAI_TIMEOUT", "600"))
     except ValueError:
         fail("AOAI_TIMEOUT must be a number (seconds)")
 
