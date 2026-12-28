@@ -67,12 +67,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # ---------------------------------------------------------------------
-      # 1) Sign in to Azure using GitHub OIDC. No secrets: azure/login@v2
+      # 1) Sign in to Azure using GitHub OIDC. No secrets: azure/login@v3
       #    exchanges the workflow's OIDC token for an Azure token via the UAMI's
       #    federated credential. Action version is pinned for supply-chain safety.
       # ---------------------------------------------------------------------
       - name: Azure login (OIDC, no secrets)
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ env.AZURE_CLIENT_ID }}
           tenant-id: ${{ env.AZURE_TENANT_ID }}

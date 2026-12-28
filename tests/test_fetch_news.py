@@ -131,3 +131,28 @@ def test_main_keeps_history_when_every_feed_fails(monkeypatch, tmp_path):
 
     assert news.main([]) == 1
     assert output.read_text(encoding="utf-8") == '{"items": []}'
+
+
+def test_main_reports_feeds_new_articles_and_image_lookups(monkeypatch, tmp_path, capsys):
+    date = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stored = article("https://example.com/old", title="Old", date=date, image="")
+    fresh = article("https://example.com/new", title="New ##[error]", date=date)
+    results = {"ok": [stored, fresh], "empty": [], "broken": None}
+    output = tmp_path / "news.json"
+    output.write_text(news.render([stored], ["a"]), encoding="utf-8")
+    monkeypatch.setattr(news, "OUTPUT_FILE", output)
+    monkeypatch.setattr(news, "PAGE_DELAY_SECONDS", 0)
+    monkeypatch.setattr(news, "load_sources", lambda path: [("a", name) for name in results])
+    monkeypatch.setattr(news, "fetch_feed", lambda source: results[source[1]])
+    monkeypatch.setattr(news, "find_page_image", lambda url: "https://example.com/cover.png")
+
+    assert news.main([]) == 0
+
+    log = capsys.readouterr().out.splitlines()
+    assert f"[a] ok: 2 entries, latest {date[:10]}" in log
+    assert "[a] empty: 0 entries" in log
+    assert "[a] broken: FAILED" in log
+    assert "::group::New articles (1)" in log
+    assert f"{date[:10]} [a] New ## [error] - https://example.com/new" in log
+    assert "example.com: 1 pages, 1 with image, 0 to retry next run" in log
+    assert log.count("::endgroup::") == 3
