@@ -3,12 +3,13 @@ slug: contar-lineas-de-codigo
 title: "Contar Líneas de Código"
 excerpt: "Contar líneas de código no necesariamente puede considerarse como una métrica fiable de la calidad del código. No por tener más o por tener menos líneas de código un sistema es mejor o peor. Sin embargo, no deja de ser una métrica importante parea ciertos escenarios, y quizás sea una de las más antiguas."
 date: 2014-03-24 00:00:00 +0200
-lastmod: 2023-10-29 00:00:00 +0200
 url: "/posts/contar-lineas-de-codigo/"
 image:
     path: /images/2014-03-24-contar-lineas-de-codigo/header.png
     thumbnail: /images/2014-03-24-contar-lineas-de-codigo/thumbnail.png
 categories:
+    - .NET
+tags:
     - Visual Studio
 ---
 

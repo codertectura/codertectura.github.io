@@ -3,12 +3,13 @@ slug: compartimoss-unplugged-48
 title: "Me invitaron al CompartiMOSS Unplugged #48"
 excerpt: "Tengo el honor y el placer de haber sido invitado a participar en la sesión #48 de CompartiMOSS Unplugged, donde junto a otros grandes del sector, conversamos sobre las últimas novedades presentadas durante el evento Microsoft Build 2022."
 date: 2022-06-01 00:00:00 +0000
-lastmod: 2023-11-03 00:00:00 +0000
 url: "/posts/compartimoss-unplugged-48/"
 image:
   thumbnail: /images/2022-06-01-compartimoss-unplugged-48/thumbnail.png
 categories:
   - Inteligencia Artificial
+  - Comunidad
+tags:
   - CompartiMOSS
   - Microsoft Build
 ---

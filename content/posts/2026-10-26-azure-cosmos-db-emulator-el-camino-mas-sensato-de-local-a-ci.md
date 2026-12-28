@@ -11,10 +11,9 @@ categories:
 - Arquitectura de Software
 tags:
 - Azure Cosmos DB
-- .NET
 - Pruebas de integración
-- GitHub Actions
-- Docker
+- GitHub
+- Contenedores
 image: /images/2026-10-26-azure-cosmos-db-emulator-el-camino-mas-sensato-de-local-a-ci/cover.png
 comments: true
 ai:

@@ -3,15 +3,16 @@ slug: integrando-otros-llms-con-semantic-kernel
 title: "Integrando otros LLMs con Semantic Kernel"
 excerpt: "Usando Semantic Kernel podemos integrar diversos tipos de Large Language Models (LLMs), no sólo los de OpenAI, en nuestras soluciones de inteligencia artificial.<br><br>En esta publicación te muestro cómo lograrlo."
 date: 2023-07-20 00:00:00 +0000
-lastmod: 2023-10-29 00:00:00 +0000
 url: "/posts/integrando-otros-llms-con-semantic-kernel/"
 image:
  path: /images/2023-07-20-integrando-otros-llms-con-semantic-kernel/header.png
  thumbnail: /images/2023-07-20-integrando-otros-llms-con-semantic-kernel/thumbnail.png
 categories:
  - Tutorial
- - C#
+ - .NET
  - Inteligencia Artificial
+tags:
+ - C#
  - Semantic Kernel
 ---
 

@@ -7,10 +7,9 @@ url: "/posts/nos-vemos-en-microsoft-365-live-2023/"
 image:
  thumbnail: /images/2023-10-25-nos-vemos-en-microsoft-365-live-2023/thumbnail.png
 categories:
-  - Eventos
-  - Microsoft 365 Live
+  - Comunidad
   - Inteligencia Artificial
-  - Power Automate
+tags:
   - OpenAI
 ---
 ¡En el último minuto se me ocurrió una idea de sesión para la cuarta edición del evento on-line Microsoft 365 Live!

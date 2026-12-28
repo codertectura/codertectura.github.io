@@ -3,7 +3,6 @@ slug: propulsion-lab-4-dublin
 title: "Estuve en el Propulsion Lab IV en Dublín"
 excerpt: "Una muestra de mi participación en el evento Propulsion Lab IV de ENCAMINA realizado en Dublín, con temáticas tan interesantes como el Metaverso y las últimas novedades en Inteligencia Artificial aplicada a los negocios y la colaboración."
 date: 2022-11-17 00:00:00 +0000
-lastmod: 2023-11-03 00:00:00 +0000
 url: "/posts/propulsion-lab-4-dublin/"
 image:
   thumbnail: /images/2022-11-17-propulsion-lab-4-dublin/thumbnail.png
@@ -65,9 +64,7 @@ gallery_4:
     imagePath: /images/2022-11-17-propulsion-lab-4-dublin/foro_marcas_renombradas.jpg
 categories:
  - Inteligencia Artificial
- - Metaverso
- - Propulsion Lab
- - Eventos
+ - Comunidad
 ---
 Pues he vivido una experiencia increíble gracias a la oportunidad que me dió <a href="https://www.encamina.com/" target="_blank" rel="noopener noreferrer">ENCAMINA</a> de participar en su evento <a href="https://blogs.encamina.com/encamina-se-mueve/propulsion-lab-iv-colaboracion-en-el-multiverso/" target="_blank" rel="noopener noreferrer">Propulsion Lab IV</a>, que en esta ocación se realizó en Dublín (Irlanda) en las oficinas de Microsoft.
 

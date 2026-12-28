@@ -1,57 +1,43 @@
 ---
 title: "Política de cookies"
+description: "Qué cookies y servicios externos intervienen cuando visitas CODERTECTURA, y cuándo se cargan."
 slug: "privacy"
 url: "/privacy/"
 ---
 
-# Política de cookies
+CODERTECTURA no crea cookies propias, no muestra publicidad y no usa herramientas de analítica. Los vídeos y las presentaciones de algunos artículos sí pueden usar cookies de terceros, y solo se cargan si las aceptas.
 
-Esta web utiliza ‘cookies’ propias y de terceros para ofrecerle una mejor experiencia y servicio. Al navegar o utilizar nuestros servicios el usuario acepta el uso que hacemos de las ‘cookies’. Sin embargo, el usuario tiene la opción de impedir la generación de ‘cookies’ y la eliminación de las mismas mediante la selección de la correspondiente opción en su navegador. En caso de bloquear el uso de ‘cookies’ en su navegador es posible que algunos servicios o funcionalidades de la página web no estén disponibles.
+## Tu elección
 
-## ¿Qué es una ‘cookie’?
+Puedes aceptar o rechazar las cookies de terceros en el aviso que aparece al entrar. Si las rechazas, podrás leer todo el blog, y en lugar de cada vídeo o presentación verás un enlace para abrirlo en el servicio original.
 
-Una ‘cookie’ es un pequeño fragmento de texto que los sitios web envían al navegador y que se almacenan en el terminal del usuario, el cual puede ser un ordenador personal, un teléfono móvil, una tableta, etc. Estos archivos permiten que el sitio web recuerde información sobre su visita, como el idioma y las opciones preferidas, lo que puede facilitar su próxima visita y hacer que el sitio resulte más útil al personalizar su contenido. Las ‘cookies’ desempeñan un papel muy importante, al mejorar la experiencia del uso de la web.
+Para cambiar de opinión, pulsa «Configurar cookies» al pie de cualquier página. Tu elección se guarda en el almacenamiento local de tu navegador durante 24 meses; después te volveremos a preguntar.
 
-## ¿Cómo se utilizan las ‘cookies’?
+## Vídeos, presentaciones y comentarios
 
-Al navegar por este portal web el usuario está aceptando que se puedan instalar ‘cookies’ en su terminal y que nos permiten conocer la siguiente información:
+| Contenido | Servicio | Qué puede guardar |
+| --- | --- | --- |
+| Vídeos, si aceptas | YouTube (Google), en su modo de privacidad mejorada | Cookies y datos locales para reproducir el vídeo, medir el uso o mostrar publicidad |
+| Presentaciones, si aceptas | SlideShare (Scribd) | Cookies para identificar tu navegador, medir el uso o mostrar publicidad |
+| Comentarios, siempre | Giscus y GitHub | Un identificador de sesión en el almacenamiento local, solo si inicias sesión con GitHub |
 
-- Información estadística del uso de la web.
-- El ‘login’ del usuario para mantener la sesión activa en la web.
-- El formato de la web preferente en el acceso desde dispositivos móviles.
-- Las últimas búsquedas realizadas en los servicios de la web y datos de personalización de estos servicios.
-- Información sobre los anuncios que se muestran al usuario.
-- Información de las encuestas en las que ha participado el usuario.
-- Datos de la conexión con las redes sociales para los usuarios que acceden con su usuario de Facebook o Twitter.
+Cada servicio aplica su propia política:
 
-## Tipos de ‘cookies’ utilizadas
+- [Privacidad de Google](https://policies.google.com/privacy?hl=es)
+- [Privacidad de Scribd y SlideShare](https://support.scribd.com/hc/es/articles/210129366)
+- [Privacidad de Giscus](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md)
+- [Privacidad de GitHub](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement)
 
-Esta web utiliza tanto ‘cookies’ temporales de sesión como ‘cookies’ permanentes. Las ‘cookies’ de sesión almacenan datos únicamente mientras el usuario accede a la web y las ‘cookies’ permanentes almacenan los datos en el terminal para que sean accedidos y utilizados en más de una sesión.
+## Otros recursos externos
 
-Según la finalidad para la que se traten los datos obtenidos a través de las ‘cookies’, el web puede utilizar:
+Estos servicios también reciben tu dirección IP, como cualquier servidor al que se conecta tu navegador:
 
-### ‘Cookies’ técnicas
+- **GitHub Pages** aloja el blog y registra las direcciones IP de las visitas por motivos de seguridad.
+- **cdnjs (Cloudflare)** sirve los iconos.
+- **Los sitios de origen de las imágenes** de las páginas de Noticias y Comunidad sirven las miniaturas. Algunos intentan guardar cookies técnicas; el blog no carga las imágenes de aquellos en los que hemos comprobado que el navegador las acepta.
 
-Son aquéllas que permiten al usuario la navegación a través de la página web o aplicación y la utilización de las diferentes opciones o servicios que en ella existen. Por ejemplo, controlar el tráfico y la comunicación de datos, identificar la sesión, acceder a las partes web de acceso restringido, recordar los elementos que integran un pedido, realizar la solicitud de inscripción o participación en un evento, utilizar elementos de seguridad durante la navegación y almacenar contenidos para la difusión de videos o sonido.
+## Cómo borrar las cookies
 
-### ‘Cookies’ de personalización
+Rechazar las cookies impide que se guarden más, pero no borra las que ya haya guardado un tercero. Puedes verlas, bloquearlas o eliminarlas desde los ajustes de privacidad de tu navegador. Si iniciaste sesión en los comentarios, también puedes cerrarla desde el propio recuadro de Giscus.
 
-Son aquéllas que permiten al usuario acceder al servicio con algunas características de carácter general predefinidas en su terminal o que el propio usuario defina. Por ejemplo, el idioma, el tipo de navegador a través del cual accede al servicio, el diseño de contenidos seleccionado, geolocalización del terminal y la configuración regional desde donde se accede al servicio.
-
-### ‘Cookies’ publicitarias
-
-Son aquéllas que permiten la gestión eficaz de los espacios publicitarios que se han incluido en la página web o aplicación desde la que se presta el servicio. Permiten adecuar el contenido de la publicidad para que esta sea relevante para el usuario y para evitar mostrar anuncios que el usuario ya haya visto.
-
-### ‘Cookies’ de análisis estadístico
-
-Son aquéllas que permiten realizar el seguimiento y análisis del comportamiento de los usuarios en los sitios web. La información recogida mediante este tipo de ‘cookies’ se utiliza en la medición de la actividad de los sitios web, aplicación o plataforma y para la elaboración de perfiles de navegación de los usuarios de dichos sitios, con el fin de introducir mejoras en el servicio en función de los datos de uso que hacen los usuarios.
-
-### ‘Cookies’ de terceros
-
-En algunas páginas web se pueden instalar ‘cookies’ de terceros que permiten gestionar y mejorar los servicios ofrecidos. Como por ejemplo, servicios estadísticos de Google Analytics y Comscore.
-
-## ¿Cómo administrar ‘cookies’ en el navegador?
-
-El usuario tiene la opción de permitir, bloquear o eliminar las ‘cookies’ instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su terminal. Para más información, por favor ver la documentación del navegador específico que está utilizando y de cómo éste le permite administrar las ‘cookies’.
-
-# ¡Gracias
+*Última actualización: 27 de diciembre de 2026.*

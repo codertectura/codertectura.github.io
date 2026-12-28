@@ -11,10 +11,8 @@ categories:
 tags:
 - GitHub Copilot
 - FinOps
-- Modelos de IA
-- Gobierno de plataforma
-- Billing
-- Productividad
+- Gobernanza
+- Experiencia de desarrollo
 image: /images/2026-07-06-github-copilot-ya-no-se-paga-igual-como-pensar-creditos-modelos-y-presupuesto-si/cover.png
 comments: true
 ai:

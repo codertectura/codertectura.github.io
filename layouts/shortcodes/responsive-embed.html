@@ -23,11 +23,9 @@ $defaultReferrerPolicy -}}
 {{- $inner := .Inner -}}
 <div class="{{ $embedClass }}" style="{{ $embedStyle | safeCSS }}">
     {{- if $src -}}
-    <iframe src="{{ $src | safeURL }}" {{ with $title }} title="{{ . | plainify }}" {{ else }}
-        title="Contenido embebido" {{ end }} frameborder="0" referrerpolicy="{{ $referrerPolicy }}" allow="{{ $allow }}"
-        allowfullscreen></iframe>
+    {{ partial "consent-embed.html" (dict "src" $src "title" $title "allow" $allow "referrerPolicy" $referrerPolicy) }}
     {{- else -}}
     {{ $inner | safeHTML }}
-    {{- end -}}
     {{- with $title }}<span class="sr-only">{{ . | plainify }}</span>{{ end -}}
+    {{- end -}}
 </div>

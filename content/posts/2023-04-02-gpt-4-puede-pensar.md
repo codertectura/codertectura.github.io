@@ -3,7 +3,6 @@ slug: gpt-4-puede-pensar
 title: "¿Es GPT-4 capaz de pensar o ser consciente de sí mismo?"
 excerpt: "Con la llegada del nuevo modelo GPT-4, cientos de veces más poderoso que el anterior, los científicos de datos se preguntan si al fin hemos conceguido una Inteligencia Artificial capaz de pensar por sí misma, o mostrar evidencias de una conciencia primitiva."
 date: 2023-04-02 00:00:00 +0000
-lastmod: 2023-10-29 00:00:00 +0000
 url: "/posts/gpt-4-puede-pensar/"
 image:
     path: /images/2023-04-02-gpt-4-puede-pensar/header.png

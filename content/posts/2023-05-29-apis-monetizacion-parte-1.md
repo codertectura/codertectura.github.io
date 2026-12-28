@@ -3,7 +3,6 @@ slug: apis-monetizacion-parte-1
 title: "Cómo monetizar nuestras APIs de Inteligencia Artificial con Azure API Management - Parte 1: Introducción"
 excerpt: "En esta serie de tres publicaciones, voy a ir mostrando los detalles técnicos que impartí en la pasada Global Azure Spain 2023 en Madrid sobre monetización de APIs empleando el Azure API Management en una arquitectura totalmente «Cloud Native», y que será de muchísima utilidad para capitalizar nuestras APIs, sobre todo las de Inteligencia Artificial."
 date: 2023-05-29 00:00:00 +0000
-lastmod: 2023-10-29 00:00:00 +0000
 url: "/posts/apis-monetizacion-parte-1/"
 image:
     path: /images/2023-05-29-apis-monetizacion-parte-1/header.png
@@ -11,11 +10,11 @@ image:
 categories:
     - Tutorial
     - Azure
-    - C#
-    - API
-    - APIM
-    - Azure API Management
+    - .NET
     - Inteligencia Artificial
+tags:
+    - C#
+    - Azure API Management
 ---
 
 {{< republished blog="Piensa en software, desarrolla en colores" url="https://blogs.encamina.com/piensa-en-software-desarrolla-en-colores/como-monetizar-nuestras-apis-de-inteligencia-artificial-con-el-azure-api-management-1a-parte/" >}}

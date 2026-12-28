@@ -80,8 +80,8 @@ env:
   AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   AOAI_ENDPOINT: ${{ vars.AZURE_OPENAI_ENDPOINT }}
   AOAI_TEXT_DEPLOYMENT: ${{ vars.AZURE_OPENAI_DEPLOYMENT_TEXT }}
-  # Article writing uses a dedicated (larger) deployment, e.g. full gpt-5.4. Falls
-  # back to the shared text deployment (used by discovery, e.g. gpt-5.4-mini) when
+  # Article writing uses a dedicated (larger) deployment, e.g. gpt-6.2-sol. Falls
+  # back to the shared text deployment (used by discovery, e.g. gpt-6-luna) when
   # AZURE_OPENAI_DEPLOYMENT_TEXT_GENERATE is not set, so nothing breaks before it
   # is provisioned.
   AOAI_GENERATE_DEPLOYMENT: ${{ vars.AZURE_OPENAI_DEPLOYMENT_TEXT_GENERATE || vars.AZURE_OPENAI_DEPLOYMENT_TEXT }}

@@ -3,8 +3,8 @@
 
 This small module factors out the genuinely reusable pieces of the AI pipeline:
 
-* a chat-completions client that supports **tool calling** (used by the agentic
-  news-discovery loop now, and available to the article generator later),
+* a Responses API client with **reasoning** and **tool calling** (used by the
+  agentic news-discovery loop, the article generator and the cover refresh),
 * an **injectable** embeddings client (so offline tests can mock it with no
   network), and
 * the HTTP / token plumbing that both share.
@@ -44,6 +44,10 @@ USER_AGENT = "codertectura-automation-bot/1.0"
 
 # OpenAI gpt-image-2
 IMAGE_API_PATH = "/openai/v1/images/generations"
+
+# Default effort, sent explicitly on every text call: some models (e.g. gpt-5.1) do not reason
+# unless they are asked to.
+REASONING_EFFORT = "medium"
 
 class FoundryError(RuntimeError):
     """Raised on any Foundry/HTTP/parse failure with a secret-free message."""
@@ -110,10 +114,13 @@ def http_post_json(
 
 
 class FoundryChatClient:
-    """Minimal chat-completions client for the Foundry ``/openai/v1`` surface.
+    """Minimal Responses API client for the Foundry ``/openai/v1`` surface.
 
-    Supports tool calling: pass ``tools`` (and optionally ``tool_choice``) and read
-    ``tool_calls`` off the returned assistant message to drive a ReAct loop.
+    Stateless (``store: false``): the caller keeps the conversation. To drive a
+    ReAct loop, pass ``tools``, append the returned ``output`` items unchanged to
+    the next ``messages`` (they carry the encrypted reasoning, which the model
+    needs to continue its train of thought) and then add one
+    ``function_call_output`` item per entry of ``tool_calls``.
     """
 
     def __init__(
@@ -122,9 +129,9 @@ class FoundryChatClient:
         endpoint: str,
         deployment: str,
         token: str,
-        timeout: float = 120.0,
+        timeout: float = 600.0,
     ) -> None:
-        self._url = f"{endpoint.rstrip('/')}/openai/v1/chat/completions"
+        self._url = f"{endpoint.rstrip('/')}/openai/v1/responses"
         self._deployment = deployment
         self._timeout = timeout
         self._headers = {
@@ -138,39 +145,65 @@ class FoundryChatClient:
         messages: Sequence[Mapping[str, object]],
         *,
         tools: "Sequence[Mapping[str, object]] | None" = None,
-        tool_choice: "object | None" = None,
         response_format: "Mapping[str, object] | None" = None,
-        max_completion_tokens: int = 8000,
+        max_output_tokens: int = 32000,
+        reasoning_effort: str = REASONING_EFFORT,
     ) -> dict:
-        """Call chat completions once and return ``{"message", "finish_reason"}``.
+        """Create one response.
 
-        ``gpt-5.x`` are reasoning models: they require ``max_completion_tokens``
-        (``max_tokens`` is rejected).
+        Returns ``{"output", "text", "tool_calls", "incomplete_reason"}``.
+        ``incomplete_reason`` is empty for a complete response. Reasoning tokens
+        count against ``max_output_tokens``, so a low budget can end with
+        ``"max_output_tokens"`` and no visible text.
         """
         body: dict = {
             "model": self._deployment,
-            "messages": list(messages),
-            "max_completion_tokens": max_completion_tokens,
+            "input": list(messages),
+            "reasoning": {"effort": reasoning_effort},
+            "max_output_tokens": max_output_tokens,
+            "store": False,
+            "include": ["reasoning.encrypted_content"],
         }
         if tools:
             body["tools"] = list(tools)
-        if tool_choice is not None:
-            body["tool_choice"] = tool_choice
         if response_format is not None:
-            body["response_format"] = response_format
+            body["text"] = {"format": response_format}
 
-        envelope = http_post_json(
-            self._url, body, headers=self._headers, timeout=self._timeout
+        try:
+            envelope = http_post_json(
+                self._url, body, headers=self._headers, timeout=self._timeout
+            )
+        except TimeoutError as exc:
+            raise FoundryError(
+                f"timed out after {self._timeout:g}s waiting for {self._url}"
+            ) from exc
+
+        status = envelope.get("status")
+        if status not in ("completed", "incomplete"):
+            error = envelope.get("error") or {}
+            raise FoundryError(
+                f"Foundry response ended with status {status!r}: {error.get('message')}"
+            )
+        incomplete_reason = ""
+        if status == "incomplete":
+            details = envelope.get("incomplete_details") or {}
+            incomplete_reason = details.get("reason") or "unknown"
+
+        output = [item for item in envelope.get("output") or [] if isinstance(item, dict)]
+        text = "".join(
+            part.get("text") or ""
+            for item in output
+            # "commentary" messages are progress notes, not part of the answer.
+            if item.get("type") == "message" and item.get("phase") != "commentary"
+            for part in item.get("content") or []
+            if part.get("type") == "output_text"
         )
-
-        choices = envelope.get("choices") or []
-        if not choices:
-            raise FoundryError("Foundry chat response contained no choices")
-        first = choices[0] or {}
-        message = first.get("message")
-        if not isinstance(message, dict):
-            raise FoundryError("Foundry chat response had no assistant message")
-        return {"message": message, "finish_reason": first.get("finish_reason")}
+        return {
+            "output": output,
+            "text": text,
+            "tool_calls": [item for item in output if item.get("type") == "function_call"],
+            "incomplete_reason": incomplete_reason,
+        }
 
 
 class FoundryImageClient:

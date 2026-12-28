@@ -3,7 +3,6 @@ slug: referencias-proyectos-dependientes-modo-compilacion
 title: "Referencias de Proyectos Dependientes del Modo de Compilación"
 excerpt: "***Legacy*** - Veamos una de las formas que tenemos en soluciones de .NET de elegir que referencias a proyectos o librerías NuGet queremos utilizar en base al modo de compilación que estemos usando, tal que se usen ciertas referencias si estamos en modo *Release*, y otras si estamos en modo *Debug*."
 date: 2013-07-01 00:00:00 +0200
-lastmod: 2023-10-29 00:00:00 +0200
 url: "/posts/referencias-proyectos-dependientes-modo-compilacion/"
 image:
     path: /images/2013-07-01-referencias-proyectos-dependientes-modo-compilacion/header.jpg
@@ -11,6 +10,8 @@ image:
 categories:
     - Legacy
     - Tutorial
+    - .NET
+tags:
     - Visual Studio
 ---
 

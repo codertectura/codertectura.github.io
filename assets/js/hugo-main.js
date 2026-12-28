@@ -5,20 +5,82 @@
     const header = document.querySelector('[data-site-header]');
     const scrollCue = document.querySelector('[data-scroll-cue]');
     const featuredPosts = document.querySelector('#latest-posts');
-    const cookieBanner = document.querySelector('[data-cookie-banner]');
-    const cookieAccept = document.querySelector('[data-cookie-accept]');
     const contentEmbeds = [...document.querySelectorAll('.content > iframe, .content > video, .content p > iframe, .content p > video')];
+    const codeBlocks = [...document.querySelectorAll('.content pre')];
     const lightboxLinks = [...document.querySelectorAll('[data-lightbox-image]')];
+
+    // Third-party embeds keep their URL in data-consent-src until the reader accepts cookies.
+    const cookieBanner = document.querySelector('[data-cookie-banner]');
+    const cookieSettings = document.querySelector('[data-cookie-settings]');
+    const consentEmbeds = [...document.querySelectorAll('iframe[data-consent-src]')];
     const cookieConsentKey = 'codertectura-cookie-consent';
+    const cookieConsentMaxAge = 730 * 24 * 60 * 60 * 1000;
 
-    if (cookieBanner && window.localStorage?.getItem(cookieConsentKey) !== 'accepted') {
-        cookieBanner.hidden = false;
-    }
+    const readCookieChoice = () => {
+        try {
+            const { choice, date } = JSON.parse(window.localStorage.getItem(cookieConsentKey));
+            return Date.now() - date < cookieConsentMaxAge ? choice : null;
+        } catch {
+            // Nothing stored, storage blocked, or a value from the previous banner: ask again.
+            return null;
+        }
+    };
 
-    cookieAccept?.addEventListener('click', () => {
-        window.localStorage?.setItem(cookieConsentKey, 'accepted');
-        cookieBanner?.setAttribute('hidden', '');
+    const createConsentNotice = ({ dataset, title }) => {
+        const notice = document.createElement('div');
+        notice.className = 'consent-notice';
+        notice.innerHTML = `
+            <p class="consent-notice__title"></p>
+            <p></p>
+            <div class="consent-notice__actions">
+                <button class="button button--primary" type="button">Aceptar cookies y ver</button>
+                <a class="button button--ghost" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        `;
+        const [heading, text] = notice.querySelectorAll('p');
+        const link = notice.querySelector('a');
+        heading.textContent = title;
+        text.textContent = `Para verlo aquí, acepta las cookies de terceros (${dataset.provider}).`;
+        link.href = dataset.link;
+        link.textContent = `Abrir en ${dataset.provider}`;
+        notice.querySelector('button').addEventListener('click', () => saveCookieChoice('accepted'));
+        return notice;
+    };
+
+    const applyCookieChoice = (choice) => {
+        cookieBanner.hidden = Boolean(choice);
+        consentEmbeds.forEach((iframe) => {
+            const notice = iframe.parentElement.querySelector('.consent-notice');
+            if (choice === 'accepted') {
+                notice?.remove();
+                iframe.src = iframe.dataset.consentSrc;
+            } else {
+                iframe.removeAttribute('src');
+                if (!notice) {
+                    iframe.before(createConsentNotice(iframe));
+                }
+            }
+        });
+    };
+
+    const saveCookieChoice = (choice) => {
+        try {
+            window.localStorage.setItem(cookieConsentKey, JSON.stringify({ choice, date: Date.now() }));
+        } catch {
+            // Storage blocked: the choice applies to this page only.
+        }
+        applyCookieChoice(choice);
+    };
+
+    cookieBanner.querySelectorAll('[data-cookie-choice]').forEach((button) => {
+        button.addEventListener('click', () => saveCookieChoice(button.dataset.cookieChoice));
     });
+    cookieSettings.hidden = false;
+    cookieSettings.addEventListener('click', () => {
+        cookieBanner.hidden = false;
+        cookieBanner.focus();
+    });
+    applyCookieChoice(readCookieChoice());
 
     contentEmbeds.forEach((embed) => {
         if (embed.closest('.responsive-embed, .legacy-embed')) {
@@ -30,6 +92,50 @@
         embed.parentNode.insertBefore(wrapper, embed);
         wrapper.appendChild(embed);
     });
+
+    // navigator.clipboard only exists over HTTPS or on localhost.
+    if (codeBlocks.length && navigator.clipboard) {
+        const status = document.createElement('p');
+        status.className = 'sr-only';
+        status.setAttribute('role', 'status');
+        document.body.append(status);
+
+        codeBlocks.forEach((pre) => {
+            const block = document.createElement('div');
+            block.className = 'code-block';
+            pre.before(block);
+            block.append(pre);
+            block.insertAdjacentHTML('beforeend', `
+                <button class="code-block__copy" type="button" aria-label="Copiar código" title="Copiar código">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                        <path d="M9 4H5v17h14V4h-4" />
+                        <path d="M9 2h6v4H9z" />
+                        <path class="code-block__check" d="m8.5 13.5 2.5 2.5 4.5-5" pathLength="1" />
+                    </svg>
+                </button>
+            `);
+
+            const button = block.querySelector('button');
+            let resetTimer = 0;
+            button.addEventListener('click', async () => {
+                window.clearTimeout(resetTimer);
+                button.classList.remove('is-copied');
+                status.textContent = '';
+                try {
+                    // Without the final line break, a pasted command does not run by itself.
+                    await navigator.clipboard.writeText(pre.textContent.trimEnd());
+                    button.classList.add('is-copied');
+                    status.textContent = 'Código copiado';
+                } catch {
+                    status.textContent = 'No se ha podido copiar el código';
+                }
+                resetTimer = window.setTimeout(() => {
+                    button.classList.remove('is-copied');
+                    status.textContent = '';
+                }, 2000);
+            });
+        });
+    }
 
     if (lightboxLinks.length) {
         let lastFocusedElement = null;
@@ -323,29 +429,28 @@
     const showScrollCue = () => scrollCue?.classList.remove('is-hidden');
 
     if (scrollCue && featuredPosts) {
-        // Show the cue only when no meaningful card content is visible on first
-        // paint. "Meaningful" = at least 20 % of the first card is in the
-        // viewport.  A card whose top edge barely creeps into the bottom of the
-        // screen (e.g. at 125 % browser zoom) does NOT count.
+        // Show the cue unless the reader already sees at least half of the first
+        // card. The hero is short, so on common screens the top of the card is
+        // visible on first paint, but not its title.
+        const visibleCardRatio = 0.5;
         setTimeout(() => {
             const firstCard = featuredPosts.querySelector('.post-card') || featuredPosts;
             const rect = firstCard.getBoundingClientRect();
             const visiblePx = Math.max(0, Math.min(window.innerHeight, rect.bottom) - Math.max(0, rect.top));
-            const postsInView = rect.height > 0 && (visiblePx / rect.height) >= 0.2;
+            const postsInView = rect.height > 0 && (visiblePx / rect.height) >= visibleCardRatio;
 
             if (!postsInView) {
                 showScrollCue();
 
-                // Hide once 20 % of the first card enters the viewport (mirrors
-                // the threshold used above so the observer never fires on the
-                // first paint that triggered the cue).
+                // Same threshold as above, so the observer never fires on the first
+                // paint that triggered the cue.
                 if ('IntersectionObserver' in window) {
                     const io = new IntersectionObserver((entries) => {
                         if (entries[0].isIntersecting) {
                             hideScrollCue();
                             io.disconnect();
                         }
-                    }, { threshold: 0.2 });
+                    }, { threshold: visibleCardRatio });
                     io.observe(firstCard);
                 }
 

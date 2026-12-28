@@ -12,10 +12,13 @@
         <span class="post__header-overlay" aria-hidden="true"></span>
         {{ end }}
         <div class="post__header-content">
-            <p class="eyebrow">{{ .Section | default "Página" }}</p>
+            <p class="eyebrow">{{ if eq .Section `posts` }}Artículo{{ else }}Página{{ end }}</p>
             <h1>{{ .Title }}</h1>
             <div class="post__meta" aria-label="Metadatos del artículo">
-                {{ with .Date }}<time datetime="{{ .Format `2006-01-02` }}">{{ .Format "2 Jan 2006" }}</time>{{ end }}
+                {{ with .Date }}<time datetime="{{ .Format `2006-01-02` }}">{{ time.Format "2 Jan 2006" . }}</time>{{ end }}
+                {{ if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
+                <time datetime="{{ .Lastmod.Format `2006-01-02` }}">Actualizado {{ time.Format "2 Jan 2006" .Lastmod }}</time>
+                {{ end }}
                 {{ with .ReadingTime }}<span>{{ . }} min lectura</span>{{ end }}
                 {{ with .Params.categories }}{{ range . }}<span class="category-badge">{{ . }}</span>{{ end }}{{ end }}
             </div>
@@ -38,7 +41,7 @@
                 </nav>
             </div>
             {{ end }}
-            <a class="back-link" href="{{ relURL `posts/` }}">← Todos los posts</a>
+            <a class="back-link" href="{{ relURL `posts/` }}">← Todos los artículos</a>
             {{ with .GetTerms "categories" }}
             <div class="term-list" aria-label="Categorías">
                 <span>Categorías</span>

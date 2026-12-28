@@ -8,8 +8,8 @@ them against the ledger and the published posts, and writes the survivors as
 
 How it works (agentic tool-calling / ReAct loop)
 ------------------------------------------------
-The hosting model is a tool-calling loop over the EXISTING keyless Foundry chat
-surface ``POST {endpoint}/openai/v1/chat/completions`` with a single tool,
+The hosting model is a tool-calling loop over the EXISTING keyless Foundry
+Responses API ``POST {endpoint}/openai/v1/responses`` with a single tool,
 ``tavily_search``:
 
 1. The orchestrator fetches the fixed curated RSS/Atom feed list, keeps entries
@@ -76,7 +76,7 @@ Inputs (environment variables; CLI flags override where provided)
 TAVILY_API_KEY                Required (real runs). Tavily search key (env ONLY).
 AOAI_ENDPOINT / --endpoint    Foundry endpoint, e.g.
                               https://asi-relv-blog.services.ai.azure.com/
-AOAI_TEXT_DEPLOYMENT          Chat (planner) deployment, e.g. gpt-5.4-mini.
+AOAI_TEXT_DEPLOYMENT          Planner deployment, e.g. gpt-6-luna.
   / --deployment
 AZURE_OPENAI_DEPLOYMENT_EMBEDDINGS   Embeddings deployment, e.g.
   / --embeddings-deployment           text-embedding-3-large.
@@ -107,8 +107,9 @@ MAX_ARTICLES_PER_RUN          Max shortlisted candidates sent to drafting (weekl
 DISCOVERY_MAX_ITERATIONS      Max model<->tool turns. Default: 6.
 DISCOVERY_MAX_SEARCHES        Max Tavily query rounds (each = 2 HTTP calls).
                               Default: 12.
-AOAI_MAX_COMPLETION_TOKENS    Planner output budget. Default: 8000.
-AOAI_TIMEOUT                  Chat HTTP timeout (seconds). Default: 180.
+AOAI_MAX_COMPLETION_TOKENS    Planner output budget, including reasoning tokens.
+                              Default: 32000.
+AOAI_TIMEOUT                  Planner HTTP timeout (seconds). Default: 600.
 TOPICS_DIR / --topics-dir     Ledger directory. Default: automation/topics.
 POSTS_DIR / --posts-dir       Published posts. Default: content/posts.
 DISCOVERY_FOCUS / --focus     Optional free-text theme to bias discovery.
@@ -283,30 +284,28 @@ _BARE_IMAGE_URL_RE = re.compile(
 # orchestrator owns the domains, freshness window and result validation.
 TAVILY_TOOL = {
     "type": "function",
-    "function": {
-        "name": "tavily_search",
-        "description": (
-            "Search ONLY the official Microsoft and GitHub allowlisted domains for "
-            "recent technical articles. You provide a focused search query; the "
-            "orchestrator runs the web search, fixes the domain allowlist, and "
-            "returns date-validated results. You CANNOT choose the domains and you "
-            "MUST only treat URLs returned by this tool as Tavily-sourced evidence."
-        ),
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "query": {
-                    "type": "string",
-                    "description": (
-                        "A focused search query about a Microsoft / Azure / "
-                        ".NET / AI or GitHub technical topic. Always write the query in "
-                        "English."
-                    ),
-                }
-            },
-            "required": ["query"],
-            "additionalProperties": False,
+    "name": "tavily_search",
+    "description": (
+        "Search ONLY the official Microsoft and GitHub allowlisted domains for "
+        "recent technical articles. You provide a focused search query; the "
+        "orchestrator runs the web search, fixes the domain allowlist, and "
+        "returns date-validated results. You CANNOT choose the domains and you "
+        "MUST only treat URLs returned by this tool as Tavily-sourced evidence."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "query": {
+                "type": "string",
+                "description": (
+                    "A focused search query about a Microsoft / Azure / "
+                    ".NET / AI or GitHub technical topic. Always write the query in "
+                    "English."
+                ),
+            }
         },
+        "required": ["query"],
+        "additionalProperties": False,
     },
 }
 
@@ -1580,15 +1579,6 @@ def write_workflow_outputs(documents: list) -> None:
 # -----------------------------------------------------------------------------
 
 
-def _assistant_echo(message: dict) -> dict:
-    """Echo an assistant message back into history, keeping only allowed keys."""
-    echo: dict = {"role": "assistant", "content": message.get("content") or ""}
-    tool_calls = message.get("tool_calls")
-    if isinstance(tool_calls, list) and tool_calls:
-        echo["tool_calls"] = tool_calls
-    return echo
-
-
 def _extract_query(arguments: object) -> "str | None":
     """Parse + sanitise the ``query`` argument of a tool call, or None."""
     if isinstance(arguments, str):
@@ -1705,23 +1695,26 @@ def run_discovery_loop(
         result = chat.complete(
             messages,
             tools=[TAVILY_TOOL],
-            max_completion_tokens=max_completion_tokens,
+            max_output_tokens=max_completion_tokens,
         )
-        message = result["message"]
-        messages.append(_assistant_echo(message))
+        if result["incomplete_reason"]:
+            # A truncated turn cannot be replayed; ask for the final answer instead.
+            warn(f"the planner turn was incomplete ({result['incomplete_reason']})")
+            if debug is not None:
+                debug["stopped_reason"] = f"incomplete_turn: {result['incomplete_reason']}"
+            break
+        messages.extend(result["output"])
 
-        tool_calls = message.get("tool_calls")
-        if not isinstance(tool_calls, list) or not tool_calls:
-            final_content = message.get("content")
+        tool_calls = result["tool_calls"]
+        if not tool_calls:
+            final_content = result["text"]
             if debug is not None:
                 debug["stopped_reason"] = "assistant_final_without_tool_calls"
             break
 
         for tool_call in tool_calls:
-            call_id = tool_call.get("id") if isinstance(tool_call, dict) else None
-            function = tool_call.get("function") if isinstance(tool_call, dict) else None
-            name = function.get("name") if isinstance(function, dict) else None
-            arguments = function.get("arguments") if isinstance(function, dict) else None
+            name = tool_call.get("name")
+            arguments = tool_call.get("arguments")
 
             if name != "tavily_search":
                 content = json.dumps({"error": f"unknown tool: {name}"})
@@ -1769,7 +1762,11 @@ def run_discovery_loop(
                         })
 
             messages.append(
-                {"role": "tool", "tool_call_id": call_id, "content": content}
+                {
+                    "type": "function_call_output",
+                    "call_id": tool_call.get("call_id"),
+                    "output": content,
+                }
             )
 
     if debug is not None:
@@ -1798,13 +1795,19 @@ def run_discovery_loop(
     final = chat.complete(
         messages,
         response_format={"type": "json_object"},
-        max_completion_tokens=max_completion_tokens,
+        max_output_tokens=max_completion_tokens,
     )
-    fallback_content = final["message"].get("content")
+    fallback_content = final["text"]
     parsed = parse_candidates(fallback_content)
+    if final["incomplete_reason"] and not parsed:
+        # Fail loudly: a truncated answer must not look like a week without topics.
+        raise FoundryError(
+            f"the final planner answer was incomplete ({final['incomplete_reason']}); "
+            "try a larger AOAI_MAX_COMPLETION_TOKENS"
+        )
     if debug is not None:
         debug["stopped_reason"] = debug.get("stopped_reason") or "forced_final_json"
-        debug["forced_final_model_content"] = fallback_content if isinstance(fallback_content, str) else ""
+        debug["forced_final_model_content"] = fallback_content
         debug["raw_candidates"] = parsed
     return parsed
 
@@ -2185,8 +2188,8 @@ def main() -> None:
         fail("MAX_CANDIDATES and MAX_ARTICLES_PER_RUN must be non-negative")
     max_iterations = _int_env("DISCOVERY_MAX_ITERATIONS", 6)
     max_searches = _int_env("DISCOVERY_MAX_SEARCHES", 12)
-    max_completion_tokens = _int_env("AOAI_MAX_COMPLETION_TOKENS", 8000)
-    chat_timeout = _float_env("AOAI_TIMEOUT", 180.0)
+    max_completion_tokens = _int_env("AOAI_MAX_COMPLETION_TOKENS", 32000)
+    chat_timeout = _float_env("AOAI_TIMEOUT", 600.0)
     rss_timeout = _float_env("RSS_TIMEOUT", DEFAULT_RSS_TIMEOUT)
     rss_max_items = _int_env("RSS_MAX_ITEMS", DEFAULT_RSS_MAX_ITEMS)
     rss_total_budget = _float_env("RSS_TOTAL_BUDGET", DEFAULT_RSS_TOTAL_BUDGET)
@@ -2301,7 +2304,7 @@ def main() -> None:
         if "tool" in message.lower() and "400" in message:
             fail(
                 "the chat deployment rejected tool calling. Verify that "
-                f"'{deployment}' supports tools on the /openai/v1 surface. Details: {message}"
+                f"'{deployment}' supports tools on the Responses API. Details: {message}"
             )
         fail(f"discovery loop failed: {message}")
 

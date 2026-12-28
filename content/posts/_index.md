@@ -1,5 +1,5 @@
 ---
-title: "Posts"
+title: "Artículos"
 description: "Archivo de artículos de CODERTECTURA."
 ---
 

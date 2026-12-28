@@ -12,11 +12,8 @@ categories:
 - Arquitectura de Software
 tags:
 - Microsoft Foundry
-- GPT-5.6
+- OpenAI
 - Agentes de IA
-- Azure AI
-- Arquitectura
-- Producción
 image: /images/2026-07-28-gpt-5-6-en-microsoft-foundry-cuando-el-modelo-deja-de-ser-la-noticia-y-empieza-l/cover.png
 comments: true
 ai:

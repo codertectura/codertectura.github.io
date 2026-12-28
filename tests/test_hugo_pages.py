@@ -115,7 +115,7 @@ class GitHubPagesBuildTests(unittest.TestCase):
         content = temporary / "content"
         shutil.copytree(ROOT / "content", content)
         (content / "posts" / "pages-migration-check.md").write_text(
-            '---\ntitle: "Pages migration check"\ndate: 2020-01-01\n'
+            '---\ntitle: "Pages migration check"\ndate: 2020-01-01\nlastmod: 2021-02-03\n'
             'slug: "pages-migration-check"\naliases: ["/old-pages-migration-check/"]\n---\n\n'
             '[Root link](/posts/aop-parte-1/?view=full#details)\n\n'
             '[Old domain](https://www.codertectura.com/posts/aop-parte-1/?view=full#details)\n\n'
@@ -185,6 +185,23 @@ class GitHubPagesBuildTests(unittest.TestCase):
         article = (self.site / "posts" / "aop-parte-1" / "index.html").read_text(encoding="utf-8")
         self.assertRegex(article, r"\bid=(?:\"comments\"|comments)(?:\s|>)")
 
+    def test_third_party_embeds_wait_for_cookie_consent(self):
+        for page in self.site.rglob("*.html"):
+            markup = page.read_text(encoding="utf-8")
+            with self.subTest(page=page.relative_to(self.site).as_posix()):
+                self.assertNotRegex(markup, r"<iframe[^>]*\ssrc=")
+                self.assertNotIn("fonts.googleapis.com", markup)
+                self.assertNotIn("fonts.gstatic.com", markup)
+                if "http-equiv=refresh" not in markup:
+                    self.assertNotRegex(markup, r"class=\"?(?:cookie-banner|footer__cookies)", "Brave hides these classes")
+                    self.assertRegex(markup, r"data-cookie-choice=\"?accepted")
+                    self.assertRegex(markup, r"data-cookie-choice=\"?rejected")
+        article = (self.site / "posts" / "netcoreconf-2023-madrid-planificando-para-el-exito" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(article, r"data-consent-src=\"?https://www\.youtube-nocookie\.com/embed/oE1NIXiq-hE")
+        self.assertRegex(article, r"data-consent-src=\"?https://www\.slideshare\.net/")
+        for font in ("inter-latin.woff2", "inter-latin-ext.woff2"):
+            self.assertTrue((self.site / "fonts" / font).is_file())
+
     def test_legacy_links_aliases_search_and_feeds(self):
         article = self.parse(self.site / "posts" / "pages-migration-check" / "index.html")
         self.assertEqual(article.urls.count(PREFIX + "posts/aop-parte-1/?view=full#details"), 2)
@@ -208,6 +225,53 @@ class GitHubPagesBuildTests(unittest.TestCase):
             self.assertIn(BASE_URL, content)
             self.assertNotIn("codertectura.com", content)
             self.assertNotIn("rliberoff.github.io", content)
+
+    def test_home_feed_lists_only_articles_and_is_announced(self):
+        links = [item.findtext("link") for item in ET.parse(self.site / "index.xml").iter("item")]
+        self.assertTrue(links)
+        self.assertEqual([link for link in links if not link.startswith(BASE_URL + "posts/")], [])
+        for page in ("index.html", "privacy/index.html", "posts/pages-migration-check/index.html"):
+            with self.subTest(page=page):
+                markup = (self.site / page).read_text(encoding="utf-8")
+                tags = re.findall(r"<link[^>]*application/rss\+xml[^>]*>", markup)
+                self.assertEqual(len(tags), 1)
+                self.assertIn(BASE_URL + "index.xml", tags[0])
+
+    def test_updated_date_appears_only_when_later_than_publication(self):
+        updated = (self.site / "posts" / "pages-migration-check" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(updated, r'<time datetime="?2021-02-03"?>Actualizado 3 feb 2021</time>')
+        for slug in ("tiers-y-cuotas-en-microsoft-foundry", "github-spec-kit-o-squad-especificacion-o-equipo"):
+            with self.subTest(slug=slug):
+                markup = (self.site / "posts" / slug / "index.html").read_text(encoding="utf-8")
+                self.assertNotRegex(markup, r"<time[^>]*>Actualizado")
+
+    def test_dates_and_section_labels_are_in_spanish(self):
+        article = (self.site / "posts" / "pages-migration-check" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(article, r'<time datetime="?2020-01-01"?>1 ene 2020</time>')
+        self.assertRegex(article, r'<p class="?eyebrow"?>Artículo</p>')
+        for section, heading in (("posts", "Artículos"), ("categories", "Categorías"), ("tags", "Etiquetas")):
+            with self.subTest(section=section):
+                listing = (self.site / section / "index.html").read_text(encoding="utf-8")
+                self.assertIn(f"<h1>{heading}</h1>", listing)
+
+    def test_community_page_replaces_events_and_keeps_the_old_address(self):
+        page = (self.site / "comunidad" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Comunidad</h1>", page)
+        for path in ("", "categories/"):
+            with self.subTest(path=path):
+                redirect = (self.site / path / "eventos" / "index.html").read_text(encoding="utf-8")
+                self.assertIn(BASE_URL + path + "comunidad/", redirect)
+        home = self.parse(self.site / "index.html")
+        self.assertIn(PREFIX + "comunidad/", home.urls)
+        self.assertNotIn(PREFIX + "eventos/", home.urls)
+
+    def test_article_cards_do_not_wait_for_scroll(self):
+        for page in ("index.html", "posts/index.html"):
+            with self.subTest(page=page):
+                markup = (self.site / page).read_text(encoding="utf-8")
+                tags = re.findall(r'<article class="?post-card[^>]*>|<section id="?latest-posts[^>]*>', markup)
+                self.assertTrue(tags)
+                self.assertEqual([tag for tag in tags if "data-reveal" in tag], [])
 
     def test_local_root_build_remains_usable(self):
         home = self.parse(self.local / "index.html")

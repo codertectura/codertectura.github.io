@@ -3,12 +3,13 @@ slug: compartimoss-unplugged-ai-04
 title: "CompartiMOSS Unplugged sobre Inteligencia Artificial #4"
 excerpt: "Tras una breve ausencia en la tercera sesión, regreso para la cuarta entrega del *spin-off* de las sesiones de *streaming* de CompartiMOSS sobre Inteligencia Artificial, en esta ocasión para hablar sonbre las novedades de Meta y sus proyectos I-JEPA y Voicebox."
 date: 2023-06-29 00:00:00 +0000
-lastmod: 2023-11-03 00:00:00 +0000
 url: "/posts/compartimoss-unplugged-ai-04/"
 image:
   thumbnail: /images/2023-06-29-compartimoss-unplugged-ai-04/thumbnail.png
 categories:
   - Inteligencia Artificial
+  - Comunidad
+tags:
   - CompartiMOSS
 ---
 

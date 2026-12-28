@@ -1,6 +1,7 @@
 ---
 title: 'Azure Cosmos DB con Aspire: del emulador al AppHost'
 date: '2026-11-02T10:51:45.8644598+01:00'
+lastmod: '2026-12-22T14:42:01+01:00'
 draft: false
 slug: azure-cosmos-db-con-aspire-del-emulador-al-apphost
 description: 'Continúo el ejemplo de Cosmos DB Emulator con Aspire 17, una API en C# y .NET 10 y pruebas de escritura, lectura, consultas por partición y concurrencia con ETag.'
@@ -10,10 +11,8 @@ categories:
   - Arquitectura de Software
 tags:
   - Azure Cosmos DB
-  - Aspire
-  - .NET
-  - CSharp
-  - Docker
+  - C#
+  - Contenedores
   - Pruebas de integración
 image: /images/2026-11-02-azure-cosmos-db-con-aspire-del-emulador-al-apphost/cover.png
 images: []

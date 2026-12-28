@@ -7,8 +7,8 @@
 
 {{ $events := hugo.Data.events }}
 {{ $groups := slice
-    (dict "id" "upcoming-events" "title" "Próximos" "items" $events.upcoming)
-    (dict "id" "recent-events" "title" "Recientes" "items" $events.recent)
+    (dict "id" "upcoming-events" "title" "Próximas citas" "items" $events.upcoming)
+    (dict "id" "recent-events" "title" "Citas recientes" "items" $events.recent)
 }}
 {{ range $groups }}
 {{ if .items }}
@@ -59,6 +59,6 @@
 {{ end }}
 
 {{ if not (or $events.upcoming $events.recent) }}
-<p class="section">No hay eventos en los últimos seis meses.</p>
+<p class="section">No hay citas con la comunidad en los últimos seis meses.</p>
 {{ end }}
 {{ end }}

@@ -1,0 +1,27 @@
+{{- /* Hugo's default home feed lists every page of the site: keep only the articles. */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- printf `<?xml version="1.0" encoding="utf-8" standalone="yes"?>` | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>{{ site.Title }}</title>
+        <link>{{ .Permalink }}</link>
+        <description>{{ site.Params.description }}</description>
+        <generator>Hugo</generator>
+        <language>{{ site.Language.Locale }}</language>
+        {{- with index $posts.ByLastmod.Reverse 0 }}
+        <lastBuildDate>{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+        {{- end }}
+        {{- with .OutputFormats.Get "RSS" }}
+        {{ printf `<atom:link href=%q rel="self" type="application/rss+xml"/>` .Permalink | safeHTML }}
+        {{- end }}
+        {{- range $posts }}
+        <item>
+            <title>{{ .Title }}</title>
+            <link>{{ .Permalink }}</link>
+            <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+            <guid>{{ .Permalink }}</guid>
+            <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
+        </item>
+        {{- end }}
+    </channel>
+</rss>

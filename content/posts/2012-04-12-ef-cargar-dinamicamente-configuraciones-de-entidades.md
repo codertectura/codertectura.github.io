@@ -3,7 +3,6 @@ slug: ef-cargar-dinamicamente-configuraciones-de-entidades
 title: "Cargar Dinámicamente Configuraciones de Entidades en Entity Framework y Code-First"
 excerpt: "***Legacy*** - Una de las cosas que hace poderoso a este framework y que en particular a mi me encanta es la posibilidad de definir y configurar todo el repositorio de datos (la base de datos per se) completamente desde código fuente gestionado, un enfoque que se conoce como Code-First."
 date: 2012-04-12 00:00:00 +0200
-lastmod: 2023-10-27 00:00:00 +0200
 url: "/posts/ef-cargar-dinamicamente-configuraciones-de-entidades/"
 image:
     path: /images/2012-04-12-ef-cargar-dinamicamente-configuraciones-de-entidades/header.webp
@@ -11,6 +10,8 @@ image:
 categories:
     - Legacy
     - Tutorial
+    - .NET
+tags:
     - C#
     - Entity Framework
 ---

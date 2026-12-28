@@ -1,4 +1,22 @@
-﻿/* ============================================
+﻿@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================
    CODERTECTURA Blog - Main Stylesheet
    Refactored and optimized for maintainability
    ============================================ */
@@ -409,6 +427,7 @@ p {
 
 .hero__content {
     align-self: start;
+    container-type: inline-size;
     position: relative;
     z-index: 1;
 }
@@ -429,7 +448,9 @@ p {
     margin-bottom: 0.55rem;
 }
 
+/* The title is a single word about 7.5em wide: size it to the space beside the logo. */
 .hero__brand-copy h1 {
+    font-size: min(5rem, calc((100cqi - 190px - 3vw) / 7.5));
     margin-bottom: 0;
 }
 
@@ -1101,6 +1122,97 @@ p {
     border: 0;
     color: inherit;
     padding: 0;
+}
+
+/* Touch screens: the copy button is always visible, in its own strip above the code. */
+.code-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 1.6rem 0;
+}
+
+.code-block > * {
+    grid-area: 1 / 1;
+}
+
+.content .code-block pre {
+    margin: 0;
+    padding-top: 3.5rem;
+}
+
+.code-block__copy {
+    align-items: center;
+    align-self: start;
+    background: #0d1c2b;
+    border: 1px solid var(--border);
+    color: var(--muted-strong);
+    cursor: pointer;
+    display: inline-flex;
+    height: 2.75rem;
+    justify-content: center;
+    justify-self: end;
+    margin: 0.45rem;
+    padding: 0;
+    transition: border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+    width: 2.75rem;
+}
+
+.code-block__copy:hover,
+.code-block__copy.is-copied {
+    border-color: var(--border-strong);
+    color: var(--accent);
+}
+
+.code-block__copy svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.code-block__check {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.is-copied .code-block__check {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 260ms ease 80ms;
+}
+
+.is-copied svg {
+    animation: code-copied 360ms ease;
+}
+
+@keyframes code-copied {
+    40% {
+        transform: rotate(-10deg) scale(1.18);
+    }
+
+    70% {
+        transform: rotate(6deg) scale(1.06);
+    }
+}
+
+/* With a mouse, the button appears over the code and follows the reader down long blocks. */
+@media (hover: hover) {
+    .content .code-block pre {
+        padding-top: 1rem;
+    }
+
+    .code-block__copy {
+        opacity: 0;
+        position: sticky;
+        top: 1rem;
+    }
+
+    .code-block:hover .code-block__copy,
+    .code-block:focus-within .code-block__copy {
+        opacity: 1;
+    }
 }
 
 /* Blockquotes */
@@ -1806,6 +1918,7 @@ body.is-lightbox-open {
     font-weight: 800;
     padding: 0.72rem 0.95rem;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 /* ============================================
@@ -1857,10 +1970,10 @@ body.is-lightbox-open {
 }
 
 /* ============================================
-   COMPONENTS - COOKIE BANNER
+   COMPONENTS - COOKIE CHOICE
    ============================================ */
 
-.cookie-banner {
+.embed-choice {
     background:
         linear-gradient(135deg, rgba(0, 255, 159, 0.12), rgba(0, 229, 255, 0.08) 42%, rgba(1, 9, 13, 0.96)),
         rgba(1, 9, 13, 0.96);
@@ -1877,32 +1990,103 @@ body.is-lightbox-open {
     z-index: 30;
 }
 
-.cookie-banner[hidden] {
+.embed-choice[hidden] {
     display: none;
 }
 
-.cookie-banner__content {
+.embed-choice__content {
     align-items: center;
     display: flex;
     gap: 1rem;
     justify-content: space-between;
 }
 
-.cookie-banner__content p {
+.embed-choice__content p {
     color: var(--muted-strong);
     margin: 0;
 }
 
-.cookie-banner__actions {
+.embed-choice__actions {
     display: flex;
     flex: 0 0 auto;
     flex-wrap: wrap;
     gap: 0.75rem;
 }
 
-.cookie-banner__actions .button {
+.embed-choice__actions .button {
     margin-top: 0;
     padding: 0.75rem 1rem;
+}
+
+.footer__settings {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    margin-left: 1rem;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Shown in place of an embed until the reader accepts cookies. */
+.consent-notice {
+    align-items: center;
+    background: var(--glass-gradient), var(--card);
+    color: var(--muted-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.consent-notice p {
+    margin: 0;
+}
+
+.consent-notice__title {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.consent-notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.consent-notice__actions .button {
+    align-items: center;
+    font: inherit;
+    font-weight: 800;
+    margin-top: 0;
+    padding: 0.75rem 1rem;
+}
+
+iframe[data-consent-src]:not([src]) {
+    display: none;
+}
+
+/* The box keeps the embed ratio, but grows when the notice needs more room. */
+.responsive-embed:has(> .consent-notice) {
+    aspect-ratio: auto;
+    display: grid;
+    min-width: min(100%, 20rem);
+}
+
+.responsive-embed:has(> .consent-notice)::before {
+    align-self: start;
+    aspect-ratio: var(--embed-ratio, 16 / 9);
+    content: "";
+}
+
+.responsive-embed:has(> .consent-notice)::before,
+.responsive-embed > .consent-notice {
+    grid-area: 1 / 1;
 }
 
 /* ============================================
@@ -1962,10 +2146,10 @@ body.is-lightbox-open {
     visibility: hidden;
 }
 
-/* Below this width there is no gap between the title and the buttons. */
+/* Below this width the title reaches the buttons: make room for the cue between them. */
 @media (max-width: 1279px) {
-    .scroll-cue {
-        display: none;
+    .hero__actions {
+        margin-top: 5rem;
     }
 }
 
@@ -2395,6 +2579,7 @@ body.is-about .site-footer {
 
     .site-nav a {
         font-size: 0.8rem;
+        padding-inline: 0.45rem;
     }
 
     .hero {
@@ -2410,6 +2595,11 @@ body.is-about .site-footer {
         flex-direction: column;
     }
 
+    /* The logo is above the title here, so the title has the full width. */
+    .hero__brand-copy h1 {
+        font-size: min(4.6rem, calc(100cqi / 7.5));
+    }
+
     .search-form__row {
         grid-template-columns: 1fr;
     }
@@ -2419,9 +2609,18 @@ body.is-about .site-footer {
         margin-top: 0;
     }
 
-    .cookie-banner__content {
+    .embed-choice__content {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .pagination {
+        font-size: 1rem;
+        gap: 0.5rem;
+    }
+
+    .pagination__link {
+        padding: 0.72rem 0.6rem;
     }
 
     h1 {

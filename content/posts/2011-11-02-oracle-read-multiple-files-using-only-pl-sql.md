@@ -3,7 +3,6 @@ slug: oracle-read-multiple-files-using-only-pl-sql
 title: "Reading multiple files from ORACLE using PL\\SQL"
 excerpt: "Some time ago I was involved in a very important project for China where We used ORACLE 11g as database server with a very important but simple requirement: read the content of a set of plain text files that will be available in a public folder, parse their content and insert them into a known set of tables using a 100% PL\\SQL solution. No C++ or anything external from ORACLE could be used. <br><br>This post explains how We did it!"
 date: 2011-11-02 00:00:00 +0200
-lastmod: 2023-11-01 00:00:00 +0200
 url: "/posts/oracle-read-multiple-files-using-only-pl-sql/"
 image:
     path: /images/2011-11-02-oracle-read-multiple-files-using-only-pl-sql/header.jpg
@@ -12,8 +11,8 @@ image:
 categories:
     - Legacy
     - Tutorial
+tags:
     - English
-    - Oracle
 ---
 ORACLE is not my favorite database manager. It feels outdated, old, complicated and slow (specially because all the available software is made on JAVA, except <a href="https://www.quest.com/products/toad-for-oracle/" target="_blank" rel="noopener noreferrer">TOAD</a> which is a very nice tool).
 

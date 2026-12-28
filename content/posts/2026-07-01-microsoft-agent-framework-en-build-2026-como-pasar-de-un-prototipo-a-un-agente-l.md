@@ -12,12 +12,9 @@ categories:
 - .NET
 - Arquitectura de Software
 tags:
-- Microsoft Agent Framework
-- .NET
 - Agentes de IA
 - Observabilidad
-- Arquitectura de Software
-- Build 2026
+- Microsoft Build
 image: /images/2026-07-01-microsoft-agent-framework-en-build-2026-como-pasar-de-un-prototipo-a-un-agente-l/cover.png
 comments: true
 ai:

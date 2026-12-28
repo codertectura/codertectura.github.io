@@ -9,14 +9,9 @@ description: Te explico cómo planteo una Azure Landing Zone para que la goberna
 categories:
 - Azure
 - Arquitectura de Software
-- FinOps
 tags:
-- Azure Landing Zones
-- FinOps
 - Gobernanza
-- Azure Policy
-- Cost Management
-- Bicep
+- FinOps
 image: /images/2026-09-21-azure-landing-zones-preparadas-para-finops-cuando-la-gobernanza-se-convierte-en/cover.png
 comments: true
 ai:

@@ -102,8 +102,8 @@ function extractCodertecturaArticle() {
     return nodes;
   };
   const linkedMediaParagraph = element => {
-    const source = element.querySelector('iframe[src], video source[src], video[src]');
-    const url = absoluteUrl(source?.getAttribute('src'));
+    const source = element.querySelector('iframe[data-consent-src], iframe[src], video source[src], video[src]');
+    const url = absoluteUrl(source?.dataset.consentSrc || source?.getAttribute('src'));
     if (!url) return document.createTextNode('');
 
     const title = normalizeText(
