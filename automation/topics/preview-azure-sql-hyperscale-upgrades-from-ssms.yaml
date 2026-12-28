@@ -1,0 +1,125 @@
+id: preview-azure-sql-hyperscale-upgrades-from-ssms
+title: 'Preview Azure SQL Hyperscale upgrades from SSMS: what the one-click path changes'
+slug: azure-sql-hyperscale-desde-ssms-lo-que-cambia-con-un-clic
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-28T18:29:53+00:00'
+- status: in_review
+  at: '2026-12-28T18:36:37+00:00'
+discovered_at: '2026-12-28T18:29:53+00:00'
+similarity:
+  max_score: 0.4058
+  closest_match: guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure
+  threshold: 0.82
+sources:
+- url: https://azure.microsoft.com/updates?id=583246
+  title: '[In preview] Public Preview: One click upgrade to Hyperscale'
+  published_date: '2026-12-28'
+  host: azure.microsoft.com
+  kind: primary
+  excerpt: The new upgrade to Azure SQL Database Hyperscale experience in SQL Server
+    Management Studio (SSMS) provides an integrated, end-to-end path to modernize
+    SQL Server databases to Azure. Directly from SSMS, you can assess your databases
+    for Hyperscale readine
+- url: https://github.com/MicrosoftDocs/data-tools/blob/main/ssms/release-notes-22.md
+  title: data-tools/ssms/release-notes-22.md at main · MicrosoftDocs/data-tools ·
+    GitHub
+  published_date: null
+  host: github.com
+  kind: secondary
+  excerpt: '| title | Release Notes for SQL Server Management Studio (SSMS) |
+
+    |---|---|
+
+    | description | Updates, improvements, and bug fixes for the current version of
+    SQL Server Management Studio (SSMS). |
+
+    | author | mbarickman |
+
+    | ms.author | mbarickman |
+
+    | ms.reviewer | mahyon |
+
+    | ms.date | 12/16/2026 |
+
+    | ms.service | sql-server-management-studio |
+
+    | ms.topic | whats-new |
+
+    | ms.collection | |
+
+    | |
+
+    |---|
+
+    | data-tools |
+
+    \[!INCLUDE [sql-asdb-asdbmi-asa](https://github.com/MicrosoftDocs/data-tools/blob/main/ssms/includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
+
+    This article provides details about updates, improvements, and bug fixes for the
+    current version of \[!INCLUDE [ssms-22-md](https://github.com/MicrosoftDocs/data-tools/blob/main/ssms/includes/ssms-22-md.md)].
+
+    [Download SQL Server Management Studio (SSMS) 22](https://aka.ms/ssms/22/release/vs_SSMS.exe)
+
+    \[!INCLUDE [ssms-22-md](https://github.com/MicrosoftDocs/data-tools/blob/main/ssms/includes/ssms-22-md.md)]
+    is the latest general availability (GA) release of SSMS.
+
+    For previous versions of SSMS, see:
+
+    - [Release notes for SQL Server Management Studio (SSMS) 21](https://github.com/MicrosoftDocs/data-tools/blob/main/ssms/release-notes-21.md)
+
+    - [Release notes for SQL Server Management Studio (SSMS) 20](https://github.com/MicrosoftDocs/data-tools/blob/main/ssms/release-notes-20.md)
+
+    - [Release notes for SQL Server Management Studio (SSMS) 19 and earlier versions](https://github.com/MicrosoftDocs/data-tools/blob/main/ssms/release-notes-19.md)
+
+    [Download SQL Server Management Studio (SSMS) 22](https://aka.ms/ssms/22/release/vs_SSMS.exe)
+
+    - Release number: 22.13.2
+
+    - Release date: December 16, 2026
+
+    | Feature | Details |
+
+    |---|---|
+
+    | Migration Assistant | Added a BACPAC migration wizard to export and import up
+    to 25 databases into a new or existing Azure SQL Database Hyperscale elastic pool,
+    with row-count verification. |
+
+    | Migration Assistant | Added an experience to register SQL Server instances that
+    aren''t enabled by Azure Arc with Azure from Migration Assistant. |
+
+    | Migration Assistant | Added database sizes and guidance when selecting databases
+    for Hyperscale migration. For databases larger than 200 GB, Azure Database Migration
+    Service (DMS) is recommended. |
+
+    | Visual Studio | Updated to Visual Studio 18.13.2 \[12514.329]. |
+
+    | Feature | Description |
+
+    |---|---|
+
+    | Data-tier application | Fixed an issue where the database import command opened
+    the database creation experience without an option to select a `.bacpac` file.
+    See [BACPAC import in SSMS](https://developercommunity.visualstudio.com/t/SQL-Management-Studio-opens-New-Database/11183988).
+    |
+
+    | Migration Assistant | Fixed an issue where the **Upgrade to Hyperscale** wizard
+    displayed unnecessary database columns and sorted database sizes incorrectly.
+    |
+
+    | Migration Assistant | Fixed an issue where running Migration Assistant on native
+    ARM64 installations could crash SSMS. The **Migrate SQL Server** command is now
+    unavailable on ARM64, with guidance to use x64 SS…'
+notes: Explain how the SSMS preview connects readiness assessment and migration, and
+  where teams should still validate workload fit before moving to Hyperscale.
+area: Azure data platform (Azure SQL, Cosmos DB, Fabric, analytics)
+code_example_ideas:
+- Use a non-production SQL Server database as the workload and walk through the SSMS
+  Migration Assistant assessment before choosing an upgrade path.
+- Compare the readiness assessment and migration result with the database’s post-upgrade
+  service tier in Azure.
+article_path: content/posts/2026-12-28-azure-sql-hyperscale-desde-ssms-lo-que-cambia-con-un-clic.md
+pr_url: null
