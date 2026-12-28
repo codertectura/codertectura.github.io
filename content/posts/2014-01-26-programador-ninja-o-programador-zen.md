@@ -3,7 +3,6 @@ slug: programador-ninja-o-programador-zen
 title: "Programador Ninja o Programador Zen"
 excerpt: "Veamos como la forma degenerada y poco saludable de procesos de «*construye-y-despliega*» en que terminan convirtiendose la implementación de metodologías para el «*desarrollo ágil*» de software en muchas organizaciones ha hecho que muchos desarrolladores de alta profesionalidad hayan adquirido características más propias de guerreros míticos."
 date: 2014-01-26 00:00:00 +0200
-lastmod: 2023-10-29 00:00:00 +0200
 url: "/posts/programador-ninja-o-programador-zen/"
 image:
     path: /images/2014-01-26-programador-ninja-o-programador-zen/header.jpg

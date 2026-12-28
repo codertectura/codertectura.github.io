@@ -8,9 +8,10 @@ url: "/posts/nos-vemos-en-la-net-core-conf-2023-madrid/"
 image:
  thumbnail: /images/2023-11-13-nos-vemos-en-la-net-core-conf-2023-madrid/thumbnail.png
 categories:
-  - Eventos
-  - Netcoreconf
+  - Comunidad
   - Inteligencia Artificial
+tags:
+  - Netcoreconf
   - Semantic Kernel
 ---
 ¡Pues al final se alinearon los planetas y las estrellas y surgió la oportunidad de poder presentar una charla en la Netcoreconf 2023 de Madrid!

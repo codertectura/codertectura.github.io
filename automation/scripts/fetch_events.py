@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the speaker's Sessionize events to ``data/events.json``.
 
-The "Eventos" page renders that file: every upcoming event and those held in the
+The "Comunidad" page renders that file: every upcoming event and those held in the
 last six months. The endpoint URL is secret, so it is never printed or stored.
 
 The speaker API does not say which talk was given at which event, so the talks

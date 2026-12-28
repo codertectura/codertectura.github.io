@@ -13,9 +13,6 @@ categories:
 - .NET
 tags:
 - GitHub Copilot
-- Code Review
-- Pull Requests
-- Automatización
 - GitHub
 image: /images/2026-09-14-copilot-code-review-ya-se-limpia-solo-auto-resolucion-y-analisis-mas-listo-en-tu/cover.png
 comments: true

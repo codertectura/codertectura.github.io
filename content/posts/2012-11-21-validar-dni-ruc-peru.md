@@ -3,13 +3,14 @@ slug: validar-dni-ruc-peru
 title: "Como Validar el DNI o el RUC de Perú en C#"
 excerpt: "Una implementación (no es perfecta) para usando C# poder validar el número del DNI o del RUC de Perú."
 date: 2012-11-21 00:00:00 +0200
-lastmod: 2023-10-27 00:00:00 +0200
 url: "/posts/validar-dni-ruc-peru/"
 image:
     thumbnail: /images/2012-11-21-validar-dni-ruc-peru/thumbnail.webp
 categories:
     - Legacy
     - Tutorial
+    - .NET
+tags:
     - C#
 ---
 

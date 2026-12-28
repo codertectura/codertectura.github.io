@@ -3,13 +3,14 @@ slug: evitar-ventana-adjuntar-advertencia-de-seguridad
 title: "Evitar la ventana de \"Adjuntar Advertencia de Seguridad\""
 excerpt: "A veces cuando trabajamos con referencias a servicios web, el Visual Studio nos puede mostrar una ventana muy molesta con una advertencia de seguridad. Veamos como podemos gestionar esta fastidiosa advertencia."
 date: 2012-07-24 00:00:00 +0200
-lastmod: 2023-11-01 00:00:00 +0200
 url: "/posts/evitar-ventana-adjuntar-advertencia-de-seguridad/"
 image:
     path: /images/2012-07-24-evitar-ventana-adjuntar-advertencia-de-seguridad/header.jpg
     thumbnail: /images/2012-07-24-evitar-ventana-adjuntar-advertencia-de-seguridad/thumbnail.jpg
 categories:
     - Legacy
+    - .NET
+tags:
     - Visual Studio
 ---
 Hoy día ya es casi asumible que todo sistema tendrá en su arquitectura uno o más componentes de servicios, habitualmente servicios web. En la plataforma .NET, los servicios web vienen en muchas formas siendo las dos más habituales los ASMX y los SVC (WCF Web Services).

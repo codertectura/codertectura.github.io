@@ -3,12 +3,13 @@ slug: compartimoss-unplugged-ai-02
 title: "CompartiMOSS Unplugged sobre Inteligencia Artificial #2"
 excerpt: "Segunda entrega del *spin-off* de las sesiones de *streaming* de CompartiMOSS sobre Inteligencia Artificial, donde hablamos sobre las novedades de AI del Microsoft Build: El nuevo servicio de moderación de contenido Azure Content Safety, y del nuevo diseñador de prompt de Azure ML, Prompt Flow."
 date: 2023-06-01 00:00:00 +0000
-lastmod: 2023-11-03 00:00:00 +0000
 url: "/posts/compartimoss-unplugged-ai-02/"
 image:
   thumbnail: /images/2023-06-01-compartimoss-unplugged-ai-02/thumbnail.png
 categories:
   - Inteligencia Artificial
+  - Comunidad
+tags:
   - CompartiMOSS
   - Microsoft Build
 ---

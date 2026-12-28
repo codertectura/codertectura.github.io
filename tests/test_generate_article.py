@@ -1251,3 +1251,25 @@ def _run_all():
 
 if __name__ == "__main__":
     _run_all()
+
+
+# --- Categories and tags -------------------------------------------------------
+
+
+def test_terms_outside_the_blog_taxonomy_are_limited():
+    assert ga.select_categories(["azure", "Cloud", ".NET", "Azure"]) == ["Azure", ".NET"]
+    assert ga.select_tags(["Azure", "github copilot", "Aspire", "Bicep", "C#"]) == ["GitHub Copilot", "Aspire", "C#"]
+
+
+def test_prompts_list_the_blog_taxonomy():
+    for prompt in (ga.SYSTEM_PROMPT_DRAFT, ga.SYSTEM_PROMPT_POLISH):
+        assert prompt.count(ga.TAXONOMY_RUBRIC) == 1
+        assert all(term in prompt for term in (*ga.BLOG_CATEGORIES, *ga.BLOG_TAGS))
+
+
+def test_published_articles_use_the_blog_categories():
+    posts = Path(__file__).resolve().parents[1] / "content" / "posts"
+    for post in posts.glob("2*.md"):
+        front_matter = yaml.safe_load(post.read_text(encoding="utf-8-sig").split("\n---", 1)[0].lstrip("-"))
+        assert set(front_matter["categories"]) <= set(ga.BLOG_CATEGORIES), post.name
+        assert not set(front_matter.get("tags") or []) & set(ga.BLOG_CATEGORIES), post.name

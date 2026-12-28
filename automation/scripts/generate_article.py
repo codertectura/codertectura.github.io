@@ -93,7 +93,7 @@ from _text import slugify
 
 # Version of the editorial prompt below. Stored in the post's `ai.prompt_version`
 # for provenance/auditing. Bump it whenever the prompt/voice changes.
-PROMPT_VERSION = "2026-12-28.1"
+PROMPT_VERSION = "2026-12-28.2"
 
 MIN_COVER_PROMPT_CHARS = 80
 MAX_COVER_PROMPT_CHARS = 2400
@@ -146,6 +146,21 @@ _PLACEHOLDER_RE = re.compile(r"\{\{img:([A-Za-z0-9_-]+)\}\}")
 # var from the topic ledger; anything outside the exact enum degrades FAIL-CLOSED
 # to ``business`` so the mandate never fires on unclassified input.
 # -----------------------------------------------------------------------------
+# The only categories of the blog, and the tags in use. Adding one is an editorial
+# decision: extend the list here when an article introduces it.
+BLOG_CATEGORIES = (
+    "Inteligencia Artificial", "Arquitectura de Software", "Azure", ".NET",
+    "Comunidad", "Tutorial", "Legacy", "Divagaciones",
+)
+BLOG_TAGS = (
+    "Agentes de IA", "Azure API Management", "Azure Cosmos DB", "C#", "CompartiMOSS",
+    "Contenedores", "English", "Entity Framework", "Experiencia de desarrollo", "FinOps",
+    "GitHub", "GitHub Copilot", "Gobernanza", "Humor", "Microsoft Build",
+    "Microsoft Foundry", "Netcoreconf", "Observabilidad", "OpenAI",
+    "Pruebas de integración", "Semantic Kernel", "Spec-Driven Development", "Tautología",
+    "Visual Studio", "Visual Studio Code",
+)
+
 ARTICLE_TYPES = ("technical", "business")
 DEFAULT_ARTICLE_TYPE = "business"
 ARTICLE_TYPE_TECHNICAL = "technical"
@@ -319,6 +334,17 @@ reader what the source supports or what they will find there.
 #     slug and {{img:<id>}} markers.
 # Bump PROMPT_VERSION on any material change to either prompt.
 # -----------------------------------------------------------------------------
+TAXONOMY_RUBRIC = f"""\
+
+CATEGORIES AND TAGS:
+- "categories": 1 to 3, copied exactly from this closed list: {", ".join(BLOG_CATEGORIES)}. \
+Never use "Legacy" or "Divagaciones" for a new article.
+- "tags": 1 to 5, copied exactly from the tags in use: {", ".join(BLOG_TAGS)}. Add at most \
+ONE tag outside the list, and only for a product or topic that is central to the article \
+and likely to return in future ones. Never repeat a category as a tag.
+"""
+
+
 SYSTEM_PROMPT_DRAFT = (
     """\
 You are the editorial assistant of CODERTECTURA, a Spanish-language (Spain) technical \
@@ -367,9 +393,7 @@ Return EXCLUSIVELY a valid JSON object (no code fences), with these keys:
 - "slug": ASCII kebab-case derived from the title and the final article filename convention (lowercase, only [a-z0-9-]). Do not invent a different slug for branding or style; derive it directly from the title and keep it stable and predictable.
 - "description": 1-2 sentences IN SPANISH (ideally <=160 characters) for the meta \
 description and cards; plain text, no Markdown.
-- "tags": list of 3 to 6 tags IN SPANISH.
-- "categories": list of 1 to 3 categories IN SPANISH consistent with the blog \
-(for example "Inteligencia Artificial", "Arquitectura de Software", ".NET", "Azure").
+- "tags" and "categories": lists of strings that follow the CATEGORIES AND TAGS rules below.
 - "body_markdown": the complete article IN SPANISH in Markdown (roughly 800-1500 \
 words), starting with an engaging introductory paragraph.
 - "image_prompt": """
@@ -420,6 +444,7 @@ should be visually rich and well-paced.
     + CODE_RUBRIC
     + EDITORIAL_PROSE_RUBRIC
     + EMPHASIS_RUBRIC
+    + TAXONOMY_RUBRIC
     + """\
 
 Do not add extra keys or any text outside the JSON object. The slug must be the canonical, title-derived slug that will later be prefixed with the publication date in the filename (for example, YYYY-MM-DD-<slug>.md), so keep it simple, stable and directly traceable to the title.\
@@ -448,7 +473,7 @@ PERSON SINGULAR ("yo"), NEVER the editorial plural ("nosotros"); address ONE rea
 "title", "description", "tags", "categories", "body_markdown", "image_prompt". No \
 other keys and no text outside the JSON object.
 - "title" IN SPANISH (no wrapping quotes); "description" 1-2 plain-text sentences IN \
-SPANISH (ideally <=160 characters); "tags" 3-6 IN SPANISH; "categories" 1-3 IN SPANISH; \
+SPANISH (ideally <=160 characters); "tags" and "categories" as in the rules below; \
 "body_markdown" the full article IN SPANISH (keep roughly 800-1500 words).
 - PRESERVE every {{img:<id>}} placeholder EXACTLY as in the draft body: same ids, each \
 on its OWN line, same position. Do not add, rename, move or remove any placeholder.
@@ -469,6 +494,7 @@ matter.
     + CODE_RUBRIC
     + EDITORIAL_PROSE_RUBRIC
     + EMPHASIS_RUBRIC
+    + TAXONOMY_RUBRIC
     + """\
 
 Apply the STYLE EXEMPLARS' voice and the Code rubric above to the draft you are given.\
@@ -583,6 +609,31 @@ def clean_terms(raw: object, *, cap: int) -> list:
             if len(cleaned) >= cap:
                 break
     return cleaned
+
+
+def select_categories(raw: object) -> list:
+    """Keep only the categories of the blog, with their canonical spelling."""
+    known = {name.casefold(): name for name in BLOG_CATEGORIES}
+    terms = clean_terms(raw, cap=20)
+    return [known[term.casefold()] for term in terms if term.casefold() in known][:3]
+
+
+def select_tags(raw: object) -> list:
+    """Prefer the tags in use, allow one new tag and never repeat a category."""
+    known = {name.casefold(): name for name in BLOG_TAGS}
+    categories = {name.casefold() for name in BLOG_CATEGORIES}
+    selected: list = []
+    new_tags = 0
+    for term in clean_terms(raw, cap=20):
+        key = term.casefold()
+        if key in categories:
+            continue
+        if key not in known:
+            new_tags += 1
+            if new_tags > 1:
+                continue
+        selected.append(known.get(key, term))
+    return selected[:5]
 
 
 # -----------------------------------------------------------------------------
@@ -1529,8 +1580,8 @@ def build_document(
     body_markdown = apply_body_image_placeholders(body_markdown, body_image_specs)
     body_markdown = capitalise_markdown_list_and_quote_starts(body_markdown)
 
-    categories = clean_terms(article.get("categories"), cap=3)
-    tags = clean_terms(article.get("tags"), cap=6)
+    categories = select_categories(article.get("categories"))
+    tags = select_tags(article.get("tags"))
     if not categories:
         warn("model returned no usable categories; the draft will have an empty list")
     if not tags:

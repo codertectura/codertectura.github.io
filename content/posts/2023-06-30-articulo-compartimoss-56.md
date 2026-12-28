@@ -3,15 +3,17 @@ slug: articulo-compartimoss-56
 title: "Publicación en revista CompatiMOSS #56"
 excerpt: "He tenido el honor y el placer de publicar un artículo en la revista CompartiMOSS sobre cómo montar una arquitectura 100% «Cloud Native» para Inteligencia Artificial usando Semantic Kernel y Qdrant."
 date: 2023-06-30 00:00:00 +0000
-lastmod: 2023-11-03 00:00:00 +0000
 url: "/posts/articulo-compartimoss-56/"
 image:
  path: /images/2023-06-30-articulo-compartimoss-56/header.png
  thumbnail: /images/2023-06-30-articulo-compartimoss-56/thumbnail.png
 categories:
  - Tutorial
- - C#
+ - .NET
  - Inteligencia Artificial
+ - Comunidad
+tags:
+ - C#
  - Semantic Kernel
  - CompartiMOSS
 ---

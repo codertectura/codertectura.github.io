@@ -115,7 +115,7 @@ class GitHubPagesBuildTests(unittest.TestCase):
         content = temporary / "content"
         shutil.copytree(ROOT / "content", content)
         (content / "posts" / "pages-migration-check.md").write_text(
-            '---\ntitle: "Pages migration check"\ndate: 2020-01-01\n'
+            '---\ntitle: "Pages migration check"\ndate: 2020-01-01\nlastmod: 2021-02-03\n'
             'slug: "pages-migration-check"\naliases: ["/old-pages-migration-check/"]\n---\n\n'
             '[Root link](/posts/aop-parte-1/?view=full#details)\n\n'
             '[Old domain](https://www.codertectura.com/posts/aop-parte-1/?view=full#details)\n\n'
@@ -236,6 +236,42 @@ class GitHubPagesBuildTests(unittest.TestCase):
                 tags = re.findall(r"<link[^>]*application/rss\+xml[^>]*>", markup)
                 self.assertEqual(len(tags), 1)
                 self.assertIn(BASE_URL + "index.xml", tags[0])
+
+    def test_updated_date_appears_only_when_later_than_publication(self):
+        updated = (self.site / "posts" / "pages-migration-check" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(updated, r'<time datetime="?2021-02-03"?>Actualizado 3 feb 2021</time>')
+        for slug in ("tiers-y-cuotas-en-microsoft-foundry", "github-spec-kit-o-squad-especificacion-o-equipo"):
+            with self.subTest(slug=slug):
+                markup = (self.site / "posts" / slug / "index.html").read_text(encoding="utf-8")
+                self.assertNotRegex(markup, r"<time[^>]*>Actualizado")
+
+    def test_dates_and_section_labels_are_in_spanish(self):
+        article = (self.site / "posts" / "pages-migration-check" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(article, r'<time datetime="?2020-01-01"?>1 ene 2020</time>')
+        self.assertRegex(article, r'<p class="?eyebrow"?>Artículo</p>')
+        for section, heading in (("posts", "Artículos"), ("categories", "Categorías"), ("tags", "Etiquetas")):
+            with self.subTest(section=section):
+                listing = (self.site / section / "index.html").read_text(encoding="utf-8")
+                self.assertIn(f"<h1>{heading}</h1>", listing)
+
+    def test_community_page_replaces_events_and_keeps_the_old_address(self):
+        page = (self.site / "comunidad" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Comunidad</h1>", page)
+        for path in ("", "categories/"):
+            with self.subTest(path=path):
+                redirect = (self.site / path / "eventos" / "index.html").read_text(encoding="utf-8")
+                self.assertIn(BASE_URL + path + "comunidad/", redirect)
+        home = self.parse(self.site / "index.html")
+        self.assertIn(PREFIX + "comunidad/", home.urls)
+        self.assertNotIn(PREFIX + "eventos/", home.urls)
+
+    def test_article_cards_do_not_wait_for_scroll(self):
+        for page in ("index.html", "posts/index.html"):
+            with self.subTest(page=page):
+                markup = (self.site / page).read_text(encoding="utf-8")
+                tags = re.findall(r'<article class="?post-card[^>]*>|<section id="?latest-posts[^>]*>', markup)
+                self.assertTrue(tags)
+                self.assertEqual([tag for tag in tags if "data-reveal" in tag], [])
 
     def test_local_root_build_remains_usable(self):
         home = self.parse(self.local / "index.html")

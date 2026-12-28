@@ -11,12 +11,7 @@ categories:
 - Azure
 - Arquitectura de Software
 tags:
-- Azure Communication Services
-- Azure
-- Migración
-- Arquitectura de Software
 - Gobernanza
-- Microsoft
 image: /images/2026-09-28-azure-communication-services-se-retira-como-evaluar-el-impacto-y-planificar-la-m/cover.png
 comments: true
 ai:

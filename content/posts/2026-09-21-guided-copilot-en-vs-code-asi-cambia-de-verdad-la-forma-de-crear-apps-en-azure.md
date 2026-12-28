@@ -13,8 +13,6 @@ categories:
 tags:
 - GitHub Copilot
 - Visual Studio Code
-- Azure
-- Despliegue
 - Experiencia de desarrollo
 image: /images/2026-09-21-guided-copilot-en-vs-code-asi-cambia-de-verdad-la-forma-de-crear-apps-en-azure/cover.png
 comments: true

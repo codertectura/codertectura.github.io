@@ -12,10 +12,9 @@ categories:
 - Azure
 tags:
 - GitHub Copilot
-- Gobierno del dato
-- Telemetría
-- Privacidad
-- Plataformas de desarrollo
+- Gobernanza
+- Observabilidad
+- Experiencia de desarrollo
 image: /images/2026-10-13-copilot-en-la-empresa-atribucion-de-telemetria-sin-capturar-el-contenido/cover.png
 comments: true
 ai:

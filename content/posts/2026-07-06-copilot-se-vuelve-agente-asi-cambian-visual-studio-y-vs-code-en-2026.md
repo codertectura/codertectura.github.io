@@ -12,9 +12,7 @@ tags:
 - GitHub Copilot
 - Visual Studio Code
 - Visual Studio
-- Inteligencia Artificial
-- Productividad
-- Developer Experience
+- Experiencia de desarrollo
 image: /images/2026-07-06-copilot-se-vuelve-agente-asi-cambian-visual-studio-y-vs-code-en-2026/cover.png
 comments: true
 ai:

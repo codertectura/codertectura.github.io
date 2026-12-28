@@ -55,7 +55,7 @@ python -m pytest -q tests/test_fetch_news.py
 
 ## Events page
 
-The [events page](../layouts/_default/events.html) (`/eventos/`) lists the upcoming speaking engagements and those of the last six months. [fetch_events.py](scripts/fetch_events.py) builds `data/events.json` from the Sessionize speaker JSON API, and [the `events-update` workflow](../.github/workflows/events-update.yml) runs it daily, commits the file to `main` without a pull request and starts the Pages deployment.
+The [events page](../layouts/_default/events.html) (`/comunidad/`, shown as "Comunidad") lists the upcoming speaking engagements and those of the last six months. [fetch_events.py](scripts/fetch_events.py) builds `data/events.json` from the Sessionize speaker JSON API, and [the `events-update` workflow](../.github/workflows/events-update.yml) runs it daily, commits the file to `main` without a pull request and starts the Pages deployment.
 
 The workflow needs the `SESSIONIZE_API_URL` Actions secret. Its value is the address shown under **Simple JSON API** in the **Embed** page of the Sessionize speaker account. Sessionize treats that address as secret, so do not commit it. The following command asks for the value and stores it:
 

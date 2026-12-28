@@ -3,7 +3,6 @@ slug: ef-insertar-registros-bulk
 title: "Como Insertar más de 185.000 Registros con Entity Framework en Menos de Dos Milisegundos... Like a Boss!!!"
 excerpt: "***Legacy*** - Una implementación que nos ayudará a sembrar (*seed*) una base de datos con una carga masiva de miles de registros usando el paradigma `Code-First` de Entity Framework."
 date: 2013-05-18 00:00:00 +0200
-lastmod: 2023-10-29 00:00:00 +0200
 url: "/posts/ef-insertar-registros-bulk/"
 image:
     path: /images/2013-05-18-ef-insertar-registros-bulk/header.png
@@ -11,6 +10,8 @@ image:
 categories:
     - Legacy
     - Tutorial
+    - .NET
+tags:
     - C#
     - Entity Framework
 ---

@@ -3,17 +3,16 @@ slug: minify-javascript-and-css-for-web-application-from-visual-studio
 title: "Minify JavaScript and CSS files when publishing Web Applications from Visual Studio"
 excerpt: "One of the best practices to speed up a web site or web application is to minify JavaScript and CSS files; which as a secondary effect, not only reduces the size of those files but also makes them harder to read (something helpful to prevent the stealing of your ideas and efforts)."
 date: 2012-02-02 00:00:00 +0200
-lastmod: 2023-11-01 00:00:00 +0200
 url: "/posts/minify-javascript-and-css-for-web-application-from-visual-studio/"
 image:
     path: /images/2012-02-02-minify-javascript-and-css-for-web-application-from-visual-studio/header.jpg
     thumbnail: /images/2012-02-02-minify-javascript-and-css-for-web-application-from-visual-studio/thumbnail.jpg
 categories:
     - Legacy
-    - English
     - Tutorial
-    - JavaScript
-    - CSS
+    - .NET
+tags:
+    - English
     - Visual Studio
 ---
 One of the best practices to speed up a web site or web application is to minify JavaScript and CSS files; which as a secondary effect, not only reduces the size of those files but also makes them harder to read (something helpful to prevent the stealing of your ideas and efforts).

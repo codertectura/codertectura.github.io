@@ -8,12 +8,10 @@ categories:
   - Inteligencia Artificial
   - Arquitectura de Software
 tags:
-  - GitHub Spec Kit
-  - GitHub Squad
+  - GitHub
   - Spec-Driven Development
   - GitHub Copilot
-  - Agentes
-  - Multi-agente
+  - Agentes de IA
 image: /images/2026-12-22-github-spec-kit-o-squad-especificacion-o-equipo/cover.png
 images: []
 comments: true

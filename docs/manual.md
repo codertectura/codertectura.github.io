@@ -63,6 +63,31 @@ Para elegir un tema, abre el resumen de la ejecución semanal. **A redacción** 
 
 La línea **Tavily** distingue entre «sin consultar», «sin resultados», «con resultados», «respuesta parcial» y «fallo total». Cuenta las peticiones de noticias y documentación por separado. Las fuentes primarias nuevas son URL únicas y recientes que RSS aún no aportaba como primarias; no son propuestas aceptadas. Si falla Tavily, el resumen puede contener propuestas respaldadas por RSS. Consulta `searches[].strategies` en la traza para identificar la rama que falló y su código HTTP, si lo hubo. El modo `dry_run` también puede consumir créditos de búsqueda.
 
+### Categorías y etiquetas
+
+- **Categorías:** son ocho, amplias y fijas. Cada artículo lleva entre una y tres; algunos antiguos tienen cuatro.
+- **Etiquetas:** concretan el producto o el tema. Reutiliza las que ya existen, no repitas una categoría y crea una nueva solo si va a servir para más artículos.
+
+Las dos listas están en `BLOG_CATEGORIES` y `BLOG_TAGS`, dentro de [generate_article.py](../automation/scripts/generate_article.py). El generador descarta las categorías que no estén en la lista y admite una sola etiqueta nueva por artículo. Si la conservas, añádela a `BLOG_TAGS`.
+
+Antes de crear una categoría, comprueba que vaya a reunir varios artículos; para un producto o un tema concreto, usa una etiqueta. Para añadirla:
+
+1. Escríbela en `categories`, en la cabecera del artículo. Hugo crea su página y la incluye en el listado de categorías.
+2. Añádela a `BLOG_CATEGORIES` con la misma grafía y sube `PROMPT_VERSION`, en el mismo archivo. Si no lo haces, el generador no la usará y fallará `python -m pytest tests/`, aunque la publicación en GitHub Pages no se bloquea.
+3. Si el nombre tiene varias palabras, crea `content/categories/<nombre-con-guiones>/_index.md` con el título exacto. Sin ese archivo, Hugo pone en mayúscula la inicial de cada palabra.
+
+Este es el `_index.md` de una categoría llamada «Bases de datos», en `content/categories/bases-de-datos/`:
+
+```yaml
+---
+title: "Bases de datos"
+---
+```
+
+Si el nombre empieza por punto, como `.NET`, asígnale otra dirección en [_content.gotmpl](../content/categories/_content.gotmpl), porque GitHub Pages no publica las carpetas que empiezan así. Las etiquetas se añaden igual, con `tags`, `BLOG_TAGS` y `content/tags/`, pero ningún test avisa si falta una en la lista.
+
+Si renombras o eliminas una, añade su dirección antigua a `aliases` en el `_index.md` de la que la sustituye, por ejemplo [este](../content/tags/openai/_index.md), para que los enlaces sigan funcionando.
+
 ### Mantener las fuentes RSS
 
 Edita el [catálogo de feeds](../automation/rss-feeds.yaml). Es la única lista que carga el descubrimiento semanal: no necesitas modificar Python, el workflow ni Tavily. Cada bloque tiene un `area` editorial y una lista `feeds`. Por ejemplo, este es el bloque de ingeniería de Windows:

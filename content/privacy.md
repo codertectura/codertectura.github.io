@@ -34,7 +34,7 @@ Estos servicios también reciben tu dirección IP, como cualquier servidor al qu
 
 - **GitHub Pages** aloja el blog y registra las direcciones IP de las visitas por motivos de seguridad.
 - **cdnjs (Cloudflare)** sirve los iconos.
-- **Los sitios de origen de las imágenes** de las páginas de Noticias y Eventos sirven las miniaturas. Algunos intentan guardar cookies técnicas; el blog no carga las imágenes de aquellos en los que hemos comprobado que el navegador las acepta.
+- **Los sitios de origen de las imágenes** de las páginas de Noticias y Comunidad sirven las miniaturas. Algunos intentan guardar cookies técnicas; el blog no carga las imágenes de aquellos en los que hemos comprobado que el navegador las acepta.
 
 ## Cómo borrar las cookies
 

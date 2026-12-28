@@ -60,7 +60,7 @@
         <div class="hero__actions" aria-label="Acciones principales">
             <a class="button button--primary" href="{{ relURL `posts/` }}">Explorar artículos</a>
             <a class="button button--blue" href="{{ relURL `noticias/` }}">Explorar noticias</a>
-            <a class="button button--violet" href="{{ relURL `eventos/` }}">Explorar eventos</a>
+            <a class="button button--violet" href="{{ relURL `comunidad/` }}">Explorar comunidad</a>
             <a class="button button--ghost" href="{{ relURL `categories/` }}">Ver categorías</a>
             <a class="scroll-cue is-hidden" href="#latest-posts" aria-label="Desplazarse hacia los artículos"
                 data-scroll-cue>
@@ -72,7 +72,7 @@
     </div>
 </section>
 
-<section id="latest-posts" class="section section--featured" aria-label="Últimos posts" data-reveal>
+<section id="latest-posts" class="section section--featured" aria-label="Últimos artículos">
     {{ if $posts }}
     <div class="post-grid post-grid--featured">
         {{ range first 6 $posts.ByDate.Reverse }}
@@ -80,9 +80,9 @@
         {{ end }}
     </div>
     {{ else }}
-    <article class="empty-state" data-reveal>
+    <article class="empty-state">
         <p class="eyebrow">Archivo</p>
-        <h3>Sin posts publicados</h3>
+        <h3>Sin artículos publicados</h3>
         <p>El archivo de artículos todavía no tiene contenido publicado.</p>
     </article>
     {{ end }}

@@ -13,9 +13,6 @@ tags:
 - Azure Cosmos DB
 - GitHub Copilot
 - Spec-Driven Development
-- .NET
-- Azure
-- Arquitectura de datos
 image: /images/2026-09-21-spec-driven-development-llega-a-azure-cosmos-db-con-github-spec-kit/cover.png
 comments: true
 ai:

@@ -3,7 +3,6 @@ slug: el-destornillador
 title:            "El destornillador"
 excerpt:          "Una divagación sobre el uso correcto y apropiado de las herramientas de *software* y *hardware*."
 date:             2008-02-18 00:00:00 +0200
-lastmod: 2023-10-27 00:00:00 +0200
 url: "/posts/el-destornillador/"
 image:
   path:           /images/2008-02-18-el-destornillador/header.jpg

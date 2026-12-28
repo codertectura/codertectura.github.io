@@ -9,11 +9,7 @@ categories:
 - Azure
 - Arquitectura de Software
 tags:
-- Azure Linux
-- WSL
-- .NET
-- Contenedores Linux
-- Azure
+- Contenedores
 - Experiencia de desarrollo
 image: /images/2026-08-18-azure-linux-en-wsl-una-via-mas-rapida-para-que-tu-equipo-dotnet-pruebe-como-en-p/cover.png
 comments: true

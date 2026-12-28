@@ -9,12 +9,12 @@ comments: true
 url: "/posts/tiers-y-cuotas-en-microsoft-foundry/"
 image: /images/2026-07-20-tiers-y-cuotas-en-microsoft-foundry/cover.png
 categories:
-  - "Inteligencia Artificial"
-  - "Azure"
-  - "Arquitectura de Software"
+  - Inteligencia Artificial
+  - Azure
+  - Arquitectura de Software
 tags:
-  - "Microsoft Foundry"
-  - "Azure OpenAI"
+  - Microsoft Foundry
+  - OpenAI
 ---
 Hay un momento muy concreto en la vida de cualquier proyecto de IA en Azure. Llega la demo, sale bien, todo el mundo aplaude… y dos semanas después alguien escribe en el canal del equipo: «*oye, estamos recibiendo 429*». Y ahí empieza la conversación de verdad.
 

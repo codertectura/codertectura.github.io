@@ -1,4 +1,4 @@
-<article class="post-card" data-reveal>
+<article class="post-card">
     {{ with .Params.image }}
     {{ $image := . }}
     {{ if reflect.IsMap . }}{{ $image = .thumbnail | default .path }}{{ end }}
@@ -11,7 +11,7 @@
     {{ end }}
     <div class="post-card__body">
         <div class="post-card__meta" aria-label="Metadatos">
-            {{ with .Date }}<time datetime="{{ .Format `2006-01-02` }}">{{ .Format "2 Jan 2006" }}</time>{{ end }}
+            {{ with .Date }}<time datetime="{{ .Format `2006-01-02` }}">{{ time.Format "2 Jan 2006" . }}</time>{{ end }}
             {{ with .ReadingTime }}<span>{{ . }} min</span>{{ end }}
             <a class="post-card__comments" href="{{ .RelPermalink }}#comments" data-comment-count
                 data-comment-state="pending" data-comment-title="{{ .Title }}"

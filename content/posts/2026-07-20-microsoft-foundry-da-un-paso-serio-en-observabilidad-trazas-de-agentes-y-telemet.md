@@ -11,10 +11,6 @@ categories:
 tags:
 - Microsoft Foundry
 - Observabilidad
-- Application Insights
-- GenAI
-- Telemetría
-- Azure Monitor
 image: /images/2026-07-20-microsoft-foundry-da-un-paso-serio-en-observabilidad-trazas-de-agentes-y-telemet/cover.png
 comments: true
 ai:

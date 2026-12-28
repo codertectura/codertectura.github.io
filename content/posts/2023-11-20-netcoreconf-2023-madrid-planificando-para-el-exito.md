@@ -9,11 +9,12 @@ image:
  path: /images/2023-11-20-netcoreconf-2023-madrid-planificando-para-el-exito/header.jpg
  thumbnail: /images/2023-11-20-netcoreconf-2023-madrid-planificando-para-el-exito/thumbnail.png
 categories:
-  - Eventos
-  - Netcoreconf
+  - Comunidad
   - Inteligencia Artificial
-  - Semantic Kernel
   - Tutorial
+tags:
+  - Netcoreconf
+  - Semantic Kernel
 ---
 ¡Pues ya tenemos publicado en <a href="https://youtu.be/oE1NIXiq-hE?si=t7b_jr948XQGu-bi" target="_blank" rel="noopener noreferrer">YouTube</a> la sesión que di [hace unas semanas](/posts/nos-vemos-en-la-net-core-conf-2023-madrid) en la [Netcoreconf 2023](https://netcoreconf.com/) de Madrid junto con mi complice habitual <a href="https://www.linkedin.com/in/borja-piris/" target="_blank" rel="noopener noreferrer">Borja Piris de Castro</a>.
 
