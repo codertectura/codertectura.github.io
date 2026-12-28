@@ -1,0 +1,182 @@
+id: azure-databricks-serverless-private-network-gateway
+title: Connect Azure Databricks serverless compute to private network resources with
+  a gateway
+slug: azure-databricks-serverless-cuando-usar-un-gateway-para-acceder-a-tu-red-privada
+article_type: technical
+status: in_review
+status_history:
+- status: candidate
+  at: '2026-12-28T18:29:53+00:00'
+- status: in_review
+  at: '2026-12-28T18:41:31+00:00'
+discovered_at: '2026-12-28T18:29:53+00:00'
+similarity:
+  max_score: 0.3575
+  closest_match: finops-ready-azure-landing-zones-turning-governance-into-cost-control
+  threshold: 0.82
+sources:
+- url: https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway
+  title: Private network gateway - Azure Databricks | Microsoft Learn
+  published_date: '2026-12-16'
+  host: learn.microsoft.com
+  kind: primary
+  images:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/_static/images/security/network/private-network-gateway-azure.png
+    description: Private network gateway architecture on Azure.
+  - url: https://learn.microsoft.com/en-us/azure/databricks/_static/images/security/network/pl-azure.png
+    description: The diagram illustrates the architecture of Azure Databricks' private
+      network gateway, including components like your VNet, Databricks Serverless
+      Plane, and Databricks Control Plane, with security gro…
+  - url: https://learn.microsoft.com/en-us/azure/databricks/_static/images/security/network/onprem/decision-png-topologies-2.png
+    description: A diagram shows an Azure hub-and-spoke network with a peered spoke,
+      an isolated spoke, public and private subnets, and hub components including
+      Azure Firewall, Azure Bastion, an Azure Virtual Gateway,…
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    Note
+
+    Private network gateway requires the [Premium plan](https://databricks.com/product/pricing/platform-addons).
+    Billing for private network gateway began on December 1, 2026. See also [Billing
+    for private network gateway](https://learn.microsoft.com/en-us/azure/databricks/security/release-notes/whats-coming#private-network-gateway-billing).
+
+    A private network gateway connects Azure Databricks serverless compute to one
+    or more resources in your VNet through a single managed gateway.
+
+    ![Private network gateway architecture on Azure.](https://learn.microsoft.com/en-us/azure/databricks/_static/images/security/network/private-network-gateway-azure.png)
+
+    After you delegate one subnet in your VNet to Azure Databricks, your serverless
+    environment can reach the resources that subnet can, including networks transitively
+    connected to your VNet such as on-premises systems over ExpressRoute or a VPN.
+
+    Databricks recommends creating a new subnet dedicated to the private network gateway
+    and delegating it to Azure Databricks. Make sure the subnet has downstream connectivity
+    to all the resource targets you intend to reach through the gateway.
+
+    A private network gateway complements Private Link rather than replacing it:
+
+    - Use a Private Link private endpoint rule for a direct, private connection to
+    a specific cloud-managed resource, such as object storage.
+
+    - Use a private network gateway to reach resources in your VNet or a connected
+    network, or to route serverless egress through your own firewall or a dedicated
+    egress path.
+
+    To set up a private network gateway, see [Configure a private network gateway](https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway/private-network-gateway/configure-private-network-gateway).
+
+    ## Overview
+
+    A private network gateway addresses several serverless connectivity needs with
+    a single setup:
+
+    - **Broad connectivity without per-resource onboarding.** Reach many resources
+    in your VNet, or on-premises systems over a connected ExpressRoute or VPN, without
+    configuring a separate private endpoint for each resource.
+
+    - **Egress through your own security appliances.** Route serverless egress through
+    your own firewall or network security appliance, such as Palo Alto or your cloud
+    provider''s firewall service, for content inspection before traffic leaves your
+    network.
+
+    - **Stable, identifiable source IP addresses.** Send serverless egress from your
+    own set of IP addresses, so downstream systems can identify the traffic at the
+    network layer. This is useful for secure allowlisting in multi-tenant environments.
+
+    You can also use a private network gateway to control how serverless compute reaches
+    the internet:
+
+    - Firewall serverless internet access through your own security appliances.
+
+    - Reach the internet from…'
+- url: https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december
+  title: December 2026 - Azure Databricks | Microsoft Learn
+  published_date: null
+  host: learn.microsoft.com
+  kind: secondary
+  images:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/_static/images/security/network/private-network-gateway-azure.png
+    description: The diagram illustrates how Azure Databricks’ private network gateway,
+      deployed in a delegated subnet within the customer’s VNet, enables secure, private
+      connectivity between the Databricks serverless…
+  - url: https://learn.microsoft.com/en-us/azure/databricks/_static/images/security/network/pl-azure.png
+    description: The diagram illustrates the architecture of Azure Databricks' private
+      network gateway, including components like your VNet, Databricks Serverless
+      Plane, and Databricks Control Plane, with security gro…
+  - url: https://learn.microsoft.com/en-us/azure/databricks/_static/images/security/network/onprem/decision-png-topologies-2.png
+    description: A diagram shows an Azure hub-and-spoke network with a peered spoke,
+      an isolated spoke, public and private subnets, and hub components including
+      Azure Firewall, Azure Bastion, an Azure Virtual Gateway,…
+  excerpt: 'Note
+
+    Access to this page requires authorization. You can try [signing in](#) or [changing
+    directories]().
+
+    Access to this page requires authorization. You can try [changing directories]().
+
+    Azure Databricks released these features and improvements in December 2026.
+
+    Note
+
+    Releases are staged. Your Azure Databricks account might not be updated until
+    a week or more after the initial release date.
+
+    ## Zerobus Ingest persistent streams are in Beta
+
+    **December 23, 2026**
+
+    Persistent streams for Zerobus Ingest in Lakeflow Connect are in [Beta](https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/release-types).
+    They support exactly-once semantics and let your client resume ingestion after
+    a failure. See [Persistent streams](https://learn.microsoft.com/en-us/azure/databricks/release-notes/ingestion/zerobus-persistent-streams).
+
+    ## Restrict workspace admins across every workspace in an account
+
+    **December 22, 2026**
+
+    Account admins can now set the `RestrictWorkspaceAdmins` setting at the account
+    level to apply it to every workspace in the account, including new workspaces.
+    See [Apply the setting to the whole account](https://learn.microsoft.com/en-us/azure/databricks/release-notes/admin/workspace-settings/restrict-workspace-admins#apply-the-setting-to-the-whole-account).
+    The setting can also prevent workspace admins from creating domains, in Public
+    Preview. See [Prevent workspace admins from creating domains](https://learn.microsoft.com/en-us/azure/databricks/release-notes/admin/workspace-settings/restrict-workspace-admins#prevent-workspace-admins-from-creating-domains).
+
+    ## Oracle integrated change data capture (CDC) connector is now generally available
+
+    **December 22, 2026**
+
+    The Oracle integrated CDC connector in Lakeflow Connect is now generally available.
+    It reads changes from Oracle with LogMiner and applies them to Unity Catalog tables
+    in one pipeline. See [Oracle integrated CDC connector](https://learn.microsoft.com/en-us/azure/databricks/release-notes/ingestion/lakeflow-connect/oracle-integrated-overview).
+
+    ## Send Lakewatch alerts to Microsoft Teams and PagerDuty
+
+    **December 22, 2026**
+
+    Lakewatch can now send alerts and system errors to Microsoft Teams and PagerDuty
+    through a workspace notification destination. In Lakewatch **Settings** &gt; **Alerts**,
+    set **Alert destination** to **Databricks notification destination**, and then
+    choose a Microsoft Teams or PagerDuty notification destination. Lakewatch posts
+    at most one Teams card for each new alert, and opens one PagerDuty incident for
+    each new alert. See [Microsoft Teams](https://learn.microsoft.com/en-us/azure/databricks/release-notes/lakewatch/alerts/alert-destinations/teams)
+    and [PagerDuty](https://learn.microsoft.com/en-us/azure/databricks/release-notes/lakewatch/alerts/alert-destinations/pagerduty).
+
+    ## DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027
+
+    **December 22, 2026**
+
+    DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027. DeepSeek V4.1
+    Flash (1214) is th…'
+notes: 'Turn the gateway’s general availability into a practical networking decision:
+  when one managed path can simplify private access, and which availability and billing
+  constraints matter.'
+area: Azure networking, private connectivity and platform security
+code_example_ideas:
+- For a serverless analytics job that must reach a private data source, configure
+  a private network gateway instead of managing a separate private connection for
+  each target.
+- Verify that the job can reach the intended private resource and check the supported-region
+  and Premium-plan requirements before rollout.
+article_path: content/posts/2026-12-28-azure-databricks-serverless-cuando-usar-un-gateway-para-acceder-a-tu-red-privada.md
+pr_url: null
