@@ -93,7 +93,7 @@ def test_approval_workflow_publishes_the_topic_ledger() -> None:
     assert "--force-with-lease=" in workflow
     assert "--article-paths-file" in workflow
     assert "git add -- content/posts automation/topics" in workflow
-    assert "uses: actions/create-github-app-token@v1" in workflow
+    assert "uses: actions/create-github-app-token@v3" in workflow
     assert "token: ${{ steps.app-token.outputs.token }}" in workflow
     assert "REVIEWED_AT: ${{ github.event.review.submitted_at }}" in workflow
     assert 'data["date"] = reviewed_at' in workflow

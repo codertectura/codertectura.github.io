@@ -332,6 +332,30 @@ def render(items: list[dict], areas: list[str]) -> str:
     return f'{{"areas": {json.dumps(labels, ensure_ascii=False)},\n"items": [\n{rows}\n]}}\n'
 
 
+def report_feeds(sources: list[tuple[str, str]], results: list[list[dict] | None]) -> None:
+    print("::group::Feed results")
+    for (area, url), result in zip(sources, results):
+        if result is None:
+            outcome = "FAILED"
+        elif result:
+            outcome = f"{len(result)} entries, latest {max(item['date'] for item in result)[:10]}"
+        else:
+            outcome = "0 entries"
+        print(f"[{area}] {url}: {outcome}")
+    print("::endgroup::", flush=True)
+
+
+def report_new_items(stored: list[dict], items: list[dict]) -> None:
+    known = {url_key(item["url"]) for item in stored}
+    new = [item for item in items if url_key(item["url"]) not in known]
+    print(f"::group::New articles ({len(new)})")
+    for item in new:
+        # Titles are third-party text: "##[" would start a workflow command.
+        title = item["title"].replace("##[", "## [")
+        print(f"{item['date'][:10]} [{', '.join(item['areas'])}] {title} - {item['url']}")
+    print("::endgroup::", flush=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     arguments = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     arguments.add_argument("--dry-run", action="store_true", help="fetch and report without writing")
@@ -342,6 +366,7 @@ def main(argv: list[str] | None = None) -> int:
 
     with ThreadPoolExecutor(WORKERS) as pool:
         results = list(pool.map(fetch_feed, sources))
+        report_feeds(sources, results)
         failed = sum(1 for result in results if result is None)
         if failed == len(sources):
             print("::error::Every feed failed; nothing was written.", file=sys.stderr)
@@ -349,7 +374,8 @@ def main(argv: list[str] | None = None) -> int:
         incoming = [item for result in results if result for item in result]
         items = merge(stored, incoming, datetime.now(timezone.utc))
 
-        print(f"feeds={len(sources)} failed={failed} stored={len(stored)} total={len(items)}")
+        report_new_items(stored, items)
+        print(f"feeds={len(sources)} failed={failed} stored={len(stored)} total={len(items)}", flush=True)
         if options.dry_run:
             return 0
 
@@ -357,7 +383,12 @@ def main(argv: list[str] | None = None) -> int:
         hosts: dict[str, list[dict]] = {}
         for item in pending:
             hosts.setdefault(urlsplit(item["url"]).netloc, []).append(item)
-        list(pool.map(add_page_images, hosts.values()))
+        print("::group::Image lookups")
+        for (host, group), _ in zip(hosts.items(), pool.map(add_page_images, hosts.values())):
+            found = sum(1 for item in group if item.get("image"))
+            retry = sum(1 for item in group if "image" not in item)
+            print(f"{host}: {len(group)} pages, {found} with image, {retry} to retry next run", flush=True)
+        print("::endgroup::")
 
     print(f"page_lookups={len(pending)} with_image={sum(1 for i in items if i.get('image'))}")
     areas = list(dict.fromkeys(area for area, _ in sources))
@@ -368,4 +399,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    # A title the console cannot encode must not stop the run.
+    sys.stdout.reconfigure(errors="replace")
     sys.exit(main())

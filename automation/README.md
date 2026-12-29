@@ -44,6 +44,7 @@ The [news page](../layouts/_default/news.html) (`/noticias/`) lists what the fee
 - **Excluded**: forum messages and replies, entries without a date and entries dated in the future.
 - **Images**: taken from the feed, or else from the social preview tag of the article page. They are linked, never copied. Sites that refuse the request get the generic cover.
 - **Tags**: the categories in the feed, or else the area names from the catalog. Add a label to `AREA_LABELS` in the script when you add an area.
+- **Log**: the `Fetch feeds` step shows the result of each feed, the new articles and the image lookups per site, each in a collapsible group.
 
 Run it from the repository root. It needs network access and no credentials:
 
